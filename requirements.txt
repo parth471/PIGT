@@ -6,6 +6,7 @@ scipy
 scikit-learn
 matplotlib
 torch
+torch-geometric
 copernicusmarine
 cdsapi
 dask

@@ -36,9 +36,9 @@ def main():
         dtype=torch.float32,
     )
 
-    # SST is target channel 0
+    # All eight target channels
     y = torch.tensor(
-        Y_train[0:1, :, 0],
+        Y_train[0:1],
         dtype=torch.float32,
     )
 
@@ -94,7 +94,8 @@ def main():
     assert prediction.shape == (
         1,
         12204,
-    )
+        8,
+    ), f"Expected [1, 12204, 8], got {tuple(prediction.shape)}"
 
     assert torch.isfinite(
         prediction

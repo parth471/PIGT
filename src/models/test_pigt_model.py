@@ -75,19 +75,21 @@ def main():
     assert prediction.shape == (
         B,
         N,
-    )
+        8,
+    ), f"Expected [B, N, 8] = [{B}, {N}, 8], got {tuple(prediction.shape)}"
 
     assert torch.isfinite(
         prediction
     ).all()
 
     # ----------------------------------------------------
-    # Dummy target
+    # Dummy target  (eight channels to match model output)
     # ----------------------------------------------------
 
     target = torch.randn(
         B,
         N,
+        8,
     )
 
     loss = torch.mean(

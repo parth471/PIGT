@@ -1,62 +1,158 @@
-# PIGT — Person 1 Pipeline (Historical Data & Temporal Dataset Preparation)
+# PIGT — Bay of Bengal Ocean Forecasting
+
+## Overview
+
+PIGT (**Physics-Informed Graph Transformer**) forecasts eight dynamic ocean variables
+for the next day across 12,204 Bay of Bengal nodes using a seven-day historical
+input window. It combines spatial GCN layers with a temporal Transformer encoder.
+
+**Input**  : `X = [B, 7, N, 13]` — 7 historical days × 12,204 nodes × 13 features  
+**Output** : `Y = [B, N, 8]` — next-day values for 8 target variables per node
+
+### Target variables (in order)
+`sst`, `salinity`, `u_current`, `v_current`, `swh`,
+`wind_speed`, `wind_direction`, `pressure`
+
+---
 
 ## Setup
 
 ```bash
-python -m venv pigt_env
-# Windows: pigt_env\Scripts\activate
-# macOS/Linux: source pigt_env/bin/activate
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
-Then set up credentials (one-time, manual):
-- Copernicus Marine: `copernicusmarine login`
-- ERA5: create `~/.cdsapirc` with your CDS personal access token (see comments at
-  the top of `scripts/download_era5.py`), and accept the ERA5 dataset's terms of
-  use on the CDS website once.
+> **Important:** `torch-geometric` (PyG) is required for the GCN layers but must be
+> installed separately because the correct wheel depends on your CUDA/PyTorch version.
+> See <https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html>
+> for the exact `pip install` command for your setup.
 
-## Run order
+The environment used during development:
+Python 3.10.11 · NumPy 2.2.6 · PyTorch 2.13.0+cpu · PyG 2.8.0.post1 ·
+scikit-learn 1.7.2 · xarray 2025.6.1
+
+---
+
+## Dataset artifacts (not tracked by Git)
+
+The following files are excluded by `.gitignore` and must be obtained separately:
+
+```
+data/final/X_train.npy   data/final/Y_train.npy
+data/final/X_val.npy     data/final/Y_val.npy
+data/final/X_test.npy    data/final/Y_test.npy
+data/final/feature_scaler.pkl
+data/final/node_lat.npy  data/final/node_lon.npy
+data/graph/graph.pt
+```
+
+After obtaining them, verify the dataset:
 
 ```bash
-cd scripts
-
-# 1. Download raw data (one-time; can take a while, especially ERA5)
-python download_copernicus_marine.py
-python download_era5.py
-
-# 2. Inspect everything before trusting it
-python 01_inspect_raw_data.py
-
-# 3. Align, regrid, merge, mask, gap-fill
-python 02_align_and_merge.py
-
-# 4. Normalize, build sequences, chronological split, save final arrays
-python 03_build_dataset.py
-
-# 5. Verify the final dataset against the completion checklist
 python 04_verify_final_dataset.py
 ```
 
-## Editing settings
+---
 
-All region/date/window/split settings live in `scripts/config.py`. Change values
-there — every script imports from it, so you only edit one file.
+## Run order (from repository root)
 
-## Handoff to Person 2
+```bash
+# 1. Verify dataset
+python 04_verify_final_dataset.py
 
-Everything Person 2 needs is in `data/final/`:
+# 2. Train the eight-target PIGT model (full run; ~50 epochs, patience 5)
+python src/models/train_pigt.py
+
+# 3. Evaluate the best validation checkpoint on the untouched test split
+python src/models/evaluate_models.py
+```
+
+All scripts must be run from the **repository root** (not from a subdirectory).
+
+### Environment overrides for training
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PIGT_MAX_EPOCHS` | `50` | Maximum training epochs |
+| `PIGT_MAX_TRAIN_SAMPLES` | *(all 549)* | Limit to first N training sequences |
+| `PIGT_CHECKPOINT_NAME` | `pigt_8target_best.pt` | Output checkpoint filename |
+| `PIGT_RUN_LABEL` | `FULL TRAINING` | Label printed/saved in checkpoint |
+
+---
+
+## Repository layout
 
 ```
-X_train.npy, Y_train.npy, X_val.npy, Y_val.npy, X_test.npy, Y_test.npy
-lat.npy, lon.npy, node_mask.npy, node_lat.npy, node_lon.npy
-feature_scaler.pkl, metadata.json
+PIGT/
+├── config.py                      Central config (region, dates, feature/target order)
+├── 03_build_dataset.py            Builds sliding-window arrays from aligned NetCDF
+├── 04_verify_final_dataset.py     Verifies shapes, NaN/Inf, node counts, target order
+│
+├── src/models/
+│   ├── pigt_model.py              PIGTModel: GCN + Temporal Transformer → [B, N, 8]
+│   ├── train_pigt.py              Eight-target training loop with circular wind loss
+│   ├── evaluate_models.py         Post-training test-split evaluation; writes JSON report
+│   ├── build_graph.py             Builds k=8 kNN graph from node coordinates
+│   ├── gcn_baseline.py            SST-only GCN baseline (legacy)
+│   ├── test_pigt_model.py         Unit test: verifies [B, N, 8] output + backward pass
+│   └── test_pigt_real_graph.py    Integration test: real graph + real data forward pass
+│
+├── results/
+│   ├── checkpoints/               Model checkpoints (*.pt, excluded from Git)
+│   └── evaluation/                JSON metric reports
+│
+└── data/
+    ├── final/                     Processed arrays and scaler (excluded from Git)
+    └── graph/                     graph.pt (excluded from Git)
 ```
 
-Point them at `metadata.json` first — it documents the region, date range,
-history/horizon window, feature order, target order, node count, and how
-normalization was done, so they don't have to reverse-engineer any of it.
+---
 
-`X` shape: `[B, T, N, F]` — batch, 7-day history, ocean nodes, 13 features.
-`Y` shape: `[B, N, 5]` — batch, ocean nodes, 5 targets
-(`sst, salinity, u_current, v_current, swh`, in that fixed order).
+## Checkpoints
+
+| File | Description |
+|---|---|
+| `results/checkpoints/pigt_8target_rapid5.pt` | RAPID5 preliminary checkpoint (epoch 4, 40 train sequences, 5 epochs) |
+| `results/checkpoints/pigt_8target_best.pt` | Full training output — **not yet produced** |
+| `results/checkpoints/pigt_best.pt` | Old SST-only single-target checkpoint (leave untouched) |
+| `results/checkpoints/gcn_baseline_best.pt` | SST-only GCN baseline |
+
+---
+
+## Current results (RAPID5 — PRELIMINARY ONLY)
+
+> These metrics are from a **severely undertrained** prototype run (40/549 training
+> sequences, 5 epochs). They are **not** final model performance.
+
+| Target | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| SST | 0.696 °C | 0.856 °C | −0.006 |
+| Salinity | 0.503 (1e-3) | 0.723 (1e-3) | 0.878 |
+| U current | 0.118 m/s | 0.155 m/s | 0.685 |
+| V current | 0.125 m/s | 0.171 m/s | 0.721 |
+| SWH | 0.343 m | 0.481 m | 0.278 |
+| Wind speed | 1.748 m/s | 2.254 m/s | 0.220 |
+| Pressure | 2.036 hPa | 2.881 hPa | 0.086 |
+
+Wind direction: circular MAE **51.3°**, circular RMSE **70.7°** (R² omitted for circular targets).
+
+Overall standardized MAE: **0.5148** · standardized RMSE: **0.7061** (source of record: `pigt_8target_rapid5_metrics.json`).
+
+---
+
+## Known limitations
+
+- The RAPID5 checkpoint is undertrained; full multi-year training is required.
+- Wind-direction **input** is linearly scaled (discontinuous at 0°/360°); target
+  loss and evaluation use circular metrics. Encoding wind direction as sin/cos
+  components is a planned improvement.
+- The verifier's "no temporal leakage" assertion is hard-coded; independently
+  inspect chronological target-date boundaries before trusting it.
+- CPU training is expensive (≈160 s/epoch for 40 sequences); use a GPU for full training.
