@@ -104,13 +104,54 @@ PIGT/
 │   ├── test_pigt_model.py         Unit test: verifies [B, N, 8] output + backward pass
 │   └── test_pigt_real_graph.py    Integration test: real graph + real data forward pass
 │
+├── src/features/
+│   └── feature_engineering.py     Derives 26 physical ocean indicators from 8-target forecasts
+├── src/classification/
+│   └── train_classifier.py        Marine hazard classifier (5 classes) + evaluation report
+├── src/recommendation/
+│   └── recommendation.py          Stakeholder advisories (Fisheries, Shipping, Coastal)
+├── src/dashboard_export.py        Aggregates outputs into self-contained dashboard JSON
+│
+├── dashboard/
+│   ├── index.html                 Interactive dashboard UI (7 sections, dark glassmorphism)
+│   ├── style.css                  Ocean theme styling system
+│   ├── app.js                     Chart.js charts, canvas Bay of Bengal map, live selectors
+│   └── dashboard_data.json        Aggregated dataset consumed by dashboard
+│
 ├── results/
 │   ├── checkpoints/               Model checkpoints (*.pt, excluded from Git)
 │   └── evaluation/                JSON metric reports
 │
 └── data/
     ├── final/                     Processed arrays and scaler (excluded from Git)
+    ├── features/                  Engineered feature arrays and metadata
+    ├── classification/            Classifier models, labels, and evaluation metrics
+    ├── recommendations/           Decision-support JSON records
     └── graph/                     graph.pt (excluded from Git)
+```
+
+---
+
+## Phase 3: Downstream Decision Support & Dashboard (Person 3)
+
+Execute the end-to-end downstream decision-support pipeline and interactive UI:
+
+```bash
+# 1. Feature Engineering (derives 26 indicators from 8-variable predictions)
+python src/features/feature_engineering.py --demo
+
+# 2. Condition Classification (trains & evaluates Random Forest classifier)
+python src/classification/train_classifier.py
+
+# 3. Decision-Support Recommendations (generates 4-tier stakeholder advisories)
+python src/recommendation/recommendation.py
+
+# 4. Export Dashboard Data
+python src/dashboard_export.py --demo
+
+# 5. Launch Interactive Dashboard
+python -m http.server 8089 --directory dashboard
+# Open in browser: http://localhost:8089
 ```
 
 ---

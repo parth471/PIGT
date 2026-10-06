@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIGT — Bay of Bengal Ocean Forecasting Dashboard</title>
+  <meta name="description" content="PIGT ocean forecasting dashboard for the Bay of Bengal. Visualizes 8-variable next-day predictions, marine classification, and actionable recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0"/>
+        <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">PIGT</div>
+      <div class="brand-sub">Ocean Forecasting</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-section="overview" id="nav-overview">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span><span>Overview</span>
+    </button>
+    <button class="nav-item" data-section="forecast" id="nav-forecast">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span>Forecast</span>
+    </button>
+    <button class="nav-item" data-section="map" id="nav-map">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span><span>Ocean Map</span>
+    </button>
+    <button class="nav-item" data-section="classification" id="nav-classification">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span><span>Classification</span>
+    </button>
+    <button class="nav-item" data-section="recommendations" id="nav-recommendations">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Recommendations</span>
+    </button>
+    <button class="nav-item" data-section="models" id="nav-models">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Model Metrics</span>
+    </button>
+    <button class="nav-item" data-section="explainability" id="nav-explainability">
+      <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>Explainability</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="status-dot"></div>
+    <span id="status-text">Loading...</span>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main" id="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="breadcrumb" id="breadcrumb">Overview</div>
+    </div>
+    <div class="topbar-right">
+      <div class="preliminary-badge">RAPID5 PRELIMINARY</div>
+      <div class="date-selector-wrap">
+        <label for="sample-select">Sample Date</label>
+        <select id="sample-select"></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SECTION: OVERVIEW ===== -->
+  <section class="section active" id="section-overview">
+    <div class="section-header">
+      <h1 class="section-title">Bay of Bengal Ocean Forecasting</h1>
+      <p class="section-desc">PIGT (Graph + Temporal Transformer) predicts 8 ocean variables 24 hours ahead across 12,204 nodes.</p>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card" id="kpi-nodes">
+        <div class="kpi-value">12,204</div>
+        <div class="kpi-label">Ocean Nodes</div>
+      </div>
+      <div class="kpi-card" id="kpi-targets">
+        <div class="kpi-value">8</div>
+        <div class="kpi-label">Target Variables</div>
+      </div>
+      <div class="kpi-card" id="kpi-history">
+        <div class="kpi-value">7-day</div>
+        <div class="kpi-label">History Window</div>
+      </div>
+      <div class="kpi-card" id="kpi-horizon">
+        <div class="kpi-value">+1 day</div>
+        <div class="kpi-label">Forecast Horizon</div>
+      </div>
+      <div class="kpi-card" id="kpi-samples">
+        <div class="kpi-value">549</div>
+        <div class="kpi-label">Training Sequences</div>
+      </div>
+      <div class="kpi-card" id="kpi-overall-mae">
+        <div class="kpi-value">0.5148</div>
+        <div class="kpi-label">Std MAE (RAPID5)</div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW CHARTS ROW -->
+    <div class="chart-row">
+      <div class="card" style="flex:2">
+        <div class="card-header">
+          <h2>RAPID5 Per-Target MAE</h2>
+          <span class="card-badge preliminary">Preliminary</span>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-mae-overview"></canvas></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>Dataset Split</h2></div>
+        <div class="chart-wrap chart-wrap-sm"><canvas id="chart-split"></canvas></div>
+      </div>
+    </div>
+
+    <!-- PIPELINE FLOW -->
+    <div class="card">
+      <div class="card-header"><h2>End-to-End Pipeline</h2></div>
+      <div class="pipeline-flow">
+        <div class="pipe-step">
+          <div class="pipe-step-num">01</div>
+          <div class="pipe-label">Raw Data</div>
+          <div class="pipe-sub">Copernicus + ERA5</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">02</div>
+          <div class="pipe-label">Preprocessing</div>
+          <div class="pipe-sub">Align · Merge · Scale</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">03</div>
+          <div class="pipe-label">Graph Build</div>
+          <div class="pipe-sub">k=8 kNN · 97,632 edges</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step pipe-step-active">
+          <div class="pipe-step-num">04</div>
+          <div class="pipe-label">PIGT Model</div>
+          <div class="pipe-sub">GCN + Transformer</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">05</div>
+          <div class="pipe-label">Classification</div>
+          <div class="pipe-sub">5 marine classes</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <div class="pipe-step-num">06</div>
+          <div class="pipe-label">Recommendations</div>
+          <div class="pipe-sub">Fisheries · Shipping · Coastal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: FORECAST ===== -->
+  <section class="section" id="section-forecast">
+    <div class="section-header">
+      <h1 class="section-title">8-Variable Forecast</h1>
+      <p class="section-desc">Predicted vs observed next-day ocean conditions for the selected date.</p>
+    </div>
+
+    <div class="forecast-cards" id="forecast-cards">
+      <!-- dynamically filled by JS -->
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Forecast Time Series (Spatial Mean)</h2>
+        <select id="ts-var-select"></select>
+      </div>
+      <div class="chart-wrap chart-wrap-lg"><canvas id="chart-ts"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: MAP ===== -->
+  <section class="section" id="section-map">
+    <div class="section-header">
+      <h1 class="section-title">Bay of Bengal Ocean Map</h1>
+      <p class="section-desc">Spatial distribution of marine classification across 12,204 ocean nodes.</p>
+    </div>
+
+    <div class="map-controls">
+      <div class="map-control-group">
+        <label>Layer</label>
+        <select id="map-layer-select">
+          <option value="class">Marine Classification</option>
+          <option value="storm_index">Storm Index</option>
+          <option value="sst_anomaly">SST Anomaly</option>
+          <option value="swh">Wave Height</option>
+          <option value="wind_speed">Wind Speed</option>
+        </select>
+      </div>
+      <div class="map-legend" id="map-legend"></div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <canvas id="map-canvas" width="900" height="520"></canvas>
+    </div>
+
+    <div class="map-stats" id="map-stats"></div>
+  </section>
+
+  <!-- ===== SECTION: CLASSIFICATION ===== -->
+  <section class="section" id="section-classification">
+    <div class="section-header">
+      <h1 class="section-title">Marine Condition Classification</h1>
+      <p class="section-desc">Five-class rule-based labelling trained on Random Forest (F1 = 1.00 on demo data).</p>
+    </div>
+
+    <div class="class-legend-row">
+      <div class="class-chip calm">CALM</div>
+      <div class="class-chip moderate">MODERATE</div>
+      <div class="class-chip rough">ROUGH SEAS</div>
+      <div class="class-chip heat">HEAT STRESS</div>
+      <div class="class-chip storm">STORM</div>
+    </div>
+
+    <div class="chart-row">
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>Class Distribution</h2></div>
+        <div class="chart-wrap chart-wrap-sm"><canvas id="chart-class-dist"></canvas></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>Confusion Matrix</h2></div>
+        <div id="confusion-matrix-wrap"></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>Per-Class Metrics</h2></div>
+        <div id="per-class-metrics"></div>
+      </div>
+    </div>
+
+    <!-- Classification Rules -->
+    <div class="card">
+      <div class="card-header"><h2>Classification Rules</h2></div>
+      <div class="rules-table">
+        <table>
+          <thead><tr><th>Class</th><th>Priority</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr class="rule-storm"><td>STORM</td><td>1 (Highest)</td><td>storm_index ≥ 2.5 OR wind_speed &gt; 15 m/s</td></tr>
+            <tr class="rule-rough"><td>ROUGH SEAS</td><td>2</td><td>storm_index ≥ 1.5 OR SWH &gt; 2.5 m</td></tr>
+            <tr class="rule-heat"><td>HEAT STRESS</td><td>3</td><td>SST anomaly ≥ 1 °C AND storm_index &lt; 1.0</td></tr>
+            <tr class="rule-mod"><td>MODERATE</td><td>4</td><td>storm_index ∈ [0.5, 1.5)</td></tr>
+            <tr class="rule-calm"><td>CALM</td><td>5 (Default)</td><td>storm_index &lt; 0.5 AND SST anomaly &lt; 0.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: RECOMMENDATIONS ===== -->
+  <section class="section" id="section-recommendations">
+    <div class="section-header">
+      <h1 class="section-title">Decision-Support Recommendations</h1>
+      <p class="section-desc">Stakeholder-specific advisories derived from marine condition classification.</p>
+    </div>
+
+    <div class="recommendation-panels" id="recommendation-panels">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Recommendation Tier Distribution Over Time</h2></div>
+      <div class="chart-wrap"><canvas id="chart-rec-tiers"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Tier Definitions</h2></div>
+      <div class="tier-defs">
+        <div class="tier-def tier-green">
+          <div class="tier-badge" style="background:#22c55e">GREEN</div>
+          <div>Normal operations. No hazards detected.</div>
+        </div>
+        <div class="tier-def tier-amber">
+          <div class="tier-badge" style="background:#f59e0b">AMBER</div>
+          <div>Elevated caution. Small craft advisory or monitoring required.</div>
+        </div>
+        <div class="tier-def tier-red">
+          <div class="tier-badge" style="background:#ef4444">RED</div>
+          <div>Significant hazard. Operational restrictions apply.</div>
+        </div>
+        <div class="tier-def tier-black">
+          <div class="tier-badge" style="background:#111827;color:#f9fafb">BLACK</div>
+          <div>Extreme danger. All offshore operations suspended. Evacuation possible.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: MODELS ===== -->
+  <section class="section" id="section-models">
+    <div class="section-header">
+      <h1 class="section-title">Model Performance Comparison</h1>
+      <p class="section-desc">Comparing GCN baseline, old PIGT, and RAPID5 eight-target PIGT (preliminary).</p>
+    </div>
+
+    <div class="preliminary-notice">
+      All PIGT-8target metrics are from RAPID5 (40/549 sequences, 5 epochs). <strong>Not final model performance.</strong>
+    </div>
+
+    <div class="chart-row">
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>MAE by Target Variable</h2></div>
+        <div class="chart-wrap"><canvas id="chart-model-mae"></canvas></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>R² by Target Variable</h2></div>
+        <div class="chart-wrap"><canvas id="chart-model-r2"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>RAPID5 Eight-Target Metrics Table</h2></div>
+      <div id="metrics-table-wrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Training History (RAPID5 — 5 Epochs)</h2></div>
+      <div class="chart-wrap"><canvas id="chart-training"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: EXPLAINABILITY ===== -->
+  <section class="section" id="section-explainability">
+    <div class="section-header">
+      <h1 class="section-title">Model Explainability</h1>
+      <p class="section-desc">Feature importance from the Random Forest classifier and engineered feature statistics.</p>
+    </div>
+
+    <div class="chart-row">
+      <div class="card" style="flex:2">
+        <div class="card-header"><h2>Classifier Feature Importance</h2></div>
+        <div class="chart-wrap chart-wrap-lg"><canvas id="chart-feat-importance"></canvas></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="card-header"><h2>Top Contributing Features</h2></div>
+        <div id="top-features-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Feature Statistics</h2></div>
+      <div id="feature-stats-table"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+  "model": "random_forest",
+  "accuracy": 0.9999,
+  "weighted_f1": 0.999900022323272,
+  "class_names": [
+    "CALM",
+    "MODERATE",
+    "ROUGH_SEAS",
+    "HEAT_STRESS",
+    "STORM"
+  ],
+  "per_class": {
+    "CALM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3468.0
+    },
+    "MODERATE": {
+      "precision": 1.0,
+      "recall": 0.9998408656906429,
+      "f1-score": 0.9999204265138856,
+      "support": 18852.0
+    },
+    "ROUGH_SEAS": {
+      "precision": 0.9989484752891693,
+      "recall": 1.0,
+      "f1-score": 0.9994739610731194,
+      "support": 2850.0
+    },
+    "HEAT_STRESS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4812.0
+    },
+    "STORM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "accuracy": 0.9999,
+    "macro avg": {
+      "precision": 0.9997896950578339,
+      "recall": 0.9999681731381287,
+      "f1-score": 0.999878877517401,
+      "support": 30000.0
+    },
+    "weighted avg": {
+      "precision": 0.9999001051524711,
+      "recall": 0.9999,
+      "f1-score": 0.999900022323272,
+      "support": 30000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      3468,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18849,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2850,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4812,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      18
+    ]
+  ],
+  "feature_importance": {
+    "storm_index": 0.3074613240099526,
+    "wind_speed_pred": 0.20345343334403757,
+    "sst_spatial_anomaly": 0.16088715306836698,
+    "wind_speed_change": 0.10436158933476128,
+    "wave_steepness": 0.08785529610119346,
+    "swh_pred": 0.08418251056804701,
+    "marine_heat_stress": 0.045421174540600885,
+    "wind_7d_std": 0.002198017899401108,
+    "pressure_change": 0.001343305103266338,
+    "sst_7d_std": 0.001084115605004092,
+    "current_magnitude": 0.0009220714776134816,
+    "swh_7d_max": 0.0008300089477550951
+  },
+  "classifier_features": [
+    "storm_index",
+    "swh_pred",
+    "wind_speed_pred",
+    "sst_spatial_anomaly",
+    "marine_heat_stress",
+    "current_magnitude",
+    "pressure_change",
+    "wind_speed_change",
+    "wave_steepness",
+    "sst_7d_std",
+    "swh_7d_max",
+    "wind_7d_std"
+  ]
+}

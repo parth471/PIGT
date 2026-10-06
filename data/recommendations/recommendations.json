@@ -1,0 +1,890 @@
+{
+  "tier_names": [
+    "GREEN",
+    "AMBER",
+    "RED",
+    "BLACK"
+  ],
+  "tier_colours": [
+    "#22c55e",
+    "#f59e0b",
+    "#ef4444",
+    "#111827"
+  ],
+  "class_names": [
+    "CALM",
+    "MODERATE",
+    "ROUGH_SEAS",
+    "HEAT_STRESS",
+    "STORM"
+  ],
+  "advisories_schema": {
+    "CALM": {
+      "fisheries": {
+        "tier": 0,
+        "short": "Favourable fishing conditions.",
+        "detail": "Low wave height and moderate currents support safe offshore operations."
+      },
+      "shipping": {
+        "tier": 0,
+        "short": "Normal vessel operations.",
+        "detail": "Sea state is calm. Standard watch schedules apply."
+      },
+      "coastal": {
+        "tier": 0,
+        "short": "No coastal hazard.",
+        "detail": "Calm conditions; routine monitoring sufficient."
+      }
+    },
+    "MODERATE": {
+      "fisheries": {
+        "tier": 1,
+        "short": "Exercise caution for small craft.",
+        "detail": "Moderate wave action and variable winds. Smaller vessels should stay close to port."
+      },
+      "shipping": {
+        "tier": 0,
+        "short": "Minor sea-state advisory.",
+        "detail": "Moderate swell may cause minor deck wetness. Standard precautions recommended."
+      },
+      "coastal": {
+        "tier": 1,
+        "short": "Elevated wave run-up possible.",
+        "detail": "Monitor nearshore wave conditions; alert sensitive coastal infrastructure."
+      }
+    },
+    "ROUGH_SEAS": {
+      "fisheries": {
+        "tier": 2,
+        "short": "Avoid offshore fishing.",
+        "detail": "Significant wave height exceeds safe limits for small and medium craft."
+      },
+      "shipping": {
+        "tier": 1,
+        "short": "Reduce speed; secure cargo.",
+        "detail": "SWH > 2.5 m expected. Adjust routing to minimise beam seas exposure."
+      },
+      "coastal": {
+        "tier": 2,
+        "short": "Coastal flooding risk.",
+        "detail": "High swell may overtop low-lying coastal areas. Issue public advisory."
+      }
+    },
+    "HEAT_STRESS": {
+      "fisheries": {
+        "tier": 1,
+        "short": "Thermal stress on marine life.",
+        "detail": "SST anomaly is elevated. Potential bleaching or fish movement changes."
+      },
+      "shipping": {
+        "tier": 0,
+        "short": "No operational impact.",
+        "detail": "Elevated SST has no direct shipping hazard at this severity."
+      },
+      "coastal": {
+        "tier": 2,
+        "short": "Coral/ecosystem alert.",
+        "detail": "Positive SST anomaly \u2265 1 \u00b0C above spatial mean. Alert marine protected area managers."
+      }
+    },
+    "STORM": {
+      "fisheries": {
+        "tier": 3,
+        "short": "ALL VESSELS RETURN TO PORT.",
+        "detail": "Storm-force winds and extreme wave heights. Do not venture offshore."
+      },
+      "shipping": {
+        "tier": 2,
+        "short": "Divert or delay transit.",
+        "detail": "Wind > 15 m/s and/or storm index \u2265 2.5. Seek shelter if in Bay of Bengal."
+      },
+      "coastal": {
+        "tier": 3,
+        "short": "Issue cyclone/storm warning.",
+        "detail": "Extreme conditions imminent. Activate evacuation protocols for low-lying coastal zones."
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample_index": 0,
+      "class_distribution": {
+        "CALM": 1419,
+        "MODERATE": 7604,
+        "ROUGH_SEAS": 1202,
+        "HEAT_STRESS": 1973,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.06522451655195,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.9009348154067993,
+      "mean_swh_m": 1.1956497430801392,
+      "max_swh_m": 4.128669738769531,
+      "mean_wind_speed_ms": 5.0238494873046875,
+      "max_wind_speed_ms": 17.858068466186523,
+      "mean_sst_anomaly_c": 2.463736791469273e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 1,
+      "class_distribution": {
+        "CALM": 1354,
+        "MODERATE": 7672,
+        "ROUGH_SEAS": 1197,
+        "HEAT_STRESS": 1972,
+        "STORM": 9
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.040642412323827,
+      "pct_nodes_storm": 0.07374631268436578,
+      "mean_storm_index": 0.9057716131210327,
+      "mean_swh_m": 1.2141214609146118,
+      "max_swh_m": 4.389922142028809,
+      "mean_wind_speed_ms": 5.010644435882568,
+      "max_wind_speed_ms": 17.196252822875977,
+      "mean_sst_anomaly_c": 1.1390328609195421e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 2,
+      "class_distribution": {
+        "CALM": 1401,
+        "MODERATE": 7710,
+        "ROUGH_SEAS": 1117,
+        "HEAT_STRESS": 1963,
+        "STORM": 13
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.344149459193705,
+      "pct_nodes_storm": 0.10652245165519501,
+      "mean_storm_index": 0.8989536166191101,
+      "mean_swh_m": 1.1920623779296875,
+      "max_swh_m": 4.4816718101501465,
+      "mean_wind_speed_ms": 5.015995502471924,
+      "max_wind_speed_ms": 16.762540817260742,
+      "mean_sst_anomaly_c": -2.491556188033428e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 3,
+      "class_distribution": {
+        "CALM": 1377,
+        "MODERATE": 7635,
+        "ROUGH_SEAS": 1176,
+        "HEAT_STRESS": 2012,
+        "STORM": 4
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.15535889872173,
+      "pct_nodes_storm": 0.03277613897082924,
+      "mean_storm_index": 0.9049503207206726,
+      "mean_swh_m": 1.2080614566802979,
+      "max_swh_m": 4.377936363220215,
+      "mean_wind_speed_ms": 5.022631645202637,
+      "max_wind_speed_ms": 15.739538192749023,
+      "mean_sst_anomaly_c": -8.439595688969348e-08,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 4,
+      "class_distribution": {
+        "CALM": 1374,
+        "MODERATE": 7744,
+        "ROUGH_SEAS": 1123,
+        "HEAT_STRESS": 1959,
+        "STORM": 4
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.286791215994757,
+      "pct_nodes_storm": 0.03277613897082924,
+      "mean_storm_index": 0.9008646607398987,
+      "mean_swh_m": 1.194828987121582,
+      "max_swh_m": 4.348984241485596,
+      "mean_wind_speed_ms": 5.025882720947266,
+      "max_wind_speed_ms": 15.772222518920898,
+      "mean_sst_anomaly_c": -2.825701699293859e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 5,
+      "class_distribution": {
+        "CALM": 1439,
+        "MODERATE": 7618,
+        "ROUGH_SEAS": 1143,
+        "HEAT_STRESS": 2000,
+        "STORM": 4
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.7866273352999,
+      "pct_nodes_storm": 0.03277613897082924,
+      "mean_storm_index": 0.8959309458732605,
+      "mean_swh_m": 1.1867748498916626,
+      "max_swh_m": 4.102795600891113,
+      "mean_wind_speed_ms": 5.003392219543457,
+      "max_wind_speed_ms": 16.538684844970703,
+      "mean_sst_anomaly_c": -4.1322761035189615e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 6,
+      "class_distribution": {
+        "CALM": 1444,
+        "MODERATE": 7690,
+        "ROUGH_SEAS": 1109,
+        "HEAT_STRESS": 1952,
+        "STORM": 9
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.15568666011144,
+      "pct_nodes_storm": 0.07374631268436578,
+      "mean_storm_index": 0.896323561668396,
+      "mean_swh_m": 1.187430739402771,
+      "max_swh_m": 4.208438873291016,
+      "mean_wind_speed_ms": 5.005133628845215,
+      "max_wind_speed_ms": 16.58933448791504,
+      "mean_sst_anomaly_c": 5.019996365263069e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 7,
+      "class_distribution": {
+        "CALM": 1408,
+        "MODERATE": 7755,
+        "ROUGH_SEAS": 1114,
+        "HEAT_STRESS": 1922,
+        "STORM": 5
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 24.91805965257293,
+      "pct_nodes_storm": 0.04097017371353654,
+      "mean_storm_index": 0.8990835547447205,
+      "mean_swh_m": 1.198651671409607,
+      "max_swh_m": 4.337728023529053,
+      "mean_wind_speed_ms": 4.995329856872559,
+      "max_wind_speed_ms": 16.81045150756836,
+      "mean_sst_anomaly_c": -3.1032705010147765e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 8,
+      "class_distribution": {
+        "CALM": 1438,
+        "MODERATE": 7647,
+        "ROUGH_SEAS": 1098,
+        "HEAT_STRESS": 2018,
+        "STORM": 3
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.5571943625041,
+      "pct_nodes_storm": 0.024582104228121928,
+      "mean_storm_index": 0.8937420845031738,
+      "mean_swh_m": 1.197740912437439,
+      "max_swh_m": 4.190788269042969,
+      "mean_wind_speed_ms": 4.944951057434082,
+      "max_wind_speed_ms": 15.692632675170898,
+      "mean_sst_anomaly_c": 1.1008984301952296e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 9,
+      "class_distribution": {
+        "CALM": 1419,
+        "MODERATE": 7650,
+        "ROUGH_SEAS": 1187,
+        "HEAT_STRESS": 1945,
+        "STORM": 3
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.688298918387414,
+      "pct_nodes_storm": 0.024582104228121928,
+      "mean_storm_index": 0.90447998046875,
+      "mean_swh_m": 1.205169677734375,
+      "max_swh_m": 4.025156021118164,
+      "mean_wind_speed_ms": 5.027567386627197,
+      "max_wind_speed_ms": 18.13282585144043,
+      "mean_sst_anomaly_c": -3.94472948528346e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 10,
+      "class_distribution": {
+        "CALM": 1380,
+        "MODERATE": 7675,
+        "ROUGH_SEAS": 1134,
+        "HEAT_STRESS": 2012,
+        "STORM": 3
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.803015404785317,
+      "pct_nodes_storm": 0.024582104228121928,
+      "mean_storm_index": 0.8990349173545837,
+      "mean_swh_m": 1.202376365661621,
+      "max_swh_m": 3.9130144119262695,
+      "mean_wind_speed_ms": 4.982428073883057,
+      "max_wind_speed_ms": 16.562314987182617,
+      "mean_sst_anomaly_c": 3.147656570945401e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 11,
+      "class_distribution": {
+        "CALM": 1375,
+        "MODERATE": 7652,
+        "ROUGH_SEAS": 1169,
+        "HEAT_STRESS": 2003,
+        "STORM": 5
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.03244837758112,
+      "pct_nodes_storm": 0.04097017371353654,
+      "mean_storm_index": 0.8978164792060852,
+      "mean_swh_m": 1.2019016742706299,
+      "max_swh_m": 4.392487049102783,
+      "mean_wind_speed_ms": 4.971826076507568,
+      "max_wind_speed_ms": 17.794015884399414,
+      "mean_sst_anomaly_c": 1.1227788263568073e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 12,
+      "class_distribution": {
+        "CALM": 1393,
+        "MODERATE": 7641,
+        "ROUGH_SEAS": 1172,
+        "HEAT_STRESS": 1992,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.975090134382167,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.9027712941169739,
+      "mean_swh_m": 1.2014248371124268,
+      "max_swh_m": 4.612839221954346,
+      "mean_wind_speed_ms": 5.022963047027588,
+      "max_wind_speed_ms": 15.764825820922852,
+      "mean_sst_anomaly_c": -1.9789288216998102e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 13,
+      "class_distribution": {
+        "CALM": 1437,
+        "MODERATE": 7582,
+        "ROUGH_SEAS": 1180,
+        "HEAT_STRESS": 1998,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.098000655522778,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.897179126739502,
+      "mean_swh_m": 1.199352502822876,
+      "max_swh_m": 4.314846992492676,
+      "mean_wind_speed_ms": 4.973949432373047,
+      "max_wind_speed_ms": 16.308271408081055,
+      "mean_sst_anomaly_c": -1.1727912578862743e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 14,
+      "class_distribution": {
+        "CALM": 1486,
+        "MODERATE": 7690,
+        "ROUGH_SEAS": 1091,
+        "HEAT_STRESS": 1934,
+        "STORM": 3
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 24.811537200917734,
+      "pct_nodes_storm": 0.024582104228121928,
+      "mean_storm_index": 0.8905462622642517,
+      "mean_swh_m": 1.1881386041641235,
+      "max_swh_m": 4.609055042266846,
+      "mean_wind_speed_ms": 4.945000648498535,
+      "max_wind_speed_ms": 16.56609344482422,
+      "mean_sst_anomaly_c": 1.1824811281258008e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 15,
+      "class_distribution": {
+        "CALM": 1435,
+        "MODERATE": 7682,
+        "ROUGH_SEAS": 1148,
+        "HEAT_STRESS": 1933,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.29498525073746,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.90069180727005,
+      "mean_swh_m": 1.2026933431625366,
+      "max_swh_m": 4.096543788909912,
+      "mean_wind_speed_ms": 4.9979400634765625,
+      "max_wind_speed_ms": 16.780054092407227,
+      "mean_sst_anomaly_c": 3.8071954122642637e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 16,
+      "class_distribution": {
+        "CALM": 1407,
+        "MODERATE": 7623,
+        "ROUGH_SEAS": 1156,
+        "HEAT_STRESS": 2011,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.007866273353,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.9019479751586914,
+      "mean_swh_m": 1.2042832374572754,
+      "max_swh_m": 4.058189868927002,
+      "mean_wind_speed_ms": 5.005201816558838,
+      "max_wind_speed_ms": 16.199256896972656,
+      "mean_sst_anomaly_c": 1.7910697636125406e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 17,
+      "class_distribution": {
+        "CALM": 1402,
+        "MODERATE": 7630,
+        "ROUGH_SEAS": 1171,
+        "HEAT_STRESS": 1990,
+        "STORM": 11
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.991478203867587,
+      "pct_nodes_storm": 0.0901343821697804,
+      "mean_storm_index": 0.9012922048568726,
+      "mean_swh_m": 1.2037509679794312,
+      "max_swh_m": 4.427718639373779,
+      "mean_wind_speed_ms": 5.000420093536377,
+      "max_wind_speed_ms": 16.86441993713379,
+      "mean_sst_anomaly_c": 1.155286895482277e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 18,
+      "class_distribution": {
+        "CALM": 1430,
+        "MODERATE": 7571,
+        "ROUGH_SEAS": 1158,
+        "HEAT_STRESS": 2037,
+        "STORM": 8
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.245493280891512,
+      "pct_nodes_storm": 0.06555227794165848,
+      "mean_storm_index": 0.8981426954269409,
+      "mean_swh_m": 1.1974997520446777,
+      "max_swh_m": 4.517735481262207,
+      "mean_wind_speed_ms": 4.989760875701904,
+      "max_wind_speed_ms": 17.853275299072266,
+      "mean_sst_anomaly_c": -1.8223274764750386e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 19,
+      "class_distribution": {
+        "CALM": 1412,
+        "MODERATE": 7694,
+        "ROUGH_SEAS": 1108,
+        "HEAT_STRESS": 1983,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.385119632907244,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.9014756083488464,
+      "mean_swh_m": 1.2047934532165527,
+      "max_swh_m": 4.13036584854126,
+      "mean_wind_speed_ms": 4.998777389526367,
+      "max_wind_speed_ms": 16.063039779663086,
+      "mean_sst_anomaly_c": -6.514117671940767e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 20,
+      "class_distribution": {
+        "CALM": 1468,
+        "MODERATE": 7649,
+        "ROUGH_SEAS": 1143,
+        "HEAT_STRESS": 1937,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.29498525073746,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.9029709696769714,
+      "mean_swh_m": 1.201493740081787,
+      "max_swh_m": 4.8399338722229,
+      "mean_wind_speed_ms": 5.024730205535889,
+      "max_wind_speed_ms": 17.707275390625,
+      "mean_sst_anomaly_c": 1.3009480426262598e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 21,
+      "class_distribution": {
+        "CALM": 1430,
+        "MODERATE": 7684,
+        "ROUGH_SEAS": 1170,
+        "HEAT_STRESS": 1914,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.31956735496558,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.8985138535499573,
+      "mean_swh_m": 1.1953178644180298,
+      "max_swh_m": 3.860349416732788,
+      "mean_wind_speed_ms": 5.0007452964782715,
+      "max_wind_speed_ms": 17.1456241607666,
+      "mean_sst_anomaly_c": 1.1465347142802784e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 22,
+      "class_distribution": {
+        "CALM": 1366,
+        "MODERATE": 7744,
+        "ROUGH_SEAS": 1132,
+        "HEAT_STRESS": 1958,
+        "STORM": 4
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.352343493936413,
+      "pct_nodes_storm": 0.03277613897082924,
+      "mean_storm_index": 0.9048482179641724,
+      "mean_swh_m": 1.210713505744934,
+      "max_swh_m": 4.208191871643066,
+      "mean_wind_speed_ms": 5.012770652770996,
+      "max_wind_speed_ms": 15.298418045043945,
+      "mean_sst_anomaly_c": -1.032131308420503e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 23,
+      "class_distribution": {
+        "CALM": 1418,
+        "MODERATE": 7627,
+        "ROUGH_SEAS": 1166,
+        "HEAT_STRESS": 1986,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.88495575221239,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.8968696594238281,
+      "mean_swh_m": 1.1954816579818726,
+      "max_swh_m": 4.113364219665527,
+      "mean_wind_speed_ms": 4.983757972717285,
+      "max_wind_speed_ms": 16.40251922607422,
+      "mean_sst_anomaly_c": -2.1167757040529978e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 24,
+      "class_distribution": {
+        "CALM": 1377,
+        "MODERATE": 7731,
+        "ROUGH_SEAS": 1123,
+        "HEAT_STRESS": 1962,
+        "STORM": 11
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.368731563421832,
+      "pct_nodes_storm": 0.0901343821697804,
+      "mean_storm_index": 0.8994507193565369,
+      "mean_swh_m": 1.1976628303527832,
+      "max_swh_m": 4.521982669830322,
+      "mean_wind_speed_ms": 5.0022969245910645,
+      "max_wind_speed_ms": 16.61586570739746,
+      "mean_sst_anomaly_c": 8.10513768101373e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 25,
+      "class_distribution": {
+        "CALM": 1401,
+        "MODERATE": 7634,
+        "ROUGH_SEAS": 1115,
+        "HEAT_STRESS": 2045,
+        "STORM": 9
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.966896099639463,
+      "pct_nodes_storm": 0.07374631268436578,
+      "mean_storm_index": 0.8971959352493286,
+      "mean_swh_m": 1.1932281255722046,
+      "max_swh_m": 4.166891574859619,
+      "mean_wind_speed_ms": 4.994531631469727,
+      "max_wind_speed_ms": 16.867124557495117,
+      "mean_sst_anomaly_c": 1.6397822264480055e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 26,
+      "class_distribution": {
+        "CALM": 1362,
+        "MODERATE": 7703,
+        "ROUGH_SEAS": 1187,
+        "HEAT_STRESS": 1946,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.721075057358245,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.9053923487663269,
+      "mean_swh_m": 1.2024751901626587,
+      "max_swh_m": 4.178624629974365,
+      "mean_wind_speed_ms": 5.045673370361328,
+      "max_wind_speed_ms": 17.78961944580078,
+      "mean_sst_anomaly_c": -6.751676551175478e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 27,
+      "class_distribution": {
+        "CALM": 1385,
+        "MODERATE": 7621,
+        "ROUGH_SEAS": 1212,
+        "HEAT_STRESS": 1982,
+        "STORM": 4
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 26.204523107177973,
+      "pct_nodes_storm": 0.03277613897082924,
+      "mean_storm_index": 0.9060958027839661,
+      "mean_swh_m": 1.2033509016036987,
+      "max_swh_m": 3.984098434448242,
+      "mean_wind_speed_ms": 5.049788475036621,
+      "max_wind_speed_ms": 16.913105010986328,
+      "mean_sst_anomaly_c": -7.976980782586907e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 28,
+      "class_distribution": {
+        "CALM": 1357,
+        "MODERATE": 7746,
+        "ROUGH_SEAS": 1072,
+        "HEAT_STRESS": 2023,
+        "STORM": 6
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.409701737135364,
+      "pct_nodes_storm": 0.049164208456243856,
+      "mean_storm_index": 0.9003433585166931,
+      "mean_swh_m": 1.199333667755127,
+      "max_swh_m": 4.045388221740723,
+      "mean_wind_speed_ms": 5.005654335021973,
+      "max_wind_speed_ms": 16.462125778198242,
+      "mean_sst_anomaly_c": 6.214042969077127e-07,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    },
+    {
+      "sample_index": 29,
+      "class_distribution": {
+        "CALM": 1376,
+        "MODERATE": 7695,
+        "ROUGH_SEAS": 1145,
+        "HEAT_STRESS": 1981,
+        "STORM": 7
+      },
+      "worst_tier": 3,
+      "worst_tier_name": "BLACK",
+      "worst_tier_colour": "#111827",
+      "pct_nodes_red_or_black": 25.671910848902,
+      "pct_nodes_storm": 0.057358243198951164,
+      "mean_storm_index": 0.9001105427742004,
+      "mean_swh_m": 1.1974269151687622,
+      "max_swh_m": 4.258668899536133,
+      "mean_wind_speed_ms": 5.009681701660156,
+      "max_wind_speed_ms": 16.736570358276367,
+      "mean_sst_anomaly_c": 1.605711190677539e-06,
+      "advisories": {
+        "fisheries": "Exercise caution for small craft.",
+        "shipping": "Minor sea-state advisory.",
+        "coastal": "Elevated wave run-up possible."
+      }
+    }
+  ]
+}
