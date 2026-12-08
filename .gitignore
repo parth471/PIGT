@@ -42,3 +42,9 @@ Thumbs.db
 
 # Existing large generated file
 PIGT_GNN_practice/data/processed_nodes.csv
+
+# Large generated prediction artifacts
+results/diagnostics/pigt_improved_smoke_v3_val_predictions.npz
+results/diagnostics/validation/val_predictions.npz
+results/diagnostics/ridge_test_predictions.npz
+results/diagnostics/test_predictions.npz

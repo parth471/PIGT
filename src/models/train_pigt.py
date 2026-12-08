@@ -33,7 +33,7 @@ CHECKPOINT_DIR.mkdir(
 MAX_EPOCHS = int(os.environ.get("PIGT_MAX_EPOCHS", "50"))
 MAX_TRAIN_SAMPLES = os.environ.get("PIGT_MAX_TRAIN_SAMPLES")
 MAX_TRAIN_SAMPLES = int(MAX_TRAIN_SAMPLES) if MAX_TRAIN_SAMPLES else None
-CHECKPOINT_NAME = os.environ.get("PIGT_CHECKPOINT_NAME", "pigt_8target_best.pt")
+CHECKPOINT_NAME = os.environ.get("PIGT_CHECKPOINT_NAME", "pigt_8target_full.pt")
 RUN_LABEL = os.environ.get("PIGT_RUN_LABEL", "FULL TRAINING")
 BATCH_SIZE = 1
 TARGET_ORDER = [

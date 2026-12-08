@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "final"
 GRAPH_PATH = ROOT / "data" / "graph" / "graph.pt"
 CHECKPOINT_PATH = ROOT / "results" / "checkpoints" / os.environ.get(
-    "PIGT_CHECKPOINT_NAME", "pigt_8target_best.pt"
+    "PIGT_CHECKPOINT_NAME", "pigt_8target_full.pt"
 )
 REPORT_PATH = ROOT / os.environ.get(
     "PIGT_REPORT_PATH", "results/evaluation/pigt_8target_test_metrics.json"

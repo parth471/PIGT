@@ -624,8 +624,14 @@ def main():
     # TRAINING PERIOD CUTOFF
     # --------------------------------------------------------
 
-    train_cutoff_time = int(
-        T * TRAIN_FRAC
+    # Fit normalizers through the final training target date, exclusive.
+    # The sample split below is applied to the windows, not raw timesteps;
+    # using T * TRAIN_FRAC here would include early validation dates in the
+    # scaler fit while also missing the last training target dates.
+    n_sequences = T - HISTORY_DAYS - FORECAST_HORIZON_DAYS + 1
+    n_train_sequences = int(n_sequences * TRAIN_FRAC)
+    train_cutoff_time = (
+        n_train_sequences + HISTORY_DAYS + FORECAST_HORIZON_DAYS - 1
     )
 
     print(

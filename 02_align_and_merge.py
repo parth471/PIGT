@@ -192,30 +192,11 @@ def load_era5(ocean_lat, ocean_lon):
     # ---------------------------------------------------------
     # Wind speed
     # ---------------------------------------------------------
-    wind_speed_daily = (
-        u10_daily ** 2
-        +
-        v10_daily ** 2
-    ) ** 0.5
+    # Daily mean of instantaneous speed; magnitude of daily mean components
+    # is a different, systematically lower quantity when winds vary within a day.
+    wind_speed_daily = ((u10 ** 2 + v10 ** 2) ** 0.5).resample(time="1D").mean()
 
     wind_speed_daily.name = "wind_speed"
-
-    # ---------------------------------------------------------
-    # Meteorological wind direction
-    # Direction from which wind is blowing
-    # ---------------------------------------------------------
-    wind_dir_daily = (
-        180
-        +
-        np.degrees(
-            np.arctan2(
-                u10_daily,
-                v10_daily,
-            )
-        )
-    ) % 360
-
-    wind_dir_daily.name = "wind_direction"
 
     # ---------------------------------------------------------
     # Mean sea-level pressure
@@ -233,17 +214,29 @@ def load_era5(ocean_lat, ocean_lon):
         "(linear interpolation)..."
     )
 
+    u10_regridded = u10_daily.interp(
+        latitude=ocean_lat,
+        longitude=ocean_lon,
+        method="linear",
+    )
+
+    v10_regridded = v10_daily.interp(
+        latitude=ocean_lat,
+        longitude=ocean_lon,
+        method="linear",
+    )
+
     wind_speed_regridded = wind_speed_daily.interp(
         latitude=ocean_lat,
         longitude=ocean_lon,
         method="linear",
     )
 
-    wind_dir_regridded = wind_dir_daily.interp(
-        latitude=ocean_lat,
-        longitude=ocean_lon,
-        method="linear",
-    )
+    # Regrid vector components first; interpolating angles directly across
+    # 0/360 degrees creates severe wrap-around artifacts.
+    wind_dir_regridded = (
+        180 + np.degrees(np.arctan2(u10_regridded, v10_regridded))
+    ) % 360
 
     pressure_regridded = pressure_daily.interp(
         latitude=ocean_lat,
@@ -279,6 +272,15 @@ def fill_short_gaps(da, max_gap_days=3):
     )
 
     return filled
+
+
+def fill_short_direction_gaps(direction, max_gap_days=3):
+    """Interpolate gaps in circular unit-vector space."""
+    radians = np.deg2rad(direction)
+    sin_filled = fill_short_gaps(xr.apply_ufunc(np.sin, radians), max_gap_days)
+    cos_filled = fill_short_gaps(xr.apply_ufunc(np.cos, radians), max_gap_days)
+    angle = xr.apply_ufunc(np.rad2deg, xr.apply_ufunc(np.arctan2, sin_filled, cos_filled))
+    return (angle + 360) % 360
 
 
 def main():
@@ -398,6 +400,10 @@ def main():
     ]
 
     for var in vars_to_fill:
+
+        if var == "wind_direction":
+            merged[var] = fill_short_direction_gaps(merged[var], max_gap_days=3)
+            continue
 
         merged[var] = fill_short_gaps(
             merged[var],

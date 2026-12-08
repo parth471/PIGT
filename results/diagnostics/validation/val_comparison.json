@@ -1,0 +1,412 @@
+{
+  "checkpoint": "results\\checkpoints\\pigt_8target_rapid5.pt",
+  "checkpoint_epoch": 4,
+  "checkpoint_training_samples": 40,
+  "split": "val",
+  "samples": 118,
+  "targets": {
+    "pigt": {
+      "sst": {
+        "mae": 1.4533048868179321,
+        "rmse": 1.575714111328125,
+        "r2": -2.421539783477783,
+        "correlation": 0.6113464547486684,
+        "units": "degrees_C"
+      },
+      "salinity": {
+        "mae": 0.5306110382080078,
+        "rmse": 0.6643406748771667,
+        "r2": 0.2709920406341553,
+        "correlation": 0.7128101137549699,
+        "units": "1e-3"
+      },
+      "u_current": {
+        "mae": 0.16107046604156494,
+        "rmse": 0.2075718492269516,
+        "r2": 0.4944149851799011,
+        "correlation": 0.7323462227750932,
+        "units": "m s-1"
+      },
+      "v_current": {
+        "mae": 0.1373187154531479,
+        "rmse": 0.17944997549057007,
+        "r2": 0.5104662179946899,
+        "correlation": 0.7579213568631181,
+        "units": "m s-1"
+      },
+      "swh": {
+        "mae": 0.5407397747039795,
+        "rmse": 0.6795735359191895,
+        "r2": 0.026903748512268066,
+        "correlation": 0.8279274159463669,
+        "units": "m"
+      },
+      "wind_speed": {
+        "mae": 3.0431692600250244,
+        "rmse": 3.491135358810425,
+        "r2": -0.7936505079269409,
+        "correlation": 0.6270512486426105,
+        "units": "m s-1"
+      },
+      "wind_direction": {
+        "mae": 53.67506790161133,
+        "rmse": 68.32459259033203,
+        "r2": null,
+        "correlation": 0.41530653834342957,
+        "units": "degrees"
+      },
+      "pressure": {
+        "mae": 4.289088249206543,
+        "rmse": 5.036373138427734,
+        "r2": -1.9975531101226807,
+        "correlation": 0.4325809826364805,
+        "units": "hPa"
+      }
+    },
+    "persistence": {
+      "sst": {
+        "mae": 0.10594107955694199,
+        "rmse": 0.16356314718723297,
+        "r2": 0.9631330370903015,
+        "correlation": 0.9818717317603648,
+        "units": "degrees_C"
+      },
+      "salinity": {
+        "mae": 0.10665638744831085,
+        "rmse": 0.187429741024971,
+        "r2": 0.9419733285903931,
+        "correlation": 0.9706689848570117,
+        "units": "1e-3"
+      },
+      "u_current": {
+        "mae": 0.07677336782217026,
+        "rmse": 0.10212718695402145,
+        "r2": 0.8776116371154785,
+        "correlation": 0.9389038066295152,
+        "units": "m s-1"
+      },
+      "v_current": {
+        "mae": 0.07908003777265549,
+        "rmse": 0.10427484661340714,
+        "r2": 0.8347068428993225,
+        "correlation": 0.9176330396747387,
+        "units": "m s-1"
+      },
+      "swh": {
+        "mae": 0.1924726963043213,
+        "rmse": 0.26550331711769104,
+        "r2": 0.8514670729637146,
+        "correlation": 0.9262842755098923,
+        "units": "m"
+      },
+      "wind_speed": {
+        "mae": 1.0145574808120728,
+        "rmse": 1.386447787284851,
+        "r2": 0.7171139717102051,
+        "correlation": 0.8594073043147034,
+        "units": "m s-1"
+      },
+      "wind_direction": {
+        "mae": 10.93386173248291,
+        "rmse": 18.783809661865234,
+        "r2": null,
+        "correlation": 0.8184651136398315,
+        "units": "degrees"
+      },
+      "pressure": {
+        "mae": 0.8870358467102051,
+        "rmse": 1.12814199924469,
+        "r2": 0.8495962619781494,
+        "correlation": 0.9251610935450131,
+        "units": "hPa"
+      }
+    },
+    "seven_day_mean": {
+      "sst": {
+        "mae": 0.2391613870859146,
+        "rmse": 0.33852171897888184,
+        "r2": 0.8420789837837219,
+        "correlation": 0.9228913703164783,
+        "units": "degrees_C"
+      },
+      "salinity": {
+        "mae": 0.2167857587337494,
+        "rmse": 0.3422447741031647,
+        "r2": 0.8065252304077148,
+        "correlation": 0.8981643846833895,
+        "units": "1e-3"
+      },
+      "u_current": {
+        "mae": 0.10279743373394012,
+        "rmse": 0.14132165908813477,
+        "r2": 0.7656447291374207,
+        "correlation": 0.8780525424541616,
+        "units": "m s-1"
+      },
+      "v_current": {
+        "mae": 0.10551027208566666,
+        "rmse": 0.1401265263557434,
+        "r2": 0.7015054225921631,
+        "correlation": 0.8438848934797288,
+        "units": "m s-1"
+      },
+      "swh": {
+        "mae": 0.36184337735176086,
+        "rmse": 0.4977382719516754,
+        "r2": 0.47798264026641846,
+        "correlation": 0.7154084768084505,
+        "units": "m"
+      },
+      "wind_speed": {
+        "mae": 1.5509105920791626,
+        "rmse": 2.0479798316955566,
+        "r2": 0.3827574849128723,
+        "correlation": 0.6535347648661111,
+        "units": "m s-1"
+      },
+      "wind_direction": {
+        "mae": 16.55657958984375,
+        "rmse": 26.865337371826172,
+        "r2": null,
+        "correlation": 0.6203564405441284,
+        "units": "degrees"
+      },
+      "pressure": {
+        "mae": 1.671836018562317,
+        "rmse": 2.114342212677002,
+        "r2": 0.4716987609863281,
+        "correlation": 0.7126077697534035,
+        "units": "hPa"
+      }
+    },
+    "training_climatology": {
+      "sst": {
+        "mae": 1.1144189834594727,
+        "rmse": 1.361209750175476,
+        "r2": -1.5533883571624756,
+        "correlation": 0.12945388561623858,
+        "units": "degrees_C"
+      },
+      "salinity": {
+        "mae": 0.6526964902877808,
+        "rmse": 0.8736826777458191,
+        "r2": -0.2608344554901123,
+        "correlation": 0.4703304637555752,
+        "units": "1e-3"
+      },
+      "u_current": {
+        "mae": 0.23939494788646698,
+        "rmse": 0.3195895254611969,
+        "r2": -0.19851207733154297,
+        "correlation": 0.02512257274042573,
+        "units": "m s-1"
+      },
+      "v_current": {
+        "mae": 0.1946999430656433,
+        "rmse": 0.2584902346134186,
+        "r2": -0.015743613243103027,
+        "correlation": 0.11586919380206248,
+        "units": "m s-1"
+      },
+      "swh": {
+        "mae": 0.7422990798950195,
+        "rmse": 0.9187325835227966,
+        "r2": -0.7785296440124512,
+        "correlation": 0.4136861837742207,
+        "units": "m"
+      },
+      "wind_speed": {
+        "mae": 2.916989803314209,
+        "rmse": 3.4374136924743652,
+        "r2": -0.7388738393783569,
+        "correlation": 0.13643326980095227,
+        "units": "m s-1"
+      },
+      "wind_direction": {
+        "mae": 98.85572052001953,
+        "rmse": 108.2992172241211,
+        "r2": null,
+        "correlation": 0.029471371322870255,
+        "units": "degrees"
+      },
+      "pressure": {
+        "mae": 5.22244119644165,
+        "rmse": 5.954735279083252,
+        "r2": -3.1904053688049316,
+        "correlation": 0.3590522977627055,
+        "units": "hPa"
+      }
+    }
+  },
+  "diagnostic_note": "Checkpoint was trained on only the subset recorded above; its metrics are preliminary, not a full-data baseline.",
+  "physical_plausibility": {
+    "pigt": {
+      "sst": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 26.9283504486084,
+        "prediction_max": 29.808631896972656
+      },
+      "salinity": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 26.587133407592773,
+        "prediction_max": 34.403900146484375
+      },
+      "u_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -0.7410349249839783,
+        "prediction_max": 0.512508749961853
+      },
+      "v_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -0.7866755723953247,
+        "prediction_max": 0.44802922010421753
+      },
+      "swh": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.7812762260437012,
+        "prediction_max": 2.44999098777771
+      },
+      "wind_speed": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 1.7670607566833496,
+        "prediction_max": 8.501140594482422
+      },
+      "wind_direction": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 21.936798095703125,
+        "prediction_max": 247.81539916992188
+      },
+      "pressure": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 1006.4928588867188,
+        "prediction_max": 1012.630615234375
+      }
+    },
+    "persistence": {
+      "sst": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 24.432687759399414,
+        "prediction_max": 32.82426452636719
+      },
+      "salinity": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 24.363937377929688,
+        "prediction_max": 35.17192840576172
+      },
+      "u_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -1.0806374549865723,
+        "prediction_max": 1.8326722383499146
+      },
+      "v_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -1.2059252262115479,
+        "prediction_max": 1.5015279054641724
+      },
+      "swh": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.13374996185302734,
+        "prediction_max": 5.852499961853027
+      },
+      "wind_speed": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.07836771011352539,
+        "prediction_max": 16.807817459106445
+      },
+      "wind_direction": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.08544921875,
+        "prediction_max": 359.8472900390625
+      },
+      "pressure": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 988.0767211914062,
+        "prediction_max": 1011.380615234375
+      }
+    },
+    "seven_day_mean": {
+      "sst": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 24.93745231628418,
+        "prediction_max": 32.70563888549805
+      },
+      "salinity": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 25.134017944335938,
+        "prediction_max": 35.114017486572266
+      },
+      "u_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -0.9154555201530457,
+        "prediction_max": 1.7767174243927002
+      },
+      "v_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -1.135407567024231,
+        "prediction_max": 1.4111357927322388
+      },
+      "swh": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.17196428775787354,
+        "prediction_max": 4.166605472564697
+      },
+      "wind_speed": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 1.0973939895629883,
+        "prediction_max": 13.81187629699707
+      },
+      "wind_direction": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 79.09890747070312,
+        "prediction_max": 270.72955322265625
+      },
+      "pressure": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 995.71826171875,
+        "prediction_max": 1010.57861328125
+      }
+    },
+    "training_climatology": {
+      "sst": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 27.529565811157227,
+        "prediction_max": 29.33160972595215
+      },
+      "salinity": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 28.991819381713867,
+        "prediction_max": 33.47746658325195
+      },
+      "u_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -0.15257619321346283,
+        "prediction_max": 0.3013265132904053
+      },
+      "v_current": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": -0.12290032207965851,
+        "prediction_max": 0.26407334208488464
+      },
+      "swh": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.39435285329818726,
+        "prediction_max": 1.6580873727798462
+      },
+      "wind_speed": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 2.77841854095459,
+        "prediction_max": 6.083840370178223
+      },
+      "wind_direction": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 0.0415802001953125,
+        "prediction_max": 359.76129150390625
+      },
+      "pressure": {
+        "fraction_outside_broad_physical_bounds": 0.0,
+        "prediction_min": 1009.72802734375,
+        "prediction_max": 1010.4791259765625
+      }
+    }
+  }
+}

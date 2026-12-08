@@ -82,7 +82,7 @@ All scripts must be run from the **repository root** (not from a subdirectory).
 |---|---|---|
 | `PIGT_MAX_EPOCHS` | `50` | Maximum training epochs |
 | `PIGT_MAX_TRAIN_SAMPLES` | *(all 549)* | Limit to first N training sequences |
-| `PIGT_CHECKPOINT_NAME` | `pigt_8target_best.pt` | Output checkpoint filename |
+| `PIGT_CHECKPOINT_NAME` | `pigt_8target_full.pt` | Output checkpoint filename (must not already exist) |
 | `PIGT_RUN_LABEL` | `FULL TRAINING` | Label printed/saved in checkpoint |
 
 ---
@@ -164,6 +164,30 @@ python -m http.server 8089 --directory dashboard
 | `results/checkpoints/pigt_8target_best.pt` | Full training output — **not yet produced** |
 | `results/checkpoints/pigt_best.pt` | Old SST-only single-target checkpoint (leave untouched) |
 | `results/checkpoints/gcn_baseline_best.pt` | SST-only GCN baseline |
+
+## Diagnosis, baselines, and improved model
+
+See [`results/diagnosis_report.md`](results/diagnosis_report.md) for the data audit, validation-based model selection, physical-unit metrics, root-cause analysis, limitations, and research references.
+
+```powershell
+# Re-evaluate the saved incumbent against persistence and moving/training means
+.\.venv\Scripts\python.exe src/models/diagnose_forecasting.py
+
+# Fit the fixed Ridge baseline once, or reuse its saved artifact on later runs
+.\.venv\Scripts\python.exe src/models/evaluate_linear_baseline.py
+.\.venv\Scripts\python.exe src/models/predict_ridge.py
+
+# Train the residual graph-temporal model (best state selected on validation)
+.\.venv\Scripts\python.exe src/models/train_improved_pigt.py
+
+# Evaluate validation before evaluating test after model selection
+$env:PIGT_EVAL_SPLIT = 'val'
+.\.venv\Scripts\python.exe src/models/evaluate_improved_pigt.py
+$env:PIGT_EVAL_SPLIT = 'test'
+.\.venv\Scripts\python.exe src/models/evaluate_improved_pigt.py
+```
+
+The improved architecture is not considered selected until a full training run is evaluated against Ridge and persistence on validation. Its current checkpoint is only a smoke artifact.
 
 ---
 

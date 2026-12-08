@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "train_samples": 2,
+  "validation_samples": 1,
+  "experiment_config": {
+    "temporal_type": "transformer",
+    "use_graph": true,
+    "use_temporal": true,
+    "physics_weight": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.40373919904232025,
+        "data_loss": 0.40373919904232025,
+        "physics_loss": 0.0,
+        "physical_violation_fraction": 0.0
+      },
+      "validation": {
+        "loss": 0.6741164922714233,
+        "data_loss": 0.6741164922714233,
+        "physics_loss": 4.888921012025094e-06,
+        "physical_violation_fraction": 0.0008603736641816795
+      },
+      "lr": 0.001,
+      "seconds": 2.140873908996582
+    }
+  ]
+}
