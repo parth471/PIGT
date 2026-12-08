@@ -1,0 +1,22 @@
+{
+  "experiment": "PIGT Epoch 18",
+  "seed": 42,
+  "device": "cpu",
+  "train_samples": 549,
+  "validation_samples": 118,
+  "temporal_type": "transformer",
+  "use_graph": true,
+  "use_temporal": true,
+  "physics_weight": 0.0,
+  "hidden_dimension": 32,
+  "dropout": 0.1,
+  "batch_size": 1,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "scheduler": "ReduceLROnPlateau",
+  "best_epoch": 18,
+  "best_validation_loss": 0.09558956833335303,
+  "maximum_epochs": 40,
+  "early_stopping_patience": 6
+}
