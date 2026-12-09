@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -17,18 +17,6 @@ pigt_env/
 .netrc
 credentials*
 
-# Large raw / processed datasets
-data/raw/
-data/processed/
-*.nc
-
-# Large generated ML datasets
-*.npy
-*.pkl
-*.pt
-*.pth
-*.ckpt
-
 # Jupyter
 .ipynb_checkpoints/
 
@@ -43,8 +31,13 @@ Thumbs.db
 # Existing large generated file
 PIGT_GNN_practice/data/processed_nodes.csv
 
-# Large generated prediction artifacts
+# Large generated prediction artifacts (selected exclusions)
 results/diagnostics/pigt_improved_smoke_v3_val_predictions.npz
 results/diagnostics/validation/val_predictions.npz
 results/diagnostics/ridge_test_predictions.npz
 results/diagnostics/test_predictions.npz
+
+data/final/X_train.npy
+data/final/metadata_old.json
+results/training/pigt_transformer_full_history_epoch18_backup.json
+results/checkpoints/pigt_transformer_full_best_epoch18_backup.pt
