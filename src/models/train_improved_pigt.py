@@ -12,6 +12,7 @@ import numpy as np
 import torch
 
 from improved_pigt import ImprovedPIGT
+from reconstructed_train import ReconstructedTrainX
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "final"
@@ -138,15 +139,22 @@ def main():
     with open(DATA / "feature_scaler.pkl", "rb") as f:
         bundle = pickle.load(f)
     fs, ts = bundle["features"], bundle["targets"]
-    Xtr = np.load(DATA / "X_train.npy", mmap_mode="r")
-    Ytr = np.load(DATA / "Y_train.npy", mmap_mode="r")
+    Ytr_full = np.load(DATA / "Y_train.npy", mmap_mode="r")
+    mean, std = target_stats(Ytr_full, ts)  # strict training-target-only fit
+    x_train_path = DATA / "X_train.npy"
+    if x_train_path.exists():
+        Xtr = np.load(x_train_path, mmap_mode="r")
+        Ytr = Ytr_full
+    else:
+        print("X_train.npy not present locally; reconstructing exact windows from Y_train.npy + X_val.npy[0].")
+        Xtr = ReconstructedTrainX(DATA, latest_day_only=(not USE_TEMPORAL))
+        Ytr = Xtr.corresponding_y()
     Xv = np.load(DATA / "X_val.npy", mmap_mode="r")
     Yv = np.load(DATA / "Y_val.npy", mmap_mode="r")
     if MAX_TRAIN:
         Xtr, Ytr = Xtr[:MAX_TRAIN], Ytr[:MAX_TRAIN]
     if MAX_VAL:
         Xv, Yv = Xv[:MAX_VAL], Yv[:MAX_VAL]
-    mean, std = target_stats(Ytr, ts)  # strict training-target-only fit
     graph = torch.load(GRAPH, map_location="cpu", weights_only=True)
     if graph["num_nodes"] != Xtr.shape[2] or graph["edge_index"].min() < 0 or graph["edge_index"].max() >= graph["num_nodes"]:
         raise ValueError("Graph node indexing does not match the arrays")

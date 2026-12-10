@@ -190,6 +190,23 @@
     if (!dashboardData) return;
     const nNodes = document.querySelector('#kpi-nodes .kpi-value');
     if (nNodes) nNodes.textContent = (dashboardData.meta.n_nodes || 12204).toLocaleString();
+
+    const badge = document.querySelector('.preliminary-badge');
+    if (badge && dashboardData.meta.model_label) {
+      badge.textContent = dashboardData.meta.model_label.toUpperCase();
+      if (!dashboardData.meta.is_demo) {
+        badge.style.background = 'rgba(16, 185, 129, 0.16)';
+        badge.style.color = '#34d399';
+        badge.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+      }
+    }
+
+    const kpiVal = document.querySelector('#kpi-overall-mae .kpi-value');
+    const kpiLbl = document.querySelector('#kpi-overall-mae .kpi-label');
+    if (kpiVal && kpiLbl && dashboardData.meta.sst_r2 !== undefined && dashboardData.meta.sst_r2 !== null) {
+      kpiVal.textContent = dashboardData.meta.sst_r2.toFixed(4);
+      kpiLbl.textContent = `SST R² (${dashboardData.meta.model_label || 'Test'})`;
+    }
   }
 
   function renderOverviewCharts() {
@@ -524,18 +541,18 @@
       if (selectedMapLayer === 'class') {
         color = CLASS_CONFIG[label]?.color || '#3b82f6';
       } else if (selectedMapLayer === 'storm_index') {
-        const p = sampleDist?.node_proba?.[i];
-        const stormScore = (p?.[4] || 0) * 3.0 + (p?.[2] || 0) * 1.5;
-        color = stormScore > 1.5 ? '#ef4444' : (stormScore > 0.8 ? '#f59e0b' : '#38bdf8');
+        const val = sampleDist?.storm_index?.[i];
+        const stormScore = val !== undefined ? val : ((sampleDist?.node_proba?.[i]?.[4] || 0) * 3.0 + (sampleDist?.node_proba?.[i]?.[2] || 0) * 1.5);
+        color = stormScore >= 1.5 ? '#ef4444' : (stormScore >= 0.8 ? '#f59e0b' : '#38bdf8');
       } else if (selectedMapLayer === 'sst_anomaly') {
-        const norm = (lat - 10) / 10;
-        color = norm > 0.6 ? '#f87171' : (norm > 0.3 ? '#fbbf24' : '#38bdf8');
+        const val = sampleDist?.sst_anomaly?.[i] ?? 0;
+        color = val >= 1.0 ? '#ef4444' : (val >= 0.3 ? '#fbbf24' : (val <= -0.5 ? '#60a5fa' : '#38bdf8'));
       } else if (selectedMapLayer === 'swh') {
-        const norm = (lat + lon - 90) / 20;
-        color = norm > 0.6 ? '#ef4444' : (norm > 0.3 ? '#f59e0b' : '#22c55e');
+        const val = sampleDist?.swh?.[i] ?? 1.0;
+        color = val >= 2.5 ? '#ef4444' : (val >= 1.5 ? '#f59e0b' : '#22c55e');
       } else if (selectedMapLayer === 'wind_speed') {
-        const norm = (lon - 80) / 10;
-        color = norm > 0.5 ? '#a78bfa' : '#38bdf8';
+        const val = sampleDist?.wind_speed?.[i] ?? 5.0;
+        color = val >= 12.0 ? '#ef4444' : (val >= 7.0 ? '#a78bfa' : '#38bdf8');
       }
 
       ctx.beginPath();
@@ -800,19 +817,39 @@
   // 6. MODEL METRICS TAB
   // ============================================================
   function renderModelMetricsTab() {
+    const notice = document.querySelector('#section-models .preliminary-notice');
+    if (notice && dashboardData.meta?.rapid5_note && !dashboardData.meta?.is_demo) {
+      notice.innerHTML = `<strong>${dashboardData.meta.model_label}</strong> — ${dashboardData.meta.rapid5_note}`;
+    }
     renderModelMaeChart();
     renderModelR2Chart();
     renderMetricsTable();
     renderTrainingHistoryChart();
   }
 
+  function _selectPrimaryComparisonRows() {
+    const comp = dashboardData.model_comparison || [];
+    const preferred = dashboardData.meta?.model_label;
+    let rows = preferred ? comp.filter((m) => m.model === preferred) : [];
+    if (rows.length === 0) rows = comp.filter((m) => m.model.includes('PIGT'));
+    if (rows.length === 0 && dashboardData.rapid5_metrics) {
+      rows = Object.entries(dashboardData.rapid5_metrics).map(([target, m]) => ({
+        target,
+        mae: m.mae ?? m.circular_mae ?? 0,
+        r2: m.r2 ?? null,
+        units: m.units || '',
+      }));
+    }
+    return rows;
+  }
+
   function renderModelMaeChart() {
     const ctx = document.getElementById('chart-model-mae');
-    if (!ctx || !dashboardData.model_comparison) return;
+    if (!ctx) return;
 
-    const rapid5 = dashboardData.model_comparison.filter((m) => m.model.includes('RAPID5'));
-    const labels = rapid5.map((m) => VAR_TITLES[m.target] || m.target);
-    const maes = rapid5.map((m) => m.mae);
+    const rows = _selectPrimaryComparisonRows();
+    const labels = rows.map((m) => VAR_TITLES[m.target] || m.target);
+    const maes = rows.map((m) => m.mae);
 
     if (charts.modelMae) charts.modelMae.destroy();
     charts.modelMae = new Chart(ctx, {
@@ -820,7 +857,7 @@
       data: {
         labels,
         datasets: [{
-          label: 'PIGT RAPID5 MAE',
+          label: `${dashboardData.meta?.model_label || 'PIGT'} MAE`,
           data: maes,
           backgroundColor: 'rgba(129, 140, 248, 0.7)',
           borderColor: '#818cf8',
@@ -835,7 +872,7 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => ` MAE: ${ctx.parsed.y} ${rapid5[ctx.dataIndex]?.units || ''}`
+              label: (ctx) => ` MAE: ${ctx.parsed.y} ${rows[ctx.dataIndex]?.units || ''}`
             }
           }
         },
@@ -849,11 +886,11 @@
 
   function renderModelR2Chart() {
     const ctx = document.getElementById('chart-model-r2');
-    if (!ctx || !dashboardData.model_comparison) return;
+    if (!ctx) return;
 
-    const rapid5 = dashboardData.model_comparison.filter((m) => m.model.includes('RAPID5'));
-    const labels = rapid5.map((m) => VAR_TITLES[m.target] || m.target);
-    const r2s = rapid5.map((m) => m.r2);
+    const rows = _selectPrimaryComparisonRows().filter((m) => m.r2 !== null && m.r2 !== undefined);
+    const labels = rows.map((m) => VAR_TITLES[m.target] || m.target);
+    const r2s = rows.map((m) => m.r2);
 
     if (charts.modelR2) charts.modelR2.destroy();
     charts.modelR2 = new Chart(ctx, {
@@ -863,7 +900,7 @@
         datasets: [{
           label: 'R² Score',
           data: r2s,
-          backgroundColor: r2s.map((v) => v > 0.5 ? 'rgba(34, 197, 94, 0.7)' : (v > 0 ? 'rgba(245, 158, 11, 0.7)' : 'rgba(239, 68, 68, 0.7)')),
+          backgroundColor: r2s.map((v) => v > 0.8 ? 'rgba(34, 197, 94, 0.7)' : (v > 0.5 ? 'rgba(245, 158, 11, 0.7)' : 'rgba(239, 68, 68, 0.7)')),
           borderRadius: 6,
         }]
       },
@@ -873,7 +910,7 @@
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-          y: { min: -0.2, max: 1.0, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
+          y: { min: 0.0, max: 1.0, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
         }
       }
     });
@@ -901,8 +938,9 @@
     Object.entries(dashboardData.rapid5_metrics).forEach(([varKey, m]) => {
       const mae = m.mae !== undefined ? m.mae.toFixed(4) : (m.circular_mae ? `${m.circular_mae}° (circ)` : '—');
       const rmse = m.rmse !== undefined ? m.rmse.toFixed(4) : (m.circular_rmse ? `${m.circular_rmse}° (circ)` : '—');
-      const r2 = m.r2 !== undefined ? m.r2.toFixed(4) : 'N/A (circular)';
-      const r2Class = m.r2 > 0.5 ? 'good' : (m.r2 > 0 ? 'ok' : (m.r2 !== undefined ? 'bad' : 'na'));
+      const r2 = (m.r2 !== undefined && m.r2 !== null) ? m.r2.toFixed(4) : 'N/A (circular)';
+      const r2Class = (m.r2 !== null && m.r2 !== undefined) ? (m.r2 > 0.8 ? 'good' : (m.r2 > 0.5 ? 'ok' : 'bad')) : 'na';
+      const statusLabel = dashboardData.meta?.is_demo ? 'Preliminary' : 'Test Split';
 
       html += `
         <tr>
@@ -911,7 +949,7 @@
           <td>${mae}</td>
           <td>${rmse}</td>
           <td class="${r2Class}">${r2}</td>
-          <td><span class="card-badge preliminary">Preliminary</span></td>
+          <td><span class="card-badge ${dashboardData.meta?.is_demo ? 'preliminary' : ''}">${statusLabel}</span></td>
         </tr>
       `;
     });
@@ -924,10 +962,11 @@
     const ctx = document.getElementById('chart-training');
     if (!ctx) return;
 
-    // From Person 3 Handoff Section 8 (RAPID5 5 epochs)
-    const epochs = [1, 2, 3, 4, 5];
-    const trainLoss = [0.5947, 0.3370, 0.2941, 0.2585, 0.2455];
-    const valLoss = [1.5349, 1.3023, 1.1212, 1.0054, 1.4841];
+    const th = dashboardData.training_history;
+    const epochs = (th && th.epochs && th.epochs.length > 0) ? th.epochs : [1, 2, 3, 4, 5];
+    const trainLoss = (th && th.train_loss && th.train_loss.length > 0) ? th.train_loss : [0.5947, 0.3370, 0.2941, 0.2585, 0.2455];
+    const valLoss = (th && th.val_loss && th.val_loss.length > 0) ? th.val_loss : [1.5349, 1.3023, 1.1212, 1.0054, 1.4841];
+    const bestEpoch = (th && th.best_epoch) ? th.best_epoch : 4;
 
     if (charts.training) charts.training.destroy();
     charts.training = new Chart(ctx, {
@@ -942,7 +981,7 @@
             backgroundColor: 'rgba(56, 189, 248, 0.1)',
             borderWidth: 2,
             tension: 0.3,
-            pointRadius: 4,
+            pointRadius: 3,
           },
           {
             label: 'Val Loss (Std MSE)',
@@ -950,8 +989,8 @@
             borderColor: '#f59e0b',
             borderWidth: 2.5,
             tension: 0.3,
-            pointRadius: [4, 4, 4, 8, 4], // highlight epoch 4
-            pointBackgroundColor: ['#f59e0b', '#f59e0b', '#f59e0b', '#22c55e', '#f59e0b'],
+            pointRadius: epochs.map((e) => e === bestEpoch ? 7 : 3),
+            pointBackgroundColor: epochs.map((e) => e === bestEpoch ? '#22c55e' : '#f59e0b'),
           }
         ]
       },
@@ -963,7 +1002,7 @@
           tooltip: {
             callbacks: {
               afterBody: (ctx) => {
-                if (ctx[0]?.dataIndex === 3) return 'Best Validation Checkpoint (Epoch 4)';
+                if (epochs[ctx[0]?.dataIndex] === bestEpoch) return `Best Validation Checkpoint (Epoch ${bestEpoch})`;
                 return '';
               }
             }

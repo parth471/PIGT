@@ -1,7 +1,8 @@
 {
   "model": "random_forest",
-  "accuracy": 0.9999,
-  "weighted_f1": 0.999900022323272,
+  "split_mode": "chronological",
+  "accuracy": 0.7786416666666667,
+  "weighted_f1": 0.7897796913679609,
   "class_names": [
     "CALM",
     "MODERATE",
@@ -11,99 +12,99 @@
   ],
   "per_class": {
     "CALM": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 3468.0
+      "precision": 0.15450054884742043,
+      "recall": 0.9398998330550918,
+      "f1-score": 0.2653782700919161,
+      "support": 599.0
     },
     "MODERATE": {
-      "precision": 1.0,
-      "recall": 0.9998408656906429,
-      "f1-score": 0.9999204265138856,
-      "support": 18852.0
+      "precision": 0.8878176855781903,
+      "recall": 0.8453572593156194,
+      "f1-score": 0.8660673611322015,
+      "support": 101201.0
     },
     "ROUGH_SEAS": {
-      "precision": 0.9989484752891693,
-      "recall": 1.0,
-      "f1-score": 0.9994739610731194,
-      "support": 2850.0
+      "precision": 0.3695652173913043,
+      "recall": 0.410683906090507,
+      "f1-score": 0.38904109589041097,
+      "support": 17634.0
     },
     "HEAT_STRESS": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 4812.0
+      "precision": 0.28125,
+      "recall": 0.1431095406360424,
+      "f1-score": 0.18969555035128804,
+      "support": 566.0
     },
     "STORM": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 18.0
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
     },
-    "accuracy": 0.9999,
+    "accuracy": 0.7786416666666667,
     "macro avg": {
-      "precision": 0.9997896950578339,
-      "recall": 0.9999681731381287,
-      "f1-score": 0.999878877517401,
-      "support": 30000.0
+      "precision": 0.338626690363383,
+      "recall": 0.4678101078194521,
+      "f1-score": 0.3420364554931633,
+      "support": 120000.0
     },
     "weighted avg": {
-      "precision": 0.9999001051524711,
-      "recall": 0.9999,
-      "f1-score": 0.999900022323272,
-      "support": 30000.0
+      "precision": 0.8051390330869692,
+      "recall": 0.7786416666666667,
+      "f1-score": 0.7897796913679609,
+      "support": 120000.0
     }
   },
   "confusion_matrix": [
     [
-      3468,
-      0,
+      563,
+      36,
       0,
       0,
       0
     ],
     [
+      3081,
+      85551,
+      12354,
+      207,
+      8
+    ],
+    [
       0,
-      18849,
-      3,
+      10289,
+      7242,
       0,
+      103
+    ],
+    [
+      0,
+      485,
+      0,
+      81,
       0
     ],
     [
       0,
       0,
-      2850,
+      0,
       0,
       0
-    ],
-    [
-      0,
-      0,
-      0,
-      4812,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      18
     ]
   ],
   "feature_importance": {
-    "storm_index": 0.3074613240099526,
-    "wind_speed_pred": 0.20345343334403757,
-    "sst_spatial_anomaly": 0.16088715306836698,
-    "wind_speed_change": 0.10436158933476128,
-    "wave_steepness": 0.08785529610119346,
-    "swh_pred": 0.08418251056804701,
-    "marine_heat_stress": 0.045421174540600885,
-    "wind_7d_std": 0.002198017899401108,
-    "pressure_change": 0.001343305103266338,
-    "sst_7d_std": 0.001084115605004092,
-    "current_magnitude": 0.0009220714776134816,
-    "swh_7d_max": 0.0008300089477550951
+    "storm_index": 0.1970918894490419,
+    "swh_pred": 0.1615669636635747,
+    "sst_spatial_anomaly": 0.13452460754333784,
+    "wind_speed_pred": 0.12465641082436266,
+    "marine_heat_stress": 0.10703645602075419,
+    "wave_steepness": 0.060110354434859244,
+    "wind_speed_change": 0.05936765170886203,
+    "swh_7d_max": 0.0492616708043385,
+    "wind_7d_std": 0.040041349383231534,
+    "pressure_change": 0.03705911673243765,
+    "sst_7d_std": 0.019634478171952952,
+    "current_magnitude": 0.00964905126324686
   },
   "classifier_features": [
     "storm_index",
@@ -118,5 +119,6 @@
     "sst_7d_std",
     "swh_7d_max",
     "wind_7d_std"
-  ]
+  ],
+  "label_source": "observed_ground_truth"
 }

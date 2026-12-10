@@ -41,3 +41,13 @@ data/final/X_train.npy
 data/final/metadata_old.json
 results/training/pigt_transformer_full_history_epoch18_backup.json
 results/checkpoints/pigt_transformer_full_best_epoch18_backup.pt
+
+# Generated feature/classification arrays and large prediction dumps
+data/features/features.npy
+data/features/physical_summary.npz
+data/classification/classifier.pkl
+data/classification/classification_labels.npy
+data/classification/classification_proba.npy
+data/recommendations/recommendation_labels.npy
+results/diagnostics/pigt_graph_only_best_*_predictions.npz
+results/diagnostics/pigt_v2_best_*_predictions.npz

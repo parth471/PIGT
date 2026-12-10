@@ -184,14 +184,25 @@ def train_classifier(
         X_sub[sl] = features[s, node_indices[s], :][:, CLASSIFIER_FEATURE_INDICES]
         y_sub[sl] = labels[s, node_indices[s]]
 
-    # Stratified split
-    splitter = StratifiedShuffleSplit(
-        n_splits=1, test_size=test_size, random_state=random_state
-    )
-    train_idx, test_idx = next(splitter.split(X_sub, y_sub))
+    # Chronological hold-out split when S >= 5 (train on earlier days, test on later days)
+    # unless a class is missing from train/test, in which case fall back to stratified split.
+    n_train_days = max(1, int(S * (1.0 - test_size)))
+    split_cut = n_train_days * n_sample_nodes
+    use_chrono = (S >= 5) and (len(np.unique(y_sub[:split_cut])) == len(np.unique(y_sub))) and (len(np.unique(y_sub[split_cut:])) >= 2)
+    if use_chrono:
+        train_idx = np.arange(0, split_cut)
+        test_idx = np.arange(split_cut, len(y_sub))
+        split_mode = "chronological"
+    else:
+        splitter = StratifiedShuffleSplit(
+            n_splits=1, test_size=test_size, random_state=random_state
+        )
+        train_idx, test_idx = next(splitter.split(X_sub, y_sub))
+        split_mode = "stratified_shuffle"
 
     X_train, X_test = X_sub[train_idx], X_sub[test_idx]
     y_train, y_test = y_sub[train_idx], y_sub[test_idx]
+    print(f"Split mode: {split_mode}")
 
     print(f"\nTrain set : {len(X_train):,}  samples")
     print(f"Test set  : {len(X_test):,}  samples")
@@ -273,6 +284,7 @@ def train_classifier(
 
     report_dict = {
         "model": model_name,
+        "split_mode": split_mode,
         "accuracy": acc,
         "weighted_f1": f1_w,
         "class_names": CLASS_NAMES,
@@ -365,9 +377,18 @@ def main(args: list[str] | None = None) -> None:
     features = np.load(cfg.features).astype(np.float32)
     print(f"Features shape: {features.shape}")
 
-    # Step 3: create labels
-    print("\nCreating classification labels (Step 3)...")
-    labels_true = create_labels(features)
+    # Step 3: create labels (prefer observed ground-truth hazards if physical_summary.npz exists)
+    phys_summary_path = FEATURE_DIR / "physical_summary.npz"
+    if phys_summary_path.exists():
+        print("\nCreating observed ground-truth hazard labels from physical_summary.npz...")
+        obs_features = np.load(phys_summary_path)["obs_features"].astype(np.float32)
+        labels_true = create_labels(obs_features)
+        label_source = "observed_ground_truth"
+    else:
+        print("\nCreating classification labels from engineered features (demo/fallback)...")
+        labels_true = create_labels(features)
+        label_source = "forecast_rules"
+    print(f"Label source: {label_source}")
     print("Label distribution (all samples × nodes):")
     for c, name in enumerate(CLASS_NAMES):
         count = int((labels_true == c).sum())
@@ -380,6 +401,7 @@ def main(args: list[str] | None = None) -> None:
         model_name=cfg.model,
         n_sample_nodes=cfg.n_sample_nodes,
     )
+    report["label_source"] = label_source
 
     # Full inference
     print("\nRunning full inference over all nodes...")

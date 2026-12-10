@@ -67,6 +67,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import pickle
 import sys
 from pathlib import Path
 
@@ -126,28 +127,50 @@ FEATURE_NAMES = [
 # Core engine
 # ---------------------------------------------------------------------------
 
+def _inverse_scale_8ch(arr: np.ndarray, scalers: dict) -> np.ndarray:
+    """Inverse-transform an [..., 8] standardized array into physical units."""
+    out = np.empty_like(arr, dtype=np.float32)
+    for j, name in enumerate(TARGET_ORDER):
+        s = scalers[name]
+        vals = arr[..., j] * float(s.scale_[0]) + float(s.mean_[0])
+        if name == "wind_direction":
+            vals = np.mod(vals, 360.0)
+        out[..., j] = vals
+    return out
+
+
 def engineer_features(
     predictions: np.ndarray,          # [S, N, 8]  predicted values (standardised or physical)
     targets:     np.ndarray,          # [S, N, 8]  observed next-day values
     X_history:   np.ndarray,          # [S, 7, N, 13] historical input windows
     target_scalers: dict | None = None,
+    feature_scalers: dict | None = None,
 ) -> np.ndarray:
     """
     Build the feature matrix.
 
     Parameters
     ----------
-    predictions : [S, N, 8]  PIGT predicted next-day values (physical units)
-    targets     : [S, N, 8]  actual next-day values (physical units)
-    X_history   : [S, 7, N, 13] historical input (physical units for rolling stats)
+    predictions : [S, N, 8]  PIGT predicted next-day values
+    targets     : [S, N, 8]  actual next-day values
+    X_history   : [S, 7, N, 13] historical input
     target_scalers : optional dict of sklearn scalers for inverse-transforming
-                     standardised arrays; if None arrays are assumed to be in
-                     physical units already.
+                     standardised predictions/targets; if None arrays are assumed
+                     to be in physical units already.
+    feature_scalers : optional dict of sklearn scalers for inverse-transforming
+                      X_history[..., :8] (defaults to target_scalers if omitted).
 
     Returns
     -------
     features : [S, N, 26]  float32
     """
+    if target_scalers is not None:
+        predictions = _inverse_scale_8ch(np.asarray(predictions, dtype=np.float32), target_scalers)
+        targets = _inverse_scale_8ch(np.asarray(targets, dtype=np.float32), target_scalers)
+        hist_scalers = feature_scalers if feature_scalers is not None else target_scalers
+        X_hist_phys = np.array(X_history, dtype=np.float32, copy=True)
+        X_hist_phys[..., :8] = _inverse_scale_8ch(X_hist_phys[..., :8], hist_scalers)
+        X_history = X_hist_phys
 
     S, N, _ = predictions.shape
     F = len(FEATURE_NAMES)
@@ -322,9 +345,18 @@ def main(args: list[str] | None = None) -> None:
         help="Run in demo mode with synthesised data (no real predictions needed)"
     )
     parser.add_argument(
+        "--pred-npz", type=Path, default=None,
+        help="Optional compressed .npz with standardized 'predictions' and 'truth' arrays"
+    )
+    parser.add_argument(
+        "--scaler", type=Path,
+        default=ROOT / "data" / "final" / "feature_scaler.pkl",
+        help="Path to feature_scaler.pkl for standardized inputs (pass 'none' if already physical)"
+    )
+    parser.add_argument(
         "--predictions", type=Path,
         default=ROOT / "data" / "final" / "pigt_predictions_test.npy",
-        help="Path to PIGT predicted values [S, N, 8]  (physical units)"
+        help="Path to PIGT predicted values [S, N, 8]"
     )
     parser.add_argument(
         "--targets", type=Path,
@@ -346,6 +378,8 @@ def main(args: list[str] | None = None) -> None:
     print("PIGT — Feature Engineering Pipeline")
     print("=" * 70)
 
+    target_scalers = None
+    feature_scalers = None
     if cfg.demo:
         print("\n[DEMO MODE] Synthesising Bay of Bengal data...")
         predictions, targets, X_history = _make_demo_data(
@@ -353,26 +387,61 @@ def main(args: list[str] | None = None) -> None:
         )
         mode_label = "demo"
     else:
-        for p, name in [(cfg.predictions, "predictions"),
-                        (cfg.targets, "targets"),
-                        (cfg.history, "history")]:
-            if not p.exists():
-                print(f"\n[ERROR] {name} file not found: {p}")
-                print("Run with --demo to use synthesised data, or supply real paths.")
+        if cfg.pred_npz is not None:
+            if not cfg.pred_npz.exists() or not cfg.history.exists():
+                print(f"\n[ERROR] Missing pred-npz or history file: {cfg.pred_npz}, {cfg.history}")
                 sys.exit(1)
+            print(f"\nLoading standardized predictions from {cfg.pred_npz}...")
+            npz = np.load(cfg.pred_npz)
+            predictions = np.asarray(npz["predictions"], dtype=np.float32)
+            targets = np.asarray(npz["truth"], dtype=np.float32)
+            X_history = np.asarray(np.load(cfg.history, mmap_mode="r"), dtype=np.float32)
+        else:
+            for p, name in [(cfg.predictions, "predictions"),
+                            (cfg.targets, "targets"),
+                            (cfg.history, "history")]:
+                if not p.exists():
+                    print(f"\n[ERROR] {name} file not found: {p}")
+                    print("Run with --demo to use synthesised data, or supply real paths.")
+                    sys.exit(1)
 
-        print("\nLoading arrays...")
-        predictions = np.load(cfg.predictions, mmap_mode="r").astype(np.float32)
-        targets     = np.load(cfg.targets,     mmap_mode="r").astype(np.float32)
-        X_history   = np.load(cfg.history,     mmap_mode="r").astype(np.float32)
-        mode_label  = "real"
+            print("\nLoading arrays...")
+            predictions = np.load(cfg.predictions, mmap_mode="r").astype(np.float32)
+            targets     = np.load(cfg.targets,     mmap_mode="r").astype(np.float32)
+            X_history   = np.load(cfg.history,     mmap_mode="r").astype(np.float32)
+
+        if str(cfg.scaler).lower() != "none" and cfg.scaler.exists():
+            with open(cfg.scaler, "rb") as f:
+                bundle = pickle.load(f)
+            target_scalers = bundle["targets"]
+            feature_scalers = bundle["features"]
+        mode_label = "real"
 
     print(f"predictions : {predictions.shape}")
     print(f"targets     : {targets.shape}")
     print(f"X_history   : {X_history.shape}")
 
+    if target_scalers is not None:
+        predictions_phys = _inverse_scale_8ch(predictions, target_scalers)
+        targets_phys = _inverse_scale_8ch(targets, target_scalers)
+        X_hist_phys = np.array(X_history, dtype=np.float32, copy=True)
+        X_hist_phys[..., :8] = _inverse_scale_8ch(X_hist_phys[..., :8], feature_scalers or target_scalers)
+    else:
+        predictions_phys = predictions
+        targets_phys = targets
+        X_hist_phys = X_history
+
     print(f"\nEngineering {len(FEATURE_NAMES)} features...")
-    features = engineer_features(predictions, targets, X_history)
+    features = engineer_features(predictions_phys, targets_phys, X_hist_phys)
+
+    # Also compute observed target-based features for ground-truth hazard validation
+    obs_features = engineer_features(targets_phys, targets_phys, X_hist_phys)
+    np.savez_compressed(
+        FEATURE_DIR / "physical_summary.npz",
+        predictions=predictions_phys,
+        targets=targets_phys,
+        obs_features=obs_features,
+    )
 
     # -----------------------------------------------------------------------
     # Save outputs

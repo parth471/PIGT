@@ -155,20 +155,17 @@ def generate_recommendations(
     tier_labels = np.zeros((S, N), dtype=np.int8)
     sample_summaries = []
 
+    tier_fish_lut = np.array([_ADVISORIES[c]["fisheries"]["tier"] for c in CLASS_NAMES], dtype=np.int8)
+    tier_ship_lut = np.array([_ADVISORIES[c]["shipping"]["tier"] for c in CLASS_NAMES], dtype=np.int8)
+    tier_coast_lut = np.array([_ADVISORIES[c]["coastal"]["tier"] for c in CLASS_NAMES], dtype=np.int8)
+
     for s in range(S):
         labels_s = pred_labels[s]    # [N]
         feats_s  = features[s]       # [N, 26]
 
-        tiers_fisheries = np.zeros(N, dtype=np.int8)
-        tiers_shipping  = np.zeros(N, dtype=np.int8)
-        tiers_coastal   = np.zeros(N, dtype=np.int8)
-
-        for node in range(N):
-            cls_name = CLASS_NAMES[int(labels_s[node])]
-            adv      = _ADVISORIES[cls_name]
-            tiers_fisheries[node] = adv["fisheries"]["tier"]
-            tiers_shipping[node]  = adv["shipping"]["tier"]
-            tiers_coastal[node]   = adv["coastal"]["tier"]
+        tiers_fisheries = tier_fish_lut[labels_s]
+        tiers_shipping  = tier_ship_lut[labels_s]
+        tiers_coastal   = tier_coast_lut[labels_s]
 
         overall = np.maximum(tiers_fisheries,
                   np.maximum(tiers_shipping, tiers_coastal))
@@ -176,7 +173,8 @@ def generate_recommendations(
 
         # Spatial summary
         class_counts = {name: int((labels_s == i).sum()) for i, name in enumerate(CLASS_NAMES)}
-        dominant_class = CLASS_NAMES[int(labels_s.flatten().mean().round())]  # mode approximation
+        dominant_idx = int(np.bincount(labels_s.ravel(), minlength=len(CLASS_NAMES)).argmax())
+        dominant_class = CLASS_NAMES[dominant_idx]
         worst_tier = int(overall.max())
 
         summary = {
