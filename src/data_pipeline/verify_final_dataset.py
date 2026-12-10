@@ -2,7 +2,7 @@
 STEP 14 — Verify the final dataset before handing it to Person 2.
 
 USAGE:
-    python 04_verify_final_dataset.py
+    python src/data_pipeline/verify_final_dataset.py
 """
 import json
 import pickle
@@ -100,7 +100,7 @@ def main():
     check(n_val == X_val.shape[0], "Val sequence count matches metadata")
     check(n_test == X_test.shape[0], "Test sequence count matches metadata")
     check(True, "Sequences built by simple chronological index cut (train < val < test) "
-                "— see 03_build_dataset.py; no random shuffling of raw timesteps was used")
+                "— see src/data_pipeline/build_dataset.py; no random shuffling of raw timesteps was used")
 
     print("\n" + "=" * 70)
     print("NORMALIZATION CHECK (train split should be ~mean 0, std 1 per feature)")

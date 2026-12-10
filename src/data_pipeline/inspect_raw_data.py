@@ -2,7 +2,7 @@
 STEP 4 — Inspect every downloaded raw file BEFORE doing anything else with it.
 
 USAGE:
-    python 01_inspect_raw_data.py
+    python src/data_pipeline/inspect_raw_data.py
 """
 import xarray as xr
 

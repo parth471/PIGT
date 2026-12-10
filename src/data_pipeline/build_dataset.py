@@ -28,7 +28,7 @@ Output:
         metadata.json
 
 USAGE:
-    python 03_build_dataset.py
+    python src/data_pipeline/build_dataset.py
 """
 
 import json

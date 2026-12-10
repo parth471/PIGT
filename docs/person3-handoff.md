@@ -1,3 +1,5 @@
+> Historical handoff notes. Data-pipeline scripts referenced below now live in `src/data_pipeline/`; update commands and paths accordingly when reusing this document.
+
 # PIGT Person 3 Handoff
 
 Prepared from the repository and local artifacts on 2026-10-06. This is a handoff of the current state, not a claim that final model training is complete.
@@ -21,7 +23,7 @@ X_test:  (118, 7, 12204, 13)
 Y_test:  (118, 12204, 8)
 ```
 
-The task is **7 historical daily steps → next-day forecast**. There are 12,204 spatial ocean nodes, 13 input channels, and 8 output channels. Metadata describes the common period as 2022-11-01 through 2024-12-31 (792 daily timesteps) and the split fractions as 70% train, 15% validation, 15% test. `03_build_dataset.py` builds windows in chronological order and cuts the ordered sequence array into those splits. Training samples are shuffled only inside the already-created training split during optimization; the split itself is not randomized. The verifier's temporal-leakage check is **hard-coded as `check(True, ...)`**. It does not inspect dates or independently prove that leakage was prevented; independently verify target dates before treating that check as proof.
+The task is **7 historical daily steps → next-day forecast**. There are 12,204 spatial ocean nodes, 13 input channels, and 8 output channels. Metadata describes the common period as 2022-11-01 through 2024-12-31 (792 daily timesteps) and the split fractions as 70% train, 15% validation, 15% test. `src/data_pipeline/build_dataset.py` builds windows in chronological order and cuts the ordered sequence array into those splits. Training samples are shuffled only inside the already-created training split during optimization; the split itself is not randomized. The verifier's temporal-leakage check is **hard-coded as `check(True, ...)`**. It does not inspect dates or independently prove that leakage was prevented; independently verify target dates before treating that check as proof.
 
 The current input feature order is:
 
@@ -50,7 +52,7 @@ The current target order is:
 7. `wind_direction`
 8. `pressure`
 
-All six saved split arrays are `float32`. The latest `04_verify_final_dataset.py` run reported no NaNs or infinities in any of X/Y train, validation, or test arrays. The check verifies array values and shapes; its temporal-leakage assertion has the limitation above.
+All six saved split arrays are `float32`. The latest `src/data_pipeline/verify_final_dataset.py` run reported no NaNs or infinities in any of X/Y train, validation, or test arrays. The check verifies array values and shapes; its temporal-leakage assertion has the limitation above.
 
 ## 3. Graph
 
@@ -161,7 +163,7 @@ The evaluator reads `X_test`/`Y_test`, loads `pigt_8target_best.pt` by default, 
 - Remote: `origin` → `https://github.com/parth471/PIGT.git`
 - HEAD: `d7d55d74f6ef14cc54ef05dbab741b09ab316035` (`Add eight-target PIGT training and rapid results`)
 - At inspection, local HEAD and `origin/parth_branch` matched (`ahead 0, behind 0`).
-- The latest commit intentionally includes nine paths: `03_build_dataset.py`, `04_verify_final_dataset.py`, `config.py`, `data/final/metadata.json`, `src/models/evaluate_models.py`, `src/models/pigt_model.py`, `src/models/train_pigt.py`, `results/checkpoints/pigt_8target_rapid5.pt`, and `results/evaluation/pigt_8target_rapid5_metrics.json`.
+- The latest commit intentionally includes nine paths: `src/data_pipeline/build_dataset.py`, `src/data_pipeline/verify_final_dataset.py`, `src/data_pipeline/config.py`, `data/final/metadata.json`, `src/models/evaluate_models.py`, `src/models/pigt_model.py`, `src/models/train_pigt.py`, `results/checkpoints/pigt_8target_rapid5.pt`, and `results/evaluation/pigt_8target_rapid5_metrics.json`.
 - Existing local uncommitted state before creating this document: deleted `requirements.txt` and untracked `results/evaluation/pigt_8target_rapid_metrics.json`. This handoff document is also new/untracked until separately committed. There were no staged changes at inspection.
 - `.gitignore` excludes `.venv/`, `*.npy`, `*.pkl`, and `*.pt` (among other generated data). `git ls-files` confirmed that only `data/final/metadata.json` is tracked under `data/final`/`data/graph`; the data arrays, scaler, graph and virtual environment are **not on GitHub**. The RAPID5 checkpoint was explicitly force-added to the commit. Person 3 must obtain the ignored dataset artifacts and graph separately (or rebuild them) before training/evaluating locally.
 - The deletion of `requirements.txt` is local and uncommitted; the pushed HEAD still contains it. That committed manifest lists common data packages and `torch`, but does **not** list `torch-geometric`, which the GCN models require.
@@ -181,7 +183,7 @@ The evaluator reads `X_test`/`Y_test`, loads `pigt_8target_best.pt` by default, 
 2. **Verify the dataset artifacts** after they are available:
 
    ```powershell
-   .\.venv\Scripts\python.exe .\04_verify_final_dataset.py
+   .\.venv\Scripts\python.exe .\src/data_pipeline/verify_final_dataset.py
    ```
 
    Independently inspect target-date split boundaries as well; the verifier's leakage check is not sufficient.
@@ -230,7 +232,7 @@ The evaluator reads `X_test`/`Y_test`, loads `pigt_8target_best.pt` by default, 
 - [ ] Checkout `parth_branch` at or beyond `d7d55d74f6ef14cc54ef05dbab741b09ab316035`.
 - [ ] Create a compatible Python environment; install PyTorch Geometric explicitly.
 - [ ] Obtain the ignored final arrays, scaler, node coordinates and `data/graph/graph.pt`.
-- [ ] Run `04_verify_final_dataset.py`; independently inspect chronological target dates.
+- [ ] Run `src/data_pipeline/verify_final_dataset.py`; independently inspect chronological target dates.
 - [ ] Confirm graph has 12,204 nodes and `[2, 97632]` edges; preserve node order.
 - [ ] Confirm `pigt_model.py` outputs `[B,N,8]` for eight targets in the expected order.
 - [ ] Inspect RAPID5 checkpoint metadata: epoch 4, 40 training sequences, five-epoch run label.

@@ -7,7 +7,7 @@ Output:
     data/processed/merged_bob_daily.nc
 
 USAGE:
-    python 02_align_and_merge.py
+    python src/data_pipeline/align_and_merge.py
 """
 
 import numpy as np

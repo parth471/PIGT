@@ -9,7 +9,7 @@ PREREQUISITES:
        copernicusmarine login
 
 USAGE:
-    python download_copernicus_marine.py
+    python src/data_pipeline/download_copernicus_marine.py
 """
 import copernicusmarine
 

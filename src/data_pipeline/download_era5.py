@@ -14,7 +14,7 @@ PREREQUISITES:
    page on the CDS website and accept its Terms of Use once (manual, one-time).
 
 USAGE:
-    python download_era5.py
+    python src/data_pipeline/download_era5.py
 
 NOTE: This queues an asynchronous request on ECMWF's servers. It can take
 anywhere from a couple of minutes to an hour depending on server load — the
