@@ -54,5 +54,9 @@ results/diagnostics/pigt_v2_best_*_predictions.npz
 
 # Reproducible research exports, one pair per training seed
 results/diagnostics/pigt_v2_seed*_predictions.npz
-results/phase1/*/run.log
-results/phase1/*/*.pt
+# Local compatibility links for the original Phase 1 queue
+/results/phase1/phase1_*
+/results/phase1/scores.csv
+/results/phase1/summary.csv
+/results/phase1_ablations/experiments/**/run.log
+/results/phase1_ablations/experiments/**/*.pt

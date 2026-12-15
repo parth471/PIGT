@@ -104,7 +104,7 @@ def main() -> None:
         json.dump(
             {
                 "split": SPLIT,
-                "checkpoint": str(CHECKPOINT.relative_to(ROOT)),
+                "checkpoint": str(CHECKPOINT.resolve().relative_to(ROOT)),
                 "epoch": ckpt["epoch"],
                 "n_samples": len(X),
                 "per_target_metrics": metrics,

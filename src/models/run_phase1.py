@@ -9,7 +9,7 @@ import sys
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results/phase1"
+OUT = ROOT / "results/phase1_ablations"
 VARIANTS = {
     "full": {},
     "no_messages": {"PIGT_USE_GRAPH": "0"},
@@ -19,12 +19,21 @@ VARIANTS = {
     "no_balance": {"PIGT_BALANCED": "0"},
     "no_penalty": {"PIGT_PHYSICS_WEIGHT": "0"},
 }
+FOLDERS = {
+    "full": "01_full_pigt_v2",
+    "no_messages": "02_without_message_passing",
+    "no_gradients": "03_without_spatial_gradients",
+    "no_spatial": "04_without_spatial_exchange",
+    "no_skip": "05_without_linear_skip",
+    "no_balance": "06_without_loss_balancing",
+    "no_penalty": "07_without_physics_penalty",
+}
 SEEDS = (7, 21, 42)
 
 
 def summarize():
     rows = []
-    for marker in sorted(OUT.glob("*/done.json")):
+    for marker in sorted(OUT.glob("experiments/*/seed_*/done.json")):
         run = json.loads(marker.read_text())
         for split in ("val", "test"):
             metrics = json.loads((marker.parent / f"{split}.json").read_text())
@@ -37,26 +46,26 @@ def summarize():
     full = df.loc[df.variant == "full", keys + ["mae"]].rename(columns={"mae": "full_mae"})
     df = df.merge(full, on=keys, validate="many_to_one")
     df["delta_mae"] = df.mae - df.full_mae
-    df.to_csv(OUT / "scores.csv", index=False)
+    df.to_csv(OUT / "comparisons/per_seed_metrics.csv", index=False)
     summary = df.groupby(["split", "target", "variant"]).agg(
         seeds=("seed", "size"), mae=("mae", "mean"), mae_sd=("mae", "std"),
         rmse=("rmse", "mean"), delta_mae=("delta_mae", "mean"),
         delta_sd=("delta_mae", "std"))
-    summary.to_csv(OUT / "summary.csv")
+    summary.to_csv(OUT / "comparisons/ablation_summary.csv")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="mps")
     args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "comparisons").mkdir(parents=True, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith("PIGT_")}
     env.update(PIGT_V2_DEVICE=args.device, PIGT_METRICS_ONLY="1", OMP_NUM_THREADS="4")
     for seed in SEEDS:
         for variant, flags in VARIANTS.items():
             name = f"phase1_{seed}_{variant}"
-            folder = OUT / name
-            folder.mkdir(exist_ok=True)
+            folder = OUT / "experiments" / FOLDERS[variant] / f"seed_{seed:02d}"
+            folder.mkdir(parents=True, exist_ok=True)
             done = folder / "done.json"
             if done.exists():
                 if json.loads(done.read_text())["device"] != args.device:
