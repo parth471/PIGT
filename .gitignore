@@ -51,3 +51,6 @@ data/classification/classification_proba.npy
 data/recommendations/recommendation_labels.npy
 results/diagnostics/pigt_graph_only_best_*_predictions.npz
 results/diagnostics/pigt_v2_best_*_predictions.npz
+
+# Reproducible research exports, one pair per training seed
+results/diagnostics/pigt_v2_seed*_predictions.npz

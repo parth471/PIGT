@@ -7,6 +7,10 @@ the next day at 12,204 ocean grid nodes.
 Targets, in order: sea surface temperature, salinity, U current, V current,
 significant wave height, wind speed, wind direction, and pressure.
 
+## Research results
+
+See the [three-run comparison and Ridge blend](results/research/report.md) and [reproduction guide](results/research/README.md). Use Git LFS to fetch the prepared arrays and graph. The v2 trainer reconstructs 542 windows when X_train.npy is absent. The full dataset verifier below requires the original X_train.npy.
+
 ## Project structure
 
 ```text

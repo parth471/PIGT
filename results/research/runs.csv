@@ -1,0 +1,4 @@
+seed,checkpoint,device,epochs,best_epoch,validation_loss,seconds
+7,pigt_v2_seed7,cpu,27,21,0.62059868,14051.05237865
+21,pigt_v2_seed21,mps,27,21,0.62934766,2130.98541117
+42,pigt_v2_best,mps,25,25,0.61776539,2042.10820556
