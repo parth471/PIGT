@@ -54,3 +54,5 @@ results/diagnostics/pigt_v2_best_*_predictions.npz
 
 # Reproducible research exports, one pair per training seed
 results/diagnostics/pigt_v2_seed*_predictions.npz
+results/phase1/*/run.log
+results/phase1/*/*.pt

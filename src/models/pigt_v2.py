@@ -153,12 +153,17 @@ class PIGTv2(nn.Module):
         dropout: float = 0.1,
         max_time_steps: int = 7,
         use_graph: bool = True,
+        use_gradients: bool = True,
+        use_skip: bool = True,
     ) -> None:
         super().__init__()
         self.in_features = in_features
         self.hidden = hidden
         self.max_time_steps = max_time_steps
         self.use_graph = use_graph
+        self.use_gradients = use_gradients
+        self.use_skip = use_skip
+        self.gradient_width = phys_grad_features
 
         # Direct linear skip from flattened 7-day local window (+ spatial gradients)
         self.linear_skip = nn.Linear(max_time_steps * in_features + phys_grad_features, 7)
@@ -230,12 +235,16 @@ class PIGTv2(nn.Module):
             raise ValueError(f"Expected at most {self.max_time_steps} timesteps, got {t}")
 
         # 1. Explicit spatial gradients & advection features on latest observed state
-        phys_grads = compute_spatial_gradients(x[:, -1], edge_index, grad_weights)  # [B, N, 10]
+        phys_grads = (compute_spatial_gradients(x[:, -1], edge_index, grad_weights)
+                      if self.use_gradients else x.new_zeros((b, n, self.gradient_width)))
 
         # 2. Direct autoregressive linear skip
-        flat_local = torch.cat([x.permute(0, 2, 1, 3).reshape(b, n, t * f), phys_grads], dim=-1)
-        skip_delta = self.linear_skip(flat_local)
-        skip_dir = self.dir_skip(flat_local)
+        if self.use_skip:
+            flat_local = torch.cat([x.permute(0, 2, 1, 3).reshape(b, n, t * f), phys_grads], dim=-1)
+            skip_delta = self.linear_skip(flat_local)
+            skip_dir = self.dir_skip(flat_local)
+        else:
+            skip_delta = skip_dir = 0.0
 
         # 3. Temporal Transformer per node (unblurred local history)
         h_in = self.input_proj(x).permute(0, 2, 1, 3).reshape(b * n, t, self.hidden)

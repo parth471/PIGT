@@ -36,6 +36,8 @@ def main() -> None:
         hidden=int(exp.get("hidden", 32)),
         transformer_layers=int(exp.get("transformer_layers", 1)),
         use_graph=bool(exp.get("use_graph", True)),
+        use_gradients=bool(exp.get("use_gradients", True)),
+        use_skip=bool(exp.get("use_skip", True)),
     ).to(device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
@@ -110,6 +112,9 @@ def main() -> None:
             f,
             indent=2,
         )
+    if os.environ.get("PIGT_METRICS_ONLY") == "1":
+        print(f"Saved {OUT}")
+        return
     np.savez_compressed(
         ROOT / "results/diagnostics" / f"{CHECKPOINT.stem}_{SPLIT}_predictions.npz",
         predictions=pred,

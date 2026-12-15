@@ -41,6 +41,9 @@ LR = float(os.environ.get("PIGT_V2_LR", "0.0015"))
 DIR_WEIGHT = float(os.environ.get("PIGT_DIRECTION_LOSS_WEIGHT", "1.0"))
 PHYSICS_WEIGHT = float(os.environ.get("PIGT_PHYSICS_WEIGHT", "0.05"))
 USE_GRAPH = os.environ.get("PIGT_USE_GRAPH", "1") == "1"
+USE_GRADIENTS = os.environ.get("PIGT_USE_GRADIENTS", "1") == "1"
+USE_SKIP = os.environ.get("PIGT_USE_SKIP", "1") == "1"
+BALANCED = os.environ.get("PIGT_BALANCED", "1") == "1"
 
 
 def select_device() -> torch.device:
@@ -126,7 +129,7 @@ def run_epoch(
                 mean[positive_channels], device=DEVICE, dtype=linear.dtype
             )
             physics_loss = (torch.relu(-physical_pos) / phys_scale).square().mean()
-            loss = bal_data_loss + PHYSICS_WEIGHT * physics_loss
+            loss = (bal_data_loss if BALANCED else std_data_loss) + PHYSICS_WEIGHT * physics_loss
 
             if train:
                 optimizer.zero_grad(set_to_none=True)
@@ -180,6 +183,8 @@ def main() -> None:
         hidden=HIDDEN,
         transformer_layers=TRANS_LAYERS,
         use_graph=USE_GRAPH,
+        use_gradients=USE_GRADIENTS,
+        use_skip=USE_SKIP,
     ).to(DEVICE)
     print(f"PIGTv2 device={DEVICE} params={sum(p.numel() for p in model.parameters() if p.requires_grad)} train_samples={len(Xtr)}")
 
@@ -191,6 +196,11 @@ def main() -> None:
     if OUT.exists() and os.environ.get("PIGT_V2_OVERWRITE", "0") != "1":
         raise FileExistsError(f"Refusing to overwrite checkpoint {OUT}")
 
+    config = dict(arch="PIGTv2", hidden=HIDDEN, transformer_layers=TRANS_LAYERS,
+                  use_graph=USE_GRAPH, use_gradients=USE_GRADIENTS, use_skip=USE_SKIP,
+                  balanced=BALANCED, physics_weight=PHYSICS_WEIGHT, seed=SEED,
+                  direction_weight=DIR_WEIGHT, epochs=EPOCHS, patience=PATIENCE,
+                  batch_size=BATCH, lr=LR, device=str(DEVICE), train_windows=len(Xtr))
     best, stale, history = float("inf"), 0, []
     for epoch in range(1, EPOCHS + 1):
         tic = time.time()
@@ -201,7 +211,7 @@ def main() -> None:
         history.append(row)
         print(json.dumps(row), flush=True)
         with open(LOG, "w", encoding="utf-8") as f:
-            json.dump({"seed": SEED, "device": str(DEVICE), "hidden": HIDDEN, "transformer_layers": TRANS_LAYERS, "use_graph": USE_GRAPH, "history": history}, f, indent=2)
+            json.dump({**config, "history": history}, f, indent=2)
 
         if va["loss"] < best:
             best, stale = va["loss"], 0
@@ -214,13 +224,7 @@ def main() -> None:
                     "linear_target_mean": torch.from_numpy(mean.copy()),
                     "linear_target_std": torch.from_numpy(std.copy()),
                     "delta_std": torch.from_numpy(delta_std.copy()),
-                    "experiment_config": {
-                        "arch": "PIGTv2",
-                        "hidden": HIDDEN,
-                        "transformer_layers": TRANS_LAYERS,
-                        "use_graph": USE_GRAPH,
-                        "physics_weight": PHYSICS_WEIGHT,
-                    },
+                    "experiment_config": config,
                 },
                 OUT,
             )
