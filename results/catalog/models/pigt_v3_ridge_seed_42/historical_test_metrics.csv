@@ -1,0 +1,9 @@
+split,model,target,mae,rmse,units
+test,v3-42-hybrid,sst,0.08452900,0.11672681,degrees_C
+test,v3-42-hybrid,salinity,0.15678525,0.28554677,1e-3
+test,v3-42-hybrid,u_current,0.07652055,0.10372177,m s-1
+test,v3-42-hybrid,v_current,0.07822326,0.10658608,m s-1
+test,v3-42-hybrid,swh,0.16833537,0.24062964,m
+test,v3-42-hybrid,wind_speed,1.06086195,1.40169300,m s-1
+test,v3-42-hybrid,wind_direction,19.35996670,32.12626744,degrees
+test,v3-42-hybrid,pressure,0.65763513,0.91054319,hPa

@@ -1,0 +1,9 @@
+{
+  "model": "stgcn",
+  "seed": 42,
+  "best_epoch": 17,
+  "epochs": 23,
+  "parameters": 11913,
+  "cpu_ms": 16.055624495493248,
+  "training_seconds": 569.5176174640656
+}

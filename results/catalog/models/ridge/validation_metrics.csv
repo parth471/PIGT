@@ -1,0 +1,9 @@
+split,model,target,seeds,mae,mae_sd,rmse,rmse_sd,r2,units
+val,Ridge,sst,,0.09817026,,0.15247098,,,degrees_C
+val,Ridge,salinity,,0.10027563,,0.17306384,,,1e-3
+val,Ridge,u_current,,0.0702907,,0.09437096,,,m s-1
+val,Ridge,v_current,,0.07123374,,0.09444393,,,m s-1
+val,Ridge,swh,,0.17482767,,0.23342213,,,m
+val,Ridge,wind_speed,,0.96614658,,1.28517409,,,m s-1
+val,Ridge,wind_direction,,10.75704609,,18.32814846,,,degrees
+val,Ridge,pressure,,0.74557187,,0.9529565,,,hPa

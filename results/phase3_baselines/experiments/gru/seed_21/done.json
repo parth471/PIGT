@@ -1,0 +1,9 @@
+{
+  "model": "gru",
+  "seed": 21,
+  "best_epoch": 18,
+  "epochs": 24,
+  "parameters": 4905,
+  "cpu_ms": 6.640042003709823,
+  "training_seconds": 315.91266107559204
+}

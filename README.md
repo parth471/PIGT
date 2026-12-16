@@ -9,6 +9,8 @@ significant wave height, wind speed, wind direction, and pressure.
 
 ## Research results
 
+[Browse results by model](results/README.md) or [compare forecasts side by side](results/catalog/comparisons/skill_vs_persistence.csv).
+
 [Phase 3 baseline protocol](results/phase3_baselines/README.md) covers the nine GRU, DLinear and STGCN runs.
 
 The [Phase 2 PIGT v3 comparison](results/phase2_pigt_v3/README.md) covers the simplified model, three-seed ensemble, Ridge weights and paired uncertainty intervals.

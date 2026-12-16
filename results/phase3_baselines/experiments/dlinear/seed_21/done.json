@@ -1,0 +1,9 @@
+{
+  "model": "dlinear",
+  "seed": 21,
+  "best_epoch": 11,
+  "epochs": 17,
+  "parameters": 135,
+  "cpu_ms": 1.3766459887847304,
+  "training_seconds": 73.78605890274048
+}

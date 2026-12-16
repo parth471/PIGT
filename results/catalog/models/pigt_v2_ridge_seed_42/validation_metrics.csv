@@ -1,0 +1,9 @@
+split,model,target,seeds,mae,mae_sd,rmse,rmse_sd,r2,units
+val,v2-hybrid,sst,,0.08912012,,0.13809194,,,degrees_C
+val,v2-hybrid,salinity,,0.07596206,,0.12700392,,,1e-3
+val,v2-hybrid,u_current,,0.06838963,,0.09165717,,,m s-1
+val,v2-hybrid,v_current,,0.06944778,,0.0917961,,,m s-1
+val,v2-hybrid,swh,,0.17235649,,0.22510838,,,m
+val,v2-hybrid,wind_speed,,0.95105391,,1.24848422,,,m s-1
+val,v2-hybrid,wind_direction,,10.69482092,,18.02783078,,,degrees
+val,v2-hybrid,pressure,,0.74557187,,0.9529565,,,hPa

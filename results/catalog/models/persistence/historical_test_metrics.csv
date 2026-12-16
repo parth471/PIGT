@@ -1,0 +1,9 @@
+split,model,target,seeds,mae,mae_sd,rmse,rmse_sd,r2,units
+test,Persistence,sst,,0.0978599,,0.13608573,,,degrees_C
+test,Persistence,salinity,,0.23252501,,0.43084041,,,1e-3
+test,Persistence,u_current,,0.09259985,,0.12731669,,,m s-1
+test,Persistence,v_current,,0.09218721,,0.12620062,,,m s-1
+test,Persistence,swh,,0.20302808,,0.28891034,,,m
+test,Persistence,wind_speed,,1.18127435,,1.56325302,,,m s-1
+test,Persistence,wind_direction,,20.48931987,,32.792135,,,degrees
+test,Persistence,pressure,,0.74593943,,1.02449511,,,hPa
