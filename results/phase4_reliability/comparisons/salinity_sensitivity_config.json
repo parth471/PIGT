@@ -1,0 +1,74 @@
+{
+  "source_sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+  "original": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "retained": [
+    "sst",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "weights": [
+    0.125,
+    0.14285714285714285
+  ],
+  "comparisons": [
+    [
+      "pigt_v3",
+      "stgcn"
+    ],
+    [
+      "pigt_v3",
+      "gru"
+    ],
+    [
+      "pigt_v3",
+      "dlinear"
+    ],
+    [
+      "pigt_v3",
+      "ridge"
+    ],
+    [
+      "pigt_v3_ensemble",
+      "pigt_v3"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "pigt_v3_ensemble"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "stgcn"
+    ]
+  ],
+  "split_order": [
+    "validation",
+    "test"
+  ],
+  "blocks": [
+    7,
+    14
+  ],
+  "replicates": 5000,
+  "seed": 42,
+  "primary_block": 7,
+  "alpha": 0.05,
+  "tie_tolerance_pp": 1e-09,
+  "draws": "Shared paired date indices across configurations, models, targets and persistence",
+  "intervals": "95% percentile, descriptive paired changes (seven minus eight)",
+  "tests": "Two-sided null-centered bootstrap with plus-one correction, Holm across 7 per split and block",
+  "role": "Retrospective sensitivity only. Validation exploratory. BH exploratory.",
+  "retention": "100 * reduced / original if original > 0, otherwise undefined"
+}

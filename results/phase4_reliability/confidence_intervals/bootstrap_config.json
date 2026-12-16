@@ -1,0 +1,64 @@
+{
+  "source": "results/phase4_handoff/PIGT_daily.zip",
+  "sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+  "loader": "phase4_data.load_daily",
+  "comparisons": [
+    [
+      "pigt_v3",
+      "stgcn"
+    ],
+    [
+      "pigt_v3",
+      "gru"
+    ],
+    [
+      "pigt_v3",
+      "dlinear"
+    ],
+    [
+      "pigt_v3",
+      "ridge"
+    ],
+    [
+      "pigt_v3_ensemble",
+      "pigt_v3"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "pigt_v3_ensemble"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "stgcn"
+    ]
+  ],
+  "seed": 42,
+  "replicates": 5000,
+  "rng": "numpy default_rng PCG64, one stream in split order then block order",
+  "split_order": [
+    "validation",
+    "test"
+  ],
+  "ranges": {
+    "validation": [
+      "2024-05-10",
+      "2024-09-04"
+    ],
+    "test": [
+      "2024-09-05",
+      "2024-12-31"
+    ]
+  },
+  "block_days": [
+    7,
+    14
+  ],
+  "primary_days": 7,
+  "confidence": 0.95,
+  "method": "unadjusted linear percentile",
+  "sampling": "Paired non-circular overlapping blocks with replacement, truncated to 118 days",
+  "se_ddof": 1,
+  "invalid_denominator": "abort",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3"
+}

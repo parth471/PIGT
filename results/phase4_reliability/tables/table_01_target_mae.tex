@@ -1,0 +1,22 @@
+% Requires booktabs and graphicx
+\begin{table*}[htbp]
+\centering
+\caption{Historical spatial MAE by model and target in the indicated units.}
+\label{tab:table_01_target_mae}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Target & Unit & Persistence & Ridge & GRU & DLinear & STGCN & PIGT v3 & Ensemble & Hybrid \\
+\midrule
+SST & $^\circ$C & 0.0979 & 0.0890 & 0.0906 & 0.0924 & 0.0938 & 0.0871 & 0.0823 & 0.0823 \\
+Salinity & 1e-3 & 0.2325 & 0.2120 & 0.2147 & 0.2107 & 0.2027 & 0.1519 & 0.1452 & 0.1452 \\
+U current & m/s & 0.0926 & 0.0824 & 0.0793 & 0.0852 & 0.0765 & 0.0791 & 0.0759 & 0.0750 \\
+V current & m/s & 0.0922 & 0.0842 & 0.0810 & 0.0859 & 0.0782 & 0.0797 & 0.0770 & 0.0770 \\
+Wave height & m & 0.2030 & 0.1778 & 0.1846 & 0.1775 & 0.1871 & 0.1864 & 0.1780 & 0.1701 \\
+Wind speed & m/s & 1.1813 & 1.0915 & 1.0774 & 1.1017 & 1.1053 & 1.1033 & 1.0587 & 1.0587 \\
+Wind direction & degrees & 20.4893 & 19.6876 & 19.6277 & 19.9298 & 19.5045 & 19.3494 & 18.9641 & 18.8930 \\
+Pressure & hPa & 0.7459 & 0.6576 & 0.6475 & 0.6729 & 0.6588 & 0.6685 & 0.6525 & 0.6576 \\
+\bottomrule
+\end{tabular}}
+\par\medskip
+\end{table*}

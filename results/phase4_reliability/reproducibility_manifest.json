@@ -1,0 +1,948 @@
+{
+  "phase": 4,
+  "milestone": 7,
+  "source_commit": "2d8bf86881ef0e86958623b91e5d88cfbc97448f",
+  "branch": "parth_phase4",
+  "source_note": "Base revision before publication. Phase 4 scripts and tests identified by file hashes.",
+  "export_revision": "c30feb9",
+  "environment": {
+    "python": "3.10.11",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9",
+      "Pillow": "12.3.0",
+      "contourpy": "1.3.2",
+      "cycler": "0.12.1",
+      "fonttools": "4.63.0",
+      "kiwisolver": "1.5.0",
+      "packaging": "26.3",
+      "pyparsing": "3.3.2",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2026.3.post1",
+      "tzdata": "2026.3",
+      "six": "1.17.0"
+    },
+    "git_lfs": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)",
+    "autocrlf": "true"
+  },
+  "source_archive_sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+  "inputs": [
+    {
+      "path": "results/phase4_handoff/PIGT_daily.zip",
+      "bytes": 892537,
+      "sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad"
+    },
+    {
+      "path": "results/phase4_handoff/predictions/test/v3-ensemble-hybrid.npy",
+      "bytes": 92164736,
+      "sha256": "dccf5570c35d5992f96204fd79faf04e4e01a29f322b74f39bc938ade766c12b"
+    },
+    {
+      "path": "results/phase4_handoff/predictions/test/v3-ensemble.npy",
+      "bytes": 46082432,
+      "sha256": "85220e25e8715b3e5570365afa90e7ff2018f1bee98351d226eba0d141f258c8"
+    },
+    {
+      "path": "results/phase4_handoff/predictions/val/v3-ensemble-hybrid.npy",
+      "bytes": 92164736,
+      "sha256": "71cef9ee17932423384de49bc47e34d8ce9cc03db086b6070e1b5d22af3d670f"
+    },
+    {
+      "path": "results/phase4_handoff/predictions/val/v3-ensemble.npy",
+      "bytes": 46082432,
+      "sha256": "ff72f1f705ed8e0fee7ffee32e4a4ee57c16a8d6b6961c428889b4e28ff181f6"
+    },
+    {
+      "path": "results/catalog/comparisons/historical_test_mae.csv",
+      "bytes": 1475,
+      "sha256": "91648868166e59d6ca7169a20c82654d2ef761b1115f9fc012d53f6f6a25efa7",
+      "sha256_lf": "131148db8eda93948605ab81c8d09403b6daaf7f5a88081671a6a8c097a5e8d4"
+    },
+    {
+      "path": "results/catalog/comparisons/validation_mae.csv",
+      "bytes": 1476,
+      "sha256": "7cef06b381d9c1fb13286c2599a2e35f8aa103bf693cfc3a3386efb98b91995a",
+      "sha256_lf": "dbd4eaccfe83f92f8ae93ed2cb4dc15bdd3545b5564d021b94159edf241b3a70"
+    }
+  ],
+  "archive_member_checksums": "results/phase4_reliability/daily_errors/metadata.json#member_sha256",
+  "statistical_configuration": {
+    "bootstrap": {
+      "source": "results/phase4_handoff/PIGT_daily.zip",
+      "sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+      "loader": "phase4_data.load_daily",
+      "comparisons": [
+        [
+          "pigt_v3",
+          "stgcn"
+        ],
+        [
+          "pigt_v3",
+          "gru"
+        ],
+        [
+          "pigt_v3",
+          "dlinear"
+        ],
+        [
+          "pigt_v3",
+          "ridge"
+        ],
+        [
+          "pigt_v3_ensemble",
+          "pigt_v3"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "pigt_v3_ensemble"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "stgcn"
+        ]
+      ],
+      "seed": 42,
+      "replicates": 5000,
+      "rng": "numpy default_rng PCG64, one stream in split order then block order",
+      "split_order": [
+        "validation",
+        "test"
+      ],
+      "ranges": {
+        "validation": [
+          "2024-05-10",
+          "2024-09-04"
+        ],
+        "test": [
+          "2024-09-05",
+          "2024-12-31"
+        ]
+      },
+      "block_days": [
+        7,
+        14
+      ],
+      "primary_days": 7,
+      "confidence": 0.95,
+      "method": "unadjusted linear percentile",
+      "sampling": "Paired non-circular overlapping blocks with replacement, truncated to 118 days",
+      "se_ddof": 1,
+      "invalid_denominator": "abort",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3"
+    },
+    "significance": {
+      "comparisons": [
+        [
+          "pigt_v3",
+          "stgcn"
+        ],
+        [
+          "pigt_v3",
+          "gru"
+        ],
+        [
+          "pigt_v3",
+          "dlinear"
+        ],
+        [
+          "pigt_v3",
+          "ridge"
+        ],
+        [
+          "pigt_v3_ensemble",
+          "pigt_v3"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "pigt_v3_ensemble"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "stgcn"
+        ]
+      ],
+      "seed": 42,
+      "replicates": 5000,
+      "blocks": [
+        7,
+        14
+      ],
+      "split_order": [
+        "validation",
+        "test"
+      ],
+      "alpha": 0.05,
+      "tie_atol": 1e-09,
+      "sensitivity_atol": [
+        0,
+        1e-12
+      ],
+      "structural_check": "Exact ensemble and hybrid node equality at weight one, daily residual <= 1e-9",
+      "source_sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+      "weights": "PIGT_daily/metadata/v3_weights.csv",
+      "family_sizes_per_split_and_length": {
+        "aggregate": 7,
+        "target": 56
+      },
+      "correction": "Holm",
+      "exploratory": "BH",
+      "bootstrap": "confidence_intervals/bootstrap_config.json",
+      "win_ci": "95% marginal percentile",
+      "test": "two-sided centered paired moving-block, (1 + exceedances)/(B + 1)",
+      "primary": "test 7-day aggregate",
+      "secondary": "test 7-day targets",
+      "validation": "exploratory",
+      "sensitivity": "14-day separately corrected"
+    },
+    "salinity": {
+      "source_sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+      "original": [
+        "sst",
+        "salinity",
+        "u_current",
+        "v_current",
+        "swh",
+        "wind_speed",
+        "wind_direction",
+        "pressure"
+      ],
+      "retained": [
+        "sst",
+        "u_current",
+        "v_current",
+        "swh",
+        "wind_speed",
+        "wind_direction",
+        "pressure"
+      ],
+      "weights": [
+        0.125,
+        0.14285714285714285
+      ],
+      "comparisons": [
+        [
+          "pigt_v3",
+          "stgcn"
+        ],
+        [
+          "pigt_v3",
+          "gru"
+        ],
+        [
+          "pigt_v3",
+          "dlinear"
+        ],
+        [
+          "pigt_v3",
+          "ridge"
+        ],
+        [
+          "pigt_v3_ensemble",
+          "pigt_v3"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "pigt_v3_ensemble"
+        ],
+        [
+          "pigt_v3_ensemble_ridge",
+          "stgcn"
+        ]
+      ],
+      "split_order": [
+        "validation",
+        "test"
+      ],
+      "blocks": [
+        7,
+        14
+      ],
+      "replicates": 5000,
+      "seed": 42,
+      "primary_block": 7,
+      "alpha": 0.05,
+      "tie_tolerance_pp": 1e-09,
+      "draws": "Shared paired date indices across configurations, models, targets and persistence",
+      "intervals": "95% percentile, descriptive paired changes (seven minus eight)",
+      "tests": "Two-sided null-centered bootstrap with plus-one correction, Holm across 7 per split and block",
+      "role": "Retrospective sensitivity only. Validation exploratory. BH exploratory.",
+      "retention": "100 * reduced / original if original > 0, otherwise undefined"
+    }
+  },
+  "random_seed": 42,
+  "tests": {
+    "run": 34,
+    "passed": 34,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 9.123,
+    "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -p \"test_phase4*.py\" -v"
+  },
+  "reproduction_commands": [
+    ".\\.venv\\Scripts\\python.exe -B src\\models\\phase4_data.py",
+    ".\\.venv\\Scripts\\python.exe -B src\\models\\phase4_bootstrap.py",
+    ".\\.venv\\Scripts\\python.exe -B src\\models\\phase4_significance.py",
+    ".\\.venv\\Scripts\\python.exe -B src\\models\\phase4_salinity_sensitivity.py",
+    ".\\.venv\\Scripts\\python.exe -B src\\models\\phase4_visualize.py",
+    ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -p \"test_phase4*.py\" -v"
+  ],
+  "verification": {
+    "pipeline_order": [
+      "data",
+      "bootstrap",
+      "significance",
+      "salinity_sensitivity",
+      "visualize"
+    ],
+    "all_pipelines_passed": true,
+    "matched_prior_files": 78,
+    "matching_csv": 26,
+    "matching_figure_bytes": 24,
+    "protected_files_unchanged": {
+      "phase1": 87,
+      "phase2": 14,
+      "phase3": 41,
+      "handoff": 12,
+      "catalog": 69
+    },
+    "catalog": "No Phase 4 mapping. Windows native --check failed. Temporary LF-normalized --check passed for 69 files. No catalog edits.",
+    "latex": "No compiler available. Fragment checks only.",
+    "visual": "Matched exact bytes on this host. Renderer and metadata differences elsewhere may change hashes without changing numerical values or visual conclusions."
+  },
+  "known_limitations": [
+    "Retrospective historical test previously examined. Validation used for checkpoint and blend selection.",
+    "Calendar inferred and audited. Rolling histories overlap, seeds share dates and nodes. Limited seasonal coverage and multiple comparisons.",
+    "Full-period completeness mask can bias spatial coverage. Frozen blend endpoints cause structural ties.",
+    "Ridge and baseline node forecasts absent. Mixed blend components and checkpoint provenance cannot be independently reconstructed from MAE.",
+    "Original Phase 1 source checkpoints and local Phase 2 hybrid missing. Local seed forecasts differ slightly. Use handoff only.",
+    "542 reconstructed training histories versus 549 windows. Saved scaler spans 554 days versus current builder's 556. Exporter reported sklearn version warning.",
+    "Daily MAE cannot recover spatial subgroups, RMSE, correlation or R squared.",
+    "Historical data previously examined. No independent prospective confirmation.",
+    "Holm families separate by split, level, block length and salinity configuration. Marginal intervals. Approximate block tests conditional on fitted models and dates.",
+    "Only 118 dates per split. Seed-averaged losses do not measure future training uncertainty."
+  ],
+  "hash_policy": "SHA-256 over working-tree bytes. Text files include a secondary LF-normalized digest. Paths relative to repo root. Manifest excluded from its own file records.",
+  "allowlist": "results/phase4_reliability/publication_allowlist.txt",
+  "publication_file_count": 93,
+  "generated_output_paths": [
+    "results/phase4_reliability/bootstrap_summary.md",
+    "results/phase4_reliability/comparisons/aggregate_significance.csv",
+    "results/phase4_reliability/comparisons/block_length_sensitivity.csv",
+    "results/phase4_reliability/comparisons/daily_win_rates.csv",
+    "results/phase4_reliability/comparisons/descriptive_summary.csv",
+    "results/phase4_reliability/comparisons/salinity_daily_win_rates.csv",
+    "results/phase4_reliability/comparisons/salinity_model_skill.csv",
+    "results/phase4_reliability/comparisons/salinity_sensitivity_comparisons.csv",
+    "results/phase4_reliability/comparisons/salinity_sensitivity_config.json",
+    "results/phase4_reliability/comparisons/salinity_significance.csv",
+    "results/phase4_reliability/comparisons/significance_config.json",
+    "results/phase4_reliability/comparisons/significance_sensitivity.csv",
+    "results/phase4_reliability/comparisons/target_significance.csv",
+    "results/phase4_reliability/confidence_intervals/aggregate_bootstrap_intervals.csv",
+    "results/phase4_reliability/confidence_intervals/bootstrap_config.json",
+    "results/phase4_reliability/confidence_intervals/salinity_bootstrap_intervals.csv",
+    "results/phase4_reliability/confidence_intervals/target_bootstrap_intervals.csv",
+    "results/phase4_reliability/confidence_intervals/win_rate_intervals.csv",
+    "results/phase4_reliability/daily_errors/metadata.json",
+    "results/phase4_reliability/daily_errors/per_seed_daily_mae.csv",
+    "results/phase4_reliability/daily_errors/test_daily_mae.csv",
+    "results/phase4_reliability/daily_errors/validation_daily_mae.csv",
+    "results/phase4_reliability/figure_table_index.md",
+    "results/phase4_reliability/plots/figure_01_aggregate_skill.pdf",
+    "results/phase4_reliability/plots/figure_01_aggregate_skill.png",
+    "results/phase4_reliability/plots/figure_01_aggregate_skill.svg",
+    "results/phase4_reliability/plots/figure_02_aggregate_forest.pdf",
+    "results/phase4_reliability/plots/figure_02_aggregate_forest.png",
+    "results/phase4_reliability/plots/figure_02_aggregate_forest.svg",
+    "results/phase4_reliability/plots/figure_03_target_evidence.pdf",
+    "results/phase4_reliability/plots/figure_03_target_evidence.png",
+    "results/phase4_reliability/plots/figure_03_target_evidence.svg",
+    "results/phase4_reliability/plots/figure_04_daily_wins.pdf",
+    "results/phase4_reliability/plots/figure_04_daily_wins.png",
+    "results/phase4_reliability/plots/figure_04_daily_wins.svg",
+    "results/phase4_reliability/plots/figure_05_salinity_forest.pdf",
+    "results/phase4_reliability/plots/figure_05_salinity_forest.png",
+    "results/phase4_reliability/plots/figure_05_salinity_forest.svg",
+    "results/phase4_reliability/plots/figure_06_salinity_contribution.pdf",
+    "results/phase4_reliability/plots/figure_06_salinity_contribution.png",
+    "results/phase4_reliability/plots/figure_06_salinity_contribution.svg",
+    "results/phase4_reliability/plots/figure_07_temporal_reliability.pdf",
+    "results/phase4_reliability/plots/figure_07_temporal_reliability.png",
+    "results/phase4_reliability/plots/figure_07_temporal_reliability.svg",
+    "results/phase4_reliability/plots/figure_08_block_sensitivity.pdf",
+    "results/phase4_reliability/plots/figure_08_block_sensitivity.png",
+    "results/phase4_reliability/plots/figure_08_block_sensitivity.svg",
+    "results/phase4_reliability/salinity_sensitivity_summary.md",
+    "results/phase4_reliability/significance_summary.md",
+    "results/phase4_reliability/tables/table_01_target_mae.csv",
+    "results/phase4_reliability/tables/table_01_target_mae.md",
+    "results/phase4_reliability/tables/table_01_target_mae.tex",
+    "results/phase4_reliability/tables/table_02_skill_ranks.csv",
+    "results/phase4_reliability/tables/table_02_skill_ranks.md",
+    "results/phase4_reliability/tables/table_02_skill_ranks.tex",
+    "results/phase4_reliability/tables/table_03_aggregate_tests.csv",
+    "results/phase4_reliability/tables/table_03_aggregate_tests.md",
+    "results/phase4_reliability/tables/table_03_aggregate_tests.tex",
+    "results/phase4_reliability/tables/table_04_target_tests.csv",
+    "results/phase4_reliability/tables/table_04_target_tests.md",
+    "results/phase4_reliability/tables/table_04_target_tests.tex",
+    "results/phase4_reliability/tables/table_05_daily_wins.csv",
+    "results/phase4_reliability/tables/table_05_daily_wins.md",
+    "results/phase4_reliability/tables/table_05_daily_wins.tex",
+    "results/phase4_reliability/tables/table_06_salinity_exclusion.csv",
+    "results/phase4_reliability/tables/table_06_salinity_exclusion.md",
+    "results/phase4_reliability/tables/table_06_salinity_exclusion.tex",
+    "results/phase4_reliability/tables/table_07_salinity_contribution.csv",
+    "results/phase4_reliability/tables/table_07_salinity_contribution.md",
+    "results/phase4_reliability/tables/table_07_salinity_contribution.tex",
+    "results/phase4_reliability/tables/table_08_block_sensitivity.csv",
+    "results/phase4_reliability/tables/table_08_block_sensitivity.md",
+    "results/phase4_reliability/tables/table_08_block_sensitivity.tex",
+    "results/phase4_reliability/tables/table_09_methods.csv",
+    "results/phase4_reliability/tables/table_09_methods.md",
+    "results/phase4_reliability/tables/table_09_methods.tex",
+    "results/phase4_reliability/visualization_summary.md"
+  ],
+  "files": [
+    {
+      "path": "results/phase4_reliability/FINAL_REPORT.md",
+      "bytes": 13076,
+      "sha256": "25707a76b5ddee4a557bb2e7bb4b30c7f23437bac6cda185257627794d7b4000",
+      "sha256_lf": "25707a76b5ddee4a557bb2e7bb4b30c7f23437bac6cda185257627794d7b4000"
+    },
+    {
+      "path": "results/phase4_reliability/HANDOFF.md",
+      "bytes": 5922,
+      "sha256": "1f73e11d5be37b33026f0af4d16b23ecbaa9261948f5e63168a8b68afcd3a7e2",
+      "sha256_lf": "1f73e11d5be37b33026f0af4d16b23ecbaa9261948f5e63168a8b68afcd3a7e2"
+    },
+    {
+      "path": "results/phase4_reliability/README.md",
+      "bytes": 7430,
+      "sha256": "348e4e1e46935f21a1eca4d2a0dc6de03e5af879c2168bc1c29753f6e33063bb",
+      "sha256_lf": "348e4e1e46935f21a1eca4d2a0dc6de03e5af879c2168bc1c29753f6e33063bb"
+    },
+    {
+      "path": "results/phase4_reliability/bootstrap_summary.md",
+      "bytes": 4756,
+      "sha256": "673352011de1aa88593042efa2a79b39bdc42fa343e788aa5afb340a046f337a",
+      "sha256_lf": "d7d48d9f93637a472621ea5416420b6e5e06af847264e021192f6bb0a37d371c"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/aggregate_significance.csv",
+      "bytes": 6817,
+      "sha256": "2806d44ba76f2179be272d665dcc1ec28f5a3085c9445c2ef24edd2664e029a9",
+      "sha256_lf": "2806d44ba76f2179be272d665dcc1ec28f5a3085c9445c2ef24edd2664e029a9"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/block_length_sensitivity.csv",
+      "bytes": 37776,
+      "sha256": "7111316ad5420cb157615b62399d1ed739eea1e80f6c08efc55ba1e3ca367fb2",
+      "sha256_lf": "7111316ad5420cb157615b62399d1ed739eea1e80f6c08efc55ba1e3ca367fb2"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/daily_win_rates.csv",
+      "bytes": 22155,
+      "sha256": "2652961c92540959a8a61319832ba1f0cc753ef677b67977019b30eeeeec603a",
+      "sha256_lf": "2652961c92540959a8a61319832ba1f0cc753ef677b67977019b30eeeeec603a"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/descriptive_summary.csv",
+      "bytes": 23609,
+      "sha256": "2078e52a86c7c0a2a20720038d4ae9ed43d49b045a9e8b6e3504f9c58c2f3bd2",
+      "sha256_lf": "2078e52a86c7c0a2a20720038d4ae9ed43d49b045a9e8b6e3504f9c58c2f3bd2"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/salinity_daily_win_rates.csv",
+      "bytes": 5934,
+      "sha256": "75069368af200293774ed1dde43ed8563c3dda9d28c900af7d33cab2c4da0a7c",
+      "sha256_lf": "75069368af200293774ed1dde43ed8563c3dda9d28c900af7d33cab2c4da0a7c"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/salinity_model_skill.csv",
+      "bytes": 1812,
+      "sha256": "a49953cc67f0e6de3c60d76537bd3f6796a273ee24ad4e131d34df1d3b162e77",
+      "sha256_lf": "a49953cc67f0e6de3c60d76537bd3f6796a273ee24ad4e131d34df1d3b162e77"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/salinity_sensitivity_comparisons.csv",
+      "bytes": 2139,
+      "sha256": "e6854dbb975fda7f474a75145746c317c8d32ffef5a5ea63172e151cc48d6462",
+      "sha256_lf": "e6854dbb975fda7f474a75145746c317c8d32ffef5a5ea63172e151cc48d6462"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/salinity_sensitivity_config.json",
+      "bytes": 1522,
+      "sha256": "1c4fe8cb982d32909b93d26d461b871903099cce8cfa08551d032bc28174882e",
+      "sha256_lf": "122db369966e2297282c5e990d115763d9b356a7ca0c168e0186440baa63b376"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/salinity_significance.csv",
+      "bytes": 7655,
+      "sha256": "37a2b53a151593e8b92365e91788e8881cbcfb490180839f59a3dab5c1dee296",
+      "sha256_lf": "37a2b53a151593e8b92365e91788e8881cbcfb490180839f59a3dab5c1dee296"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/significance_config.json",
+      "bytes": 1359,
+      "sha256": "d06cedf6ee9a9406ab9b03f7d0bd38f7ddda02822a41fff81ea4388982be6df7",
+      "sha256_lf": "646529f74fdf8965a91712f5f3c82027bd97d1ac929c8bcbefe8f53d4735fb15"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/significance_sensitivity.csv",
+      "bytes": 27297,
+      "sha256": "5c599d193d22e04ba72e1c3414214aa0161de1381c5bc27f37ff1a51052b3f39",
+      "sha256_lf": "5c599d193d22e04ba72e1c3414214aa0161de1381c5bc27f37ff1a51052b3f39"
+    },
+    {
+      "path": "results/phase4_reliability/comparisons/target_significance.csv",
+      "bytes": 50530,
+      "sha256": "77989bbcd6828462f0b20b86a478b6c9afd12736ae03a251e28d93a9e6741434",
+      "sha256_lf": "77989bbcd6828462f0b20b86a478b6c9afd12736ae03a251e28d93a9e6741434"
+    },
+    {
+      "path": "results/phase4_reliability/confidence_intervals/aggregate_bootstrap_intervals.csv",
+      "bytes": 4319,
+      "sha256": "06f146c558f8660b0e8b2c1d37371f021ad420ead65f939e06b7dd4518259eb5",
+      "sha256_lf": "06f146c558f8660b0e8b2c1d37371f021ad420ead65f939e06b7dd4518259eb5"
+    },
+    {
+      "path": "results/phase4_reliability/confidence_intervals/bootstrap_config.json",
+      "bytes": 1245,
+      "sha256": "96b61a281cace6be8a48a064ef80add613f7be8e8213ec3d2fa97c10bf0144a5",
+      "sha256_lf": "5042f875f39233778e645f0c3048010be96e0ac854c063d91daa68000e86e7df"
+    },
+    {
+      "path": "results/phase4_reliability/confidence_intervals/salinity_bootstrap_intervals.csv",
+      "bytes": 8036,
+      "sha256": "4c823b1e061532d17d3f707fed3480b1b965ec7e31eea6d897f547f087e7f921",
+      "sha256_lf": "4c823b1e061532d17d3f707fed3480b1b965ec7e31eea6d897f547f087e7f921"
+    },
+    {
+      "path": "results/phase4_reliability/confidence_intervals/target_bootstrap_intervals.csv",
+      "bytes": 55494,
+      "sha256": "f6dd6908095af11700bff1f03a15dab60c7bf40bf7654e37abab73fce17a8a17",
+      "sha256_lf": "f6dd6908095af11700bff1f03a15dab60c7bf40bf7654e37abab73fce17a8a17"
+    },
+    {
+      "path": "results/phase4_reliability/confidence_intervals/win_rate_intervals.csv",
+      "bytes": 46681,
+      "sha256": "88cdf55839c0b7291dc46a043c7cd92247b8c34ef2ece1d8424a4de6f597d45e",
+      "sha256_lf": "88cdf55839c0b7291dc46a043c7cd92247b8c34ef2ece1d8424a4de6f597d45e"
+    },
+    {
+      "path": "results/phase4_reliability/daily_errors/metadata.json",
+      "bytes": 10021,
+      "sha256": "58e2cf2658393140fddb80c1aafdc4ab29af32134d99b5f74186e393ae973df6",
+      "sha256_lf": "0dfaff26b2973dc1361c4206eb5ea39eb39b5946ffdbbcc907fcef9ad7a53133"
+    },
+    {
+      "path": "results/phase4_reliability/daily_errors/per_seed_daily_mae.csv",
+      "bytes": 1415370,
+      "sha256": "3906e0a57e2c1ea6f6ecb2e1a3d26ee467a59fb7420bea9046ea024f6f52b63e",
+      "sha256_lf": "3906e0a57e2c1ea6f6ecb2e1a3d26ee467a59fb7420bea9046ea024f6f52b63e"
+    },
+    {
+      "path": "results/phase4_reliability/daily_errors/test_daily_mae.csv",
+      "bytes": 459138,
+      "sha256": "38a4508e4d73de69c3e66bb5f1b0043109c10a76feaad453a13d6937d866ce49",
+      "sha256_lf": "38a4508e4d73de69c3e66bb5f1b0043109c10a76feaad453a13d6937d866ce49"
+    },
+    {
+      "path": "results/phase4_reliability/daily_errors/validation_daily_mae.csv",
+      "bytes": 504648,
+      "sha256": "57dd0a0547cc81d597e96055bcc7227cf8a16a39251527737df4d566714c9a65",
+      "sha256_lf": "57dd0a0547cc81d597e96055bcc7227cf8a16a39251527737df4d566714c9a65"
+    },
+    {
+      "path": "results/phase4_reliability/data_audit.md",
+      "bytes": 10620,
+      "sha256": "9c83984531b429903bc0c16b6eb261624c24ceb51389ffc45d0e1bddc5fc691a",
+      "sha256_lf": "9c83984531b429903bc0c16b6eb261624c24ceb51389ffc45d0e1bddc5fc691a"
+    },
+    {
+      "path": "results/phase4_reliability/figure_table_index.md",
+      "bytes": 10781,
+      "sha256": "768ac45e61cc5c7c42760736c96f013ff452d2930d595421e367c21d244d6b65",
+      "sha256_lf": "6b5243efd2297adfec5f19a055e717702df4679f30c988dad989585b5981d365"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_01_aggregate_skill.pdf",
+      "bytes": 23666,
+      "sha256": "1621c908488ecfd61f3b424d13b480b227ceee063bfbfc479cb8b3831d728efb"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_01_aggregate_skill.png",
+      "bytes": 216630,
+      "sha256": "7cd38c051ccd217a63e643087caa2f59ffa2632d60f77ceeffcf1eea81e71d3a"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_01_aggregate_skill.svg",
+      "bytes": 24635,
+      "sha256": "fe1a82eb81e1853976e7b78aad833c7e2d95abab4468b9aa61304f9c70213ff4",
+      "sha256_lf": "0eae30c8d7a328e1d449560590f22ea465fe5390a17252ebd2c863d361fd0ab8"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_02_aggregate_forest.pdf",
+      "bytes": 24755,
+      "sha256": "97b3c42e220f4b7ddbd5734ea2e66cccd937e1520cedb4d67a564b793847cf81"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_02_aggregate_forest.png",
+      "bytes": 209697,
+      "sha256": "15c36ba433058919ea40c4b2e5d4c7c2d7508e10460627ed3b8368752e17ea7d"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_02_aggregate_forest.svg",
+      "bytes": 26222,
+      "sha256": "4a9a513effc8b2b6849ce3b79e51d5cb6ab42f224decc751d1c34d4e8f975b2a",
+      "sha256_lf": "21b956ac2f1bfe129aa264b68da3599c09d9767af19a45a61d4c85dafb1f4557"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_03_target_evidence.pdf",
+      "bytes": 23706,
+      "sha256": "16ff799c08b5ed39f5615f620cf8144f9f508640093db4db452e5cfbda990784"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_03_target_evidence.png",
+      "bytes": 346360,
+      "sha256": "f85459973a4801fe88ccd8fb047391dea1d8261b121fe856df9b8a300287ee36"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_03_target_evidence.svg",
+      "bytes": 45553,
+      "sha256": "cc3681356b8c45a2b3e5328e90c34be6a3665e5c992437a069927672c5177178",
+      "sha256_lf": "e4fd1c4cfb343f3a116743a2e97c067637814cf876ceb5cafff477b6002afc57"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_04_daily_wins.pdf",
+      "bytes": 24233,
+      "sha256": "492025212b129ee66327c9981e0d59cd2eb31a9f2fd05dd6c79bb3dedb20f63a"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_04_daily_wins.png",
+      "bytes": 196330,
+      "sha256": "2b1a7046447c555f70e28355889d95f74060a49cba850b634bd389f07257bab0"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_04_daily_wins.svg",
+      "bytes": 22882,
+      "sha256": "a22a8d08fda5f06f437af24befdd7d84b36186e82da790ae54b0ad6104e9deef",
+      "sha256_lf": "015a200ca2c390e7fc126d87401d317447fad1bde926ae906fb5a1b244cdc778"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_05_salinity_forest.pdf",
+      "bytes": 26381,
+      "sha256": "27f64f47ab58313c56f1599aa838750c583a78f9302ae91e3104b9df4e42ddc7"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_05_salinity_forest.png",
+      "bytes": 222439,
+      "sha256": "89b9a525cc934ef1182f6a1cee9e759215a6174e8eece928e804eef28aefb724"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_05_salinity_forest.svg",
+      "bytes": 26303,
+      "sha256": "ecf55a080f834f39a36044d8eecbe8a536fbd8fa163cc76e1c502ad571ecfde8",
+      "sha256_lf": "85efe45ada399ea9f3b4166ce0affb5e298d458c6b7dc0bfbf106ec0e137a682"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_06_salinity_contribution.pdf",
+      "bytes": 23659,
+      "sha256": "4ba8e22511d8c338d5183815001291336779601340f9ed288f00c72088a80b0a"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_06_salinity_contribution.png",
+      "bytes": 199390,
+      "sha256": "e5ae10336b6fe81b6c7b7ef65631135721fc98c6e762158f3b8c9829149c5b4a"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_06_salinity_contribution.svg",
+      "bytes": 18303,
+      "sha256": "27aa8aa73e134c5f8978ec26d251c5c701da314174a4edbd16af7b6d2aee8b20",
+      "sha256_lf": "6be238b2819495d89af901ac1840bcae1b28438e367cde159e722f59c66e664f"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_07_temporal_reliability.pdf",
+      "bytes": 36988,
+      "sha256": "643e7b633a21dacc70d0c9f84bdc810b3c445a9dfad3e14caeda906932fadac0"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_07_temporal_reliability.png",
+      "bytes": 673156,
+      "sha256": "7c3519b4b59b4ffb07e52eb17def26d17956237daac684a7423abb89fd6c5448"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_07_temporal_reliability.svg",
+      "bytes": 104126,
+      "sha256": "408e71d39ab6bff8ff1e378c007fc78c30b4be0bf831f515b8991a07f515ac07",
+      "sha256_lf": "51c1f7320b36a0ac940602148030046651cc6f375a0c0a1d350f778afe5a2ce0"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_08_block_sensitivity.pdf",
+      "bytes": 27275,
+      "sha256": "9053572210111fe6694a5d954456f1f74b3e1ee13a7600871ec36b918deedc55"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_08_block_sensitivity.png",
+      "bytes": 235453,
+      "sha256": "1621cf87346b1305f1bfaff3335469b994572a8b4a04d23f0bf91584667dbf13"
+    },
+    {
+      "path": "results/phase4_reliability/plots/figure_08_block_sensitivity.svg",
+      "bytes": 45384,
+      "sha256": "a533c42c477d9b5ff09a051974a68f53f5d67c7e24e1632d083491347e76112b",
+      "sha256_lf": "006aba2cba3be168b7ca7fc59ec1dbc6a8a1dc74e3af9f73609be4109d4da5ba"
+    },
+    {
+      "path": "results/phase4_reliability/publication_allowlist.txt",
+      "bytes": 5465,
+      "sha256": "11018361ef6a823e3d10fee239ff7afbb6681cfa233e927f9ad1c55a180c95f5",
+      "sha256_lf": "11018361ef6a823e3d10fee239ff7afbb6681cfa233e927f9ad1c55a180c95f5"
+    },
+    {
+      "path": "results/phase4_reliability/salinity_sensitivity_summary.md",
+      "bytes": 9519,
+      "sha256": "439b80194158575671a19f63093ad736c1fd920c99cb385bac757dc052b92433",
+      "sha256_lf": "41f5d466f559d803f2c11f7f08b0c733e12779c34c28fa2df916472d0bc21761"
+    },
+    {
+      "path": "results/phase4_reliability/significance_summary.md",
+      "bytes": 9697,
+      "sha256": "4c5c134d8de11b7851f20d3e8e2a97f8952232830fedf87f2e9dffdc678005ab",
+      "sha256_lf": "00386b86c289d19dc978fab22f0c8b9aff1d057b8ddba24e75c9df4aeed2e663"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_01_target_mae.csv",
+      "bytes": 1394,
+      "sha256": "f54d399725fee2ee8d61eee04c524c14912e878783efeb72d9a62e278f07a8ed",
+      "sha256_lf": "f54d399725fee2ee8d61eee04c524c14912e878783efeb72d9a62e278f07a8ed"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_01_target_mae.md",
+      "bytes": 963,
+      "sha256": "8ca229abf4de83bcd8abb71f8d9b0fb1d92a4773207f1f378da710913a412557",
+      "sha256_lf": "6a3be5917f8a70a10d3ae1360103529dec53d59d0d84ff065e772b7d955053c3"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_01_target_mae.tex",
+      "bytes": 1161,
+      "sha256": "6ad1f09b0f65e56ac15e7349a19dba22bc1d3befdb743daabcaa1ee939206661",
+      "sha256_lf": "e81737b8cae5e41c33338255a34bca7809b087caf0d7e9f23446e8e60ace79ca"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_02_skill_ranks.csv",
+      "bytes": 556,
+      "sha256": "93cf94ff417e1b6331ab7db4c94df77e992ee1b3ed2eee9c581a6f7c159776c6",
+      "sha256_lf": "93cf94ff417e1b6331ab7db4c94df77e992ee1b3ed2eee9c581a6f7c159776c6"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_02_skill_ranks.md",
+      "bytes": 558,
+      "sha256": "22e2fe3c3f73541691390f27946717ce68668f3e73309c7bacb7175dfdfb4b11",
+      "sha256_lf": "d0331469d8d8b3679c1ebcc5b5b175443e11db0c2c75d6f1578a16567a2a2e7c"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_02_skill_ranks.tex",
+      "bytes": 765,
+      "sha256": "1551ec60d659a7ab62290fe0dbe8ab1871267b61655aff894c03a05b01989f59",
+      "sha256_lf": "6d279667ee3da59ef42c824b37f7e2bafd2724feab805ef03b2718251a376a26"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_03_aggregate_tests.csv",
+      "bytes": 913,
+      "sha256": "4d04a5230f6ff5f72387fa0f35f51f5a91d0e4a9d7766eecb8830e01e70f8e67",
+      "sha256_lf": "4d04a5230f6ff5f72387fa0f35f51f5a91d0e4a9d7766eecb8830e01e70f8e67"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_03_aggregate_tests.md",
+      "bytes": 792,
+      "sha256": "076cdba1d7fd41e4a841011c1b6ed782fdc4eab9b49eff2ed83d700372b98ba3",
+      "sha256_lf": "c11bc1ec9a38dfbbcbe23b0af3ec109633530f55135324545e0c38ce3b283a07"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_03_aggregate_tests.tex",
+      "bytes": 1000,
+      "sha256": "1c8ad0d7c9c43cb474cab34706e71a2a7be3026848b109f1ac7105325c79a5b0",
+      "sha256_lf": "0dacfc4e19c5e16c2ee0d2cb48428386c1e60c2e4187da71b1eeb1c4085c74e5"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_04_target_tests.csv",
+      "bytes": 6140,
+      "sha256": "596bbc561912243274952b2701904de65b694fed777e760c2e4550e67ce1e473",
+      "sha256_lf": "596bbc561912243274952b2701904de65b694fed777e760c2e4550e67ce1e473"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_04_target_tests.md",
+      "bytes": 5491,
+      "sha256": "793bd86bdeb5a587e83d23e173f485cba0a088b9a95491da1a0b104faeed962f",
+      "sha256_lf": "b3d4188397fa34070142a9bf2f8554defaf6384ee85b7160598c7558baa81d6a"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_04_target_tests.tex",
+      "bytes": 6036,
+      "sha256": "fba98ef5c0bbdde2a9bdab7e3e7700becdec13823fb96148f929f3215f153162",
+      "sha256_lf": "5c4f865f5d0bd355c2ed8389898d1533024c2a30dd5f068047137415de2d6a2e"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_05_daily_wins.csv",
+      "bytes": 1132,
+      "sha256": "fabe655a9a99e6e63326acfd42b1fac809293cbbe87feeb3c6b21c985bdb2cfa",
+      "sha256_lf": "fabe655a9a99e6e63326acfd42b1fac809293cbbe87feeb3c6b21c985bdb2cfa"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_05_daily_wins.md",
+      "bytes": 1141,
+      "sha256": "c5a1a2bb85908acdd39627d308674890152014a7b1cbd86103a4885b7601ec8a",
+      "sha256_lf": "1202f20c96ae66a67be65d56c10d994ec96a008e3ac265e73e7f2a32245de28b"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_05_daily_wins.tex",
+      "bytes": 1337,
+      "sha256": "0dc7afce8a47c41d7b55ffc0b240fc318e6e60a81ad68b6cacd71185cc293e9e",
+      "sha256_lf": "f67123722ad6801fb791e1f954908f3a579413cd70b698af2fd2f1342c9533ca"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_06_salinity_exclusion.csv",
+      "bytes": 1177,
+      "sha256": "e571e320f253fd56931ce238b76b3c043d1c214d906b601268207d0f8b98c4bc",
+      "sha256_lf": "e571e320f253fd56931ce238b76b3c043d1c214d906b601268207d0f8b98c4bc"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_06_salinity_exclusion.md",
+      "bytes": 945,
+      "sha256": "68b188b4a4d53cc913cbd33218949d9af7a594fdc059c1e6c95cccca39741d8c",
+      "sha256_lf": "5d262ce24517c6973ed6cd1bb9b80a61fc352a4ca90c1aeca97e99e4b3a512c0"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_06_salinity_exclusion.tex",
+      "bytes": 1150,
+      "sha256": "85684c5d6faead799e0953504834cf60c0b2b9e34488aee9368d0ff822c0b869",
+      "sha256_lf": "3fc1ae44ab67bb0a9c29f481df0297d6337bf031c2366c3ceccd95826cf6552e"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_07_salinity_contribution.csv",
+      "bytes": 825,
+      "sha256": "450c789f2ae496c6b7ab35e23642dad240fb9f12613018e84ec85450d779a711",
+      "sha256_lf": "450c789f2ae496c6b7ab35e23642dad240fb9f12613018e84ec85450d779a711"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_07_salinity_contribution.md",
+      "bytes": 677,
+      "sha256": "6e833dd5b8e8e8f0e32ebfbc9988321673b1c74f128a9ce1ba2ae70f665df627",
+      "sha256_lf": "629edcdbd9d03e5dbb315ea1ea02534525f16b3b8c9468d8344fe84177469398"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_07_salinity_contribution.tex",
+      "bytes": 895,
+      "sha256": "1022b895441365a19e0439033d5ece451394b84715852c3740a143f905e9942b",
+      "sha256_lf": "5175927d2fe75e461bc7c1710089fea5199d14071003e9f0345cb480fbd06f82"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_08_block_sensitivity.csv",
+      "bytes": 3540,
+      "sha256": "dd6730ab58395b0a60361a9f63957b52f53a191da249619e222f78ab6e98b821",
+      "sha256_lf": "dd6730ab58395b0a60361a9f63957b52f53a191da249619e222f78ab6e98b821"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_08_block_sensitivity.md",
+      "bytes": 2776,
+      "sha256": "52967df1fd9ca2b92d3dff29d15208f6ec32c97eafd1eff009b9a3992c35d63e",
+      "sha256_lf": "c0eb8a3acbe710e4f8f3fc92f4206d4d97420c3239da4876bf3c32b789a73246"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_08_block_sensitivity.tex",
+      "bytes": 2959,
+      "sha256": "d548555ed131a470e3b56485c4350135f61dc9c724396e4a97f200aeb8c67efe",
+      "sha256_lf": "cd65434c0c51598fd4664f787c7e2adb378d315d72adf1b12fa739773ebd570c"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_09_methods.csv",
+      "bytes": 800,
+      "sha256": "afbc2beac68f9df54a6c606899b99f8c8dc4aad3100b592fd6ef7eb873cca79e",
+      "sha256_lf": "afbc2beac68f9df54a6c606899b99f8c8dc4aad3100b592fd6ef7eb873cca79e"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_09_methods.md",
+      "bytes": 993,
+      "sha256": "b8561f6e6d17d0b4bfa160a48d81d4fe010a9e5aa66fabc26116ca8676556d72",
+      "sha256_lf": "4efb42334c0a4ff90b53019b658e0461e88488cda91633f9b0096a5deb4f9f93"
+    },
+    {
+      "path": "results/phase4_reliability/tables/table_09_methods.tex",
+      "bytes": 1197,
+      "sha256": "66ac3b793afd03857d64525a8242895de26f571ec2a4bb195560bf313190e46c",
+      "sha256_lf": "93b3d121c66603219ed5de0a5a513dcc40be0db7e2f162a5fdd7f1aab9967291"
+    },
+    {
+      "path": "results/phase4_reliability/visualization_summary.md",
+      "bytes": 1411,
+      "sha256": "5d3858fb1d78895f4845f3f025dbb42fd2494c45be68c34483515363407aa02a",
+      "sha256_lf": "06c360788ddc333cf80c9c2a990d9b8b185c0295aa09d913ea494ee43d0d1fc3"
+    },
+    {
+      "path": "src/models/phase4_bootstrap.py",
+      "bytes": 12251,
+      "sha256": "6f2563923b025bb8aa30eaa9ce4a60d5a7a833873486297370955241756bd31c",
+      "sha256_lf": "6f2563923b025bb8aa30eaa9ce4a60d5a7a833873486297370955241756bd31c"
+    },
+    {
+      "path": "src/models/phase4_data.py",
+      "bytes": 9616,
+      "sha256": "e3574464651552bf5896f868c627f2f3a77e24442c01c93f0ccfa618e454cd16",
+      "sha256_lf": "e3574464651552bf5896f868c627f2f3a77e24442c01c93f0ccfa618e454cd16"
+    },
+    {
+      "path": "src/models/phase4_salinity_sensitivity.py",
+      "bytes": 11924,
+      "sha256": "85c65610450be230676827aa75ace712f6bf977b5e09d28a6e2f98a5440113e7",
+      "sha256_lf": "85c65610450be230676827aa75ace712f6bf977b5e09d28a6e2f98a5440113e7"
+    },
+    {
+      "path": "src/models/phase4_significance.py",
+      "bytes": 13459,
+      "sha256": "53eb296bc2494ed7b936c01bbf1a9bb550b23ccd2b48f61a1eaae5dca2ab70b1",
+      "sha256_lf": "53eb296bc2494ed7b936c01bbf1a9bb550b23ccd2b48f61a1eaae5dca2ab70b1"
+    },
+    {
+      "path": "src/models/phase4_visualize.py",
+      "bytes": 28795,
+      "sha256": "70526ee603be827e82c5d9c4fb509715f99cc8b62096200f73621b9bde30ab38",
+      "sha256_lf": "70526ee603be827e82c5d9c4fb509715f99cc8b62096200f73621b9bde30ab38"
+    },
+    {
+      "path": "tests/test_phase4_bootstrap.py",
+      "bytes": 3495,
+      "sha256": "daeafe7b00e1635540587d502ab44a6c0de99451e9dd6837ac59e597c166f938",
+      "sha256_lf": "daeafe7b00e1635540587d502ab44a6c0de99451e9dd6837ac59e597c166f938"
+    },
+    {
+      "path": "tests/test_phase4_data.py",
+      "bytes": 3250,
+      "sha256": "866592d228c940a50471df7421b0f63a3de975c7b447eed02162a6b69f676061",
+      "sha256_lf": "866592d228c940a50471df7421b0f63a3de975c7b447eed02162a6b69f676061"
+    },
+    {
+      "path": "tests/test_phase4_salinity_sensitivity.py",
+      "bytes": 4437,
+      "sha256": "ace01892f9ac39d5b82e19abbb3dd62e4b3e7e7d9c7b5e463103ebf403b56eac",
+      "sha256_lf": "ace01892f9ac39d5b82e19abbb3dd62e4b3e7e7d9c7b5e463103ebf403b56eac"
+    },
+    {
+      "path": "tests/test_phase4_significance.py",
+      "bytes": 3615,
+      "sha256": "5d5dcc25c9bcb76137207f055a0f63f00c2592393f7aa2edd09a61052e268c1a",
+      "sha256_lf": "5d5dcc25c9bcb76137207f055a0f63f00c2592393f7aa2edd09a61052e268c1a"
+    },
+    {
+      "path": "tests/test_phase4_visualize.py",
+      "bytes": 5175,
+      "sha256": "b761a6d8f80c9b07721025dc626815a8b791d2122615dbb5d41d150f971d2351",
+      "sha256_lf": "b761a6d8f80c9b07721025dc626815a8b791d2122615dbb5d41d150f971d2351"
+    }
+  ]
+}

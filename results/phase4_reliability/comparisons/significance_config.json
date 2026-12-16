@@ -1,0 +1,64 @@
+{
+  "comparisons": [
+    [
+      "pigt_v3",
+      "stgcn"
+    ],
+    [
+      "pigt_v3",
+      "gru"
+    ],
+    [
+      "pigt_v3",
+      "dlinear"
+    ],
+    [
+      "pigt_v3",
+      "ridge"
+    ],
+    [
+      "pigt_v3_ensemble",
+      "pigt_v3"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "pigt_v3_ensemble"
+    ],
+    [
+      "pigt_v3_ensemble_ridge",
+      "stgcn"
+    ]
+  ],
+  "seed": 42,
+  "replicates": 5000,
+  "blocks": [
+    7,
+    14
+  ],
+  "split_order": [
+    "validation",
+    "test"
+  ],
+  "alpha": 0.05,
+  "tie_atol": 1e-09,
+  "sensitivity_atol": [
+    0,
+    1e-12
+  ],
+  "structural_check": "Exact ensemble and hybrid node equality at weight one, daily residual <= 1e-9",
+  "source_sha256": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad",
+  "weights": "PIGT_daily/metadata/v3_weights.csv",
+  "family_sizes_per_split_and_length": {
+    "aggregate": 7,
+    "target": 56
+  },
+  "correction": "Holm",
+  "exploratory": "BH",
+  "bootstrap": "confidence_intervals/bootstrap_config.json",
+  "win_ci": "95% marginal percentile",
+  "test": "two-sided centered paired moving-block, (1 + exceedances)/(B + 1)",
+  "primary": "test 7-day aggregate",
+  "secondary": "test 7-day targets",
+  "validation": "exploratory",
+  "sensitivity": "14-day separately corrected"
+}
