@@ -95,6 +95,7 @@ def main():
             done.write_text(json.dumps(dict(variant=variant, seed=seed, device=args.device,
                                             epochs=len(hist), best_epoch=best["epoch"],
                                             seconds=sum(r["seconds"] for r in hist)), indent=2))
+            (folder / "trained.json").unlink(missing_ok=True)
             summarize()
             print("Completed", name, flush=True)
     summarize()

@@ -1,0 +1,8 @@
+{
+  "variant": "no_balance",
+  "seed": 42,
+  "device": "mps",
+  "epochs": 14,
+  "best_epoch": 8,
+  "seconds": 1013.3608682155609
+}

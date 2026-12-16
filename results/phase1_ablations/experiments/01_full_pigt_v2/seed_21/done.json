@@ -1,0 +1,8 @@
+{
+  "variant": "full",
+  "seed": 21,
+  "device": "mps",
+  "epochs": 27,
+  "best_epoch": 21,
+  "seconds": 2021.3363404273987
+}

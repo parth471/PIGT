@@ -8,7 +8,23 @@ Starting revision 9fc22f9 on tpaul. The study measures which parts of the single
 - `comparisons/per_seed_metrics.csv` contains the underlying scores and matched full-model errors.
 - `experiments/01_full_pigt_v2/seed_07/` is the first reference run. Each numbered experiment uses the same seed folders, `seed_07`, `seed_21` and `seed_42`.
 
-The tables appear after the first completed evaluation. An empty seed folder means the run is queued. A history without a completion marker indicates a partial run. Checkpoints and logs stay local. The initial live queue writes through local compatibility links under `results/phase1/`. Leave those links in place while it runs. New launches write directly here.
+All 21 runs completed. The [summary](comparisons/ablation_summary.csv) contains 112 rows covering seven variants, eight targets and two splits. The [per-seed table](comparisons/per_seed_metrics.csv) contains 336 rows. Checkpoints and logs stay local.
+
+## Findings
+
+Mean MAE reduction against persistence, averaged equally across the eight targets after averaging errors across seeds. Higher values indicate lower errors. The persistence scores come from the [forecast audit](../research/scores.csv).
+
+| Configuration | Validation | Historical test |
+|---|---:|---:|
+| Full PIGT v2 | 11.20% | 11.20% |
+| Without message passing | 9.71% | 9.51% |
+| Without spatial gradients | 6.59% | 6.10% |
+| Without spatial exchange | 7.03% | 6.75% |
+| Without linear skip | 12.42% | 13.06% |
+| Without loss balancing | 9.12% | 8.73% |
+| Without physics penalty | 11.20% | 11.20% |
+
+Removing spatial gradients increased mean salinity MAE by 31.12% on validation and 35.53% on the historical test relative to full PIGT v2. Removing the linear skip gave the strongest average skill, although validation pressure and salinity errors increased. The physics penalty had little effect on average MAE at the displayed precision.
 
 ## Study design
 
@@ -34,7 +50,7 @@ From the repository root with the [research environment](../research/README.md) 
 python3 src/models/run_phase1.py --device mps
 ```
 
-Each seed directory contains a local run.log and checkpoint, history.json with configuration and epoch losses, trained.json after training, val.json and test.json with evaluation metrics, then done.json. The same command skips finished runs, resumes evaluation after completed training and restarts incomplete training from the beginning. The runner only replaces incomplete checkpoints in its own run directories. Keep marker files with their corresponding outputs.
+Each seed directory contains a local run.log and checkpoint, history.json with configuration and epoch losses, a temporary trained.json during evaluation, val.json and test.json with evaluation metrics, then done.json. The same command skips finished runs, resumes evaluation after completed training and restarts incomplete training from the beginning. The runner only replaces incomplete checkpoints in its own run directories. Keep done.json with its metrics. To retrain from scratch, use a separate checkout with a fresh experiments directory.
 
 ## Read the results
 

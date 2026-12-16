@@ -1,0 +1,8 @@
+{
+  "variant": "no_messages",
+  "seed": 7,
+  "device": "mps",
+  "epochs": 30,
+  "best_epoch": 27,
+  "seconds": 1656.029844045639
+}

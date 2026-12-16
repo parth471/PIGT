@@ -1,0 +1,8 @@
+{
+  "variant": "no_penalty",
+  "seed": 21,
+  "device": "mps",
+  "epochs": 27,
+  "best_epoch": 21,
+  "seconds": 2005.6228082180023
+}

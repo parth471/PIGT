@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "checkpoint": "results/phase1_ablations/experiments/07_without_physics_penalty/seed_07/phase1_7_no_penalty.pt",
+  "epoch": 27,
+  "n_samples": 118,
+  "per_target_metrics": {
+    "sst": {
+      "mae": 0.08948428183794022,
+      "rmse": 0.1384643018245697,
+      "r2": 0.9735794067382812,
+      "correlation": 0.9867245482245354,
+      "units": "degrees_C"
+    },
+    "salinity": {
+      "mae": 0.07901624590158463,
+      "rmse": 0.13168537616729736,
+      "r2": 0.9713565111160278,
+      "correlation": 0.9856167440093411,
+      "units": "1e-3"
+    },
+    "u_current": {
+      "mae": 0.06853846460580826,
+      "rmse": 0.09173763543367386,
+      "r2": 0.9012464880943298,
+      "correlation": 0.9493855225328054,
+      "units": "m s-1"
+    },
+    "v_current": {
+      "mae": 0.06972998380661011,
+      "rmse": 0.09253180027008057,
+      "r2": 0.8698399066925049,
+      "correlation": 0.9328616850847469,
+      "units": "m s-1"
+    },
+    "swh": {
+      "mae": 0.17574487626552582,
+      "rmse": 0.2248150110244751,
+      "r2": 0.8935039639472961,
+      "correlation": 0.9458979840932318,
+      "units": "m"
+    },
+    "wind_speed": {
+      "mae": 0.9693602323532104,
+      "rmse": 1.2682663202285767,
+      "r2": 0.7632852792739868,
+      "correlation": 0.873802446597991,
+      "units": "m s-1"
+    },
+    "wind_direction": {
+      "mae": 10.761730194091797,
+      "rmse": 18.108938217163086,
+      "r2": null,
+      "correlation": 0.8123384118080139,
+      "units": "degrees"
+    },
+    "pressure": {
+      "mae": 0.794940173625946,
+      "rmse": 0.9982835054397583,
+      "r2": 0.8822288513183594,
+      "correlation": 0.9415856527280776,
+      "units": "hPa"
+    }
+  }
+}

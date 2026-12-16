@@ -1,0 +1,8 @@
+{
+  "variant": "no_gradients",
+  "seed": 7,
+  "device": "mps",
+  "epochs": 21,
+  "best_epoch": 15,
+  "seconds": 1915.4505672454834
+}
