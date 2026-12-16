@@ -9,6 +9,8 @@ significant wave height, wind speed, wind direction, and pressure.
 
 ## Research results
 
+The [Phase 2 PIGT v3 comparison](results/phase2_pigt_v3/README.md) covers the simplified model, three-seed ensemble, Ridge weights and paired uncertainty intervals.
+
 See the [Phase 1 controlled ablation protocol](results/phase1_ablations/README.md) for the seven variants, matched seeds and progress files.
 
 See the [three-run comparison and Ridge blend](results/research/report.md) and [reproduction guide](results/research/README.md). Use Git LFS to fetch the prepared arrays and graph. The v2 trainer reconstructs 542 windows when X_train.npy is absent. The full dataset verifier below requires the original X_train.npy.

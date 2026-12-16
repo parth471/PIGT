@@ -1,0 +1,17 @@
+split,model,reference,block_days,low_pp,high_pp
+val,v3-42-hybrid,v3-42,7,0.86598972,2.74055886
+val,v3-42-hybrid,v2-hybrid,7,-0.27092294,1.88315920
+val,v3-ensemble-hybrid,v3-ensemble,7,0.07226888,1.32391704
+val,v3-ensemble-hybrid,v2-hybrid,7,2.12897943,3.74095725
+val,v3-42-hybrid,v3-42,14,0.76500685,2.66664328
+val,v3-42-hybrid,v2-hybrid,14,-0.19976276,2.05939427
+val,v3-ensemble-hybrid,v3-ensemble,14,0.03851734,1.37882241
+val,v3-ensemble-hybrid,v2-hybrid,14,2.26228555,3.71869303
+test,v3-42-hybrid,v3-42,7,1.07421216,3.48786812
+test,v3-42-hybrid,v2-hybrid,7,0.60193660,2.77321440
+test,v3-ensemble-hybrid,v3-ensemble,7,-0.21549351,1.33675091
+test,v3-ensemble-hybrid,v2-hybrid,7,2.14920924,4.02781919
+test,v3-42-hybrid,v3-42,14,1.01153905,3.37726310
+test,v3-42-hybrid,v2-hybrid,14,0.52166167,3.01781074
+test,v3-ensemble-hybrid,v3-ensemble,14,-0.16386291,1.35033315
+test,v3-ensemble-hybrid,v2-hybrid,14,2.15901880,4.18855877

@@ -21,27 +21,8 @@ OUT = ROOT / "results" / "evaluation" / f"{CHECKPOINT.stem}_{SPLIT}_metrics.json
 UNITS = ["degrees_C", "1e-3", "m s-1", "m s-1", "m", "m s-1", "degrees", "hPa"]
 
 
-def main() -> None:
-    if SPLIT not in {"val", "test"}:
-        raise ValueError("PIGT_EVAL_SPLIT must be 'val' or 'test'")
-    device = torch.device("cpu")
-    with open(DATA / "feature_scaler.pkl", "rb") as f:
-        bundle = pickle.load(f)
-    X = np.load(DATA / f"X_{SPLIT}.npy", mmap_mode="r")
-    Y = np.load(DATA / f"Y_{SPLIT}.npy", mmap_mode="r")
-
-    ckpt = torch.load(CHECKPOINT, map_location=device, weights_only=True)
-    exp = ckpt.get("experiment_config", {})
-    model = PIGTv2(
-        hidden=int(exp.get("hidden", 32)),
-        transformer_layers=int(exp.get("transformer_layers", 1)),
-        use_graph=bool(exp.get("use_graph", True)),
-        use_gradients=bool(exp.get("use_gradients", True)),
-        use_skip=bool(exp.get("use_skip", True)),
-    ).to(device)
-    model.load_state_dict(ckpt["model_state_dict"])
-    model.eval()
-
+def predict_normalized(model, ckpt, X, bundle):
+    device = next(model.parameters()).device
     graph = torch.load(GRAPH, map_location=device, weights_only=True)
     edge_index = graph["edge_index"].to(device)
     node_lat = np.load(DATA / "node_lat.npy")
@@ -73,6 +54,32 @@ def main() -> None:
             degrees = np.mod(np.rad2deg(np.arctan2(direction[:, 0], direction[:, 1])), 360.0)
             s = bundle["targets"]["wind_direction"]
             pred[i, :, 6] = (degrees - float(s.mean_[0])) / float(s.scale_[0])
+
+    return pred
+
+
+def main() -> None:
+    if SPLIT not in {"val", "test"}:
+        raise ValueError("PIGT_EVAL_SPLIT must be 'val' or 'test'")
+    device = torch.device("cpu")
+    with open(DATA / "feature_scaler.pkl", "rb") as f:
+        bundle = pickle.load(f)
+    X = np.load(DATA / f"X_{SPLIT}.npy", mmap_mode="r")
+    Y = np.load(DATA / f"Y_{SPLIT}.npy", mmap_mode="r")
+
+    ckpt = torch.load(CHECKPOINT, map_location=device, weights_only=True)
+    exp = ckpt.get("experiment_config", {})
+    model = PIGTv2(
+        hidden=int(exp.get("hidden", 32)),
+        transformer_layers=int(exp.get("transformer_layers", 1)),
+        use_graph=bool(exp.get("use_graph", True)),
+        use_gradients=bool(exp.get("use_gradients", True)),
+        use_skip=bool(exp.get("use_skip", True)),
+    ).to(device)
+    model.load_state_dict(ckpt["model_state_dict"])
+    model.eval()
+
+    pred = predict_normalized(model, ckpt, X, bundle)
 
     metrics = {}
     for j, name in enumerate(NAMES):

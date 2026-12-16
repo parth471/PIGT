@@ -78,11 +78,11 @@ def error(p, y, j):
     return np.abs((diff + 180) % 360 - 180 if j == 6 else diff)
 
 
-def select(pred, truth):
-    # Pre-existing seed 42 is the reference. Require gains in both halves.
+def select(pred, truth, model="v2-42"):
+    # Require gains over both endpoints in both validation halves.
     rows = []
     for j, target in enumerate(NAMES):
-        a, b = pred["v2-42"][..., j], pred["Ridge"][..., j]
+        a, b = pred[model][..., j], pred["Ridge"][..., j]
         losses = np.array([error(mix(a, b, w, j), truth[..., j], j).mean(axis=1)
                            for w in GRID])
         k = losses.mean(axis=1).argmin()
