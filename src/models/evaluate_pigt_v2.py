@@ -58,29 +58,7 @@ def predict_normalized(model, ckpt, X, bundle):
     return pred
 
 
-def main() -> None:
-    if SPLIT not in {"val", "test"}:
-        raise ValueError("PIGT_EVAL_SPLIT must be 'val' or 'test'")
-    device = torch.device("cpu")
-    with open(DATA / "feature_scaler.pkl", "rb") as f:
-        bundle = pickle.load(f)
-    X = np.load(DATA / f"X_{SPLIT}.npy", mmap_mode="r")
-    Y = np.load(DATA / f"Y_{SPLIT}.npy", mmap_mode="r")
-
-    ckpt = torch.load(CHECKPOINT, map_location=device, weights_only=True)
-    exp = ckpt.get("experiment_config", {})
-    model = PIGTv2(
-        hidden=int(exp.get("hidden", 32)),
-        transformer_layers=int(exp.get("transformer_layers", 1)),
-        use_graph=bool(exp.get("use_graph", True)),
-        use_gradients=bool(exp.get("use_gradients", True)),
-        use_skip=bool(exp.get("use_skip", True)),
-    ).to(device)
-    model.load_state_dict(ckpt["model_state_dict"])
-    model.eval()
-
-    pred = predict_normalized(model, ckpt, X, bundle)
-
+def forecast_metrics(pred, Y, bundle):
     metrics = {}
     for j, name in enumerate(NAMES):
         s = bundle["targets"][name]
@@ -105,6 +83,34 @@ def main() -> None:
             "correlation": corr,
             "units": UNITS[j],
         }
+
+    return metrics
+
+
+def main() -> None:
+    if SPLIT not in {"val", "test"}:
+        raise ValueError("PIGT_EVAL_SPLIT must be 'val' or 'test'")
+    device = torch.device("cpu")
+    with open(DATA / "feature_scaler.pkl", "rb") as f:
+        bundle = pickle.load(f)
+    X = np.load(DATA / f"X_{SPLIT}.npy", mmap_mode="r")
+    Y = np.load(DATA / f"Y_{SPLIT}.npy", mmap_mode="r")
+
+    ckpt = torch.load(CHECKPOINT, map_location=device, weights_only=True)
+    exp = ckpt.get("experiment_config", {})
+    model = PIGTv2(
+        hidden=int(exp.get("hidden", 32)),
+        transformer_layers=int(exp.get("transformer_layers", 1)),
+        use_graph=bool(exp.get("use_graph", True)),
+        use_gradients=bool(exp.get("use_gradients", True)),
+        use_skip=bool(exp.get("use_skip", True)),
+    ).to(device)
+    model.load_state_dict(ckpt["model_state_dict"])
+    model.eval()
+
+    pred = predict_normalized(model, ckpt, X, bundle)
+
+    metrics = forecast_metrics(pred, Y, bundle)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

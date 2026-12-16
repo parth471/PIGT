@@ -62,3 +62,8 @@ results/diagnostics/pigt_v2_seed*_predictions.npz
 
 # Phase 2 physical-unit forecast arrays are reproducible from compact weights.
 /results/phase2_pigt_v3/predictions/
+
+/results/phase3_baselines/queue.lock
+/results/phase3_baselines/**/*.log
+/results/phase3_baselines/experiments/**/best.pt
+/results/phase3_baselines/experiments/**/trained.json

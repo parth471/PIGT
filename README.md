@@ -9,6 +9,8 @@ significant wave height, wind speed, wind direction, and pressure.
 
 ## Research results
 
+[Phase 3 baseline protocol](results/phase3_baselines/README.md) covers the nine GRU, DLinear and STGCN runs.
+
 The [Phase 2 PIGT v3 comparison](results/phase2_pigt_v3/README.md) covers the simplified model, three-seed ensemble, Ridge weights and paired uncertainty intervals.
 
 See the [Phase 1 controlled ablation protocol](results/phase1_ablations/README.md) for the seven variants, matched seeds and progress files.

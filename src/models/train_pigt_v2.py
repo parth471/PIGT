@@ -146,7 +146,7 @@ def run_epoch(
     return {k: v / max(count, 1) for k, v in totals.items()}
 
 
-def main() -> None:
+def main(baseline=None) -> None:
     seed_everything()
     torch.set_num_threads(min(8, torch.get_num_threads()))
     with open(DATA / "feature_scaler.pkl", "rb") as f:
@@ -159,7 +159,7 @@ def main() -> None:
     delta_ratio = torch.from_numpy((std / delta_std).astype(np.float32)).view(1, 1, 7).to(DEVICE)
 
     x_train_path = DATA / "X_train.npy"
-    if x_train_path.exists():
+    if baseline is None and x_train_path.exists():
         Xtr = np.load(x_train_path, mmap_mode="r")
         Ytr = y_train_full
     else:
@@ -179,14 +179,18 @@ def main() -> None:
     edge_attr = edge_attr_cpu.to(DEVICE)
     grad_weights = grad_w_cpu.to(DEVICE)
 
-    model = PIGTv2(
-        hidden=HIDDEN,
-        transformer_layers=TRANS_LAYERS,
-        use_graph=USE_GRAPH,
-        use_gradients=USE_GRADIENTS,
-        use_skip=USE_SKIP,
-    ).to(DEVICE)
-    print(f"PIGTv2 device={DEVICE} params={sum(p.numel() for p in model.parameters() if p.requires_grad)} train_samples={len(Xtr)}")
+    if baseline is None:
+        model = PIGTv2(
+            hidden=HIDDEN,
+            transformer_layers=TRANS_LAYERS,
+            use_graph=USE_GRAPH,
+            use_gradients=USE_GRADIENTS,
+            use_skip=USE_SKIP,
+        ).to(DEVICE)
+    else:
+        model = baseline().to(DEVICE)
+    arch = type(model).__name__
+    print(f"{arch} device={DEVICE} params={sum(p.numel() for p in model.parameters() if p.requires_grad)} train_samples={len(Xtr)}")
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=2, min_lr=1e-5)
@@ -201,6 +205,10 @@ def main() -> None:
                   balanced=BALANCED, physics_weight=PHYSICS_WEIGHT, seed=SEED,
                   direction_weight=DIR_WEIGHT, epochs=EPOCHS, patience=PATIENCE,
                   batch_size=BATCH, lr=LR, device=str(DEVICE), train_windows=len(Xtr))
+    if baseline is not None:
+        config = {k: config[k] for k in ("balanced", "physics_weight", "seed", "direction_weight",
+                                         "epochs", "patience", "batch_size", "lr", "device", "train_windows")}
+        config.update(arch=arch, parameters=sum(p.numel() for p in model.parameters()))
     best, stale, history = float("inf"), 0, []
     for epoch in range(1, EPOCHS + 1):
         tic = time.time()
