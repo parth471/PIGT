@@ -1,0 +1,508 @@
+{
+  "base_commit": "fd38dbc8abe85bf4e12b06a7a03ebf6bc5aa1146",
+  "branch": "parth_phase5",
+  "scope": "Retrospective local artifact audit. No operational release timestamps reconstructed.",
+  "bounds_order": [
+    "south",
+    "north",
+    "west",
+    "east"
+  ],
+  "target_tuple": [
+    "first_date",
+    "last_date",
+    "window_count"
+  ],
+  "sources": {
+    "physics": "cmems_mod_glo_phy-{thetao,so,cur}_anfc_0.083deg_P1D-m",
+    "bathymetry": "cmems_mod_glo_phy_anfc_0.083deg_static (bathy)",
+    "wave": "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i",
+    "atmosphere": "reanalysis-era5-single-levels",
+    "identity_basis": "Requested identifiers in download scripts. Exact production cycles and product revisions unknown.",
+    "availability": {
+      "cmems_physics": null,
+      "cmems_wave": null,
+      "era5_historical_release_times": null,
+      "era5_operational_constraint": "Early release typically about five days behind valid time. Final revision later.",
+      "local_era5_history": "2026-09-14T07:54 GRIB to CDM+CF. Conversion time does not establish initial release."
+    }
+  },
+  "references": [
+    "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=overview",
+    "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/services",
+    "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description"
+  ],
+  "sha256_working_tree": {
+    "data/processed/merged_bob_daily.nc": "87f31862251ee6bf1f52937872e670e0f89f4b6b5d3fe3ae1c3e6b324b6d5b12",
+    "data/raw/arabian_sea_physics.nc": "ef45113cd152d31c89dad56368e755e047da0a05c6d5d2c590b0ebc1abee7c04",
+    "data/raw/copernicus_physics/bathymetry.nc": "b17f6c2525fc87ef1634368f8c5d6bca2dfca2260905c4970ee2e0e1370560bc",
+    "data/raw/copernicus_physics/currents_bob.nc": "d979fa391e830bc969069f77222e2fbe84f7861f4729cb5b639907dde2c6dd4d",
+    "data/raw/copernicus_physics/so_bob.nc": "0e58cd61003f8fa77acd33aaa23c39a9cae04dfbefb07592296281a3ec478700",
+    "data/raw/copernicus_physics/thetao_bob.nc": "92aea5d7d3ba603f2c5abd56663e6137937910db34abe831217e48e5f001bdde",
+    "data/raw/copernicus_wave/vhm0_bob.nc": "1bf1facb761129377e301444b7e38f8302e76eff1074154259049f38c81f92d0",
+    "data/raw/era5/era5_bob.nc": "e77d3c5c06c8593c2d4f2b634661d94c16428105c1b651c7fd6f66145f3eef24",
+    "data/final/feature_scaler.pkl": "84a64e3445fc50e3bc3d553060450776f428ba3a141cb329fa4c4c01a3abb64f",
+    "data/final/lat.npy": "42d3a1a7eb434542a6728a28cce6b034a333e16771f4352f5c5b7e3439438ecd",
+    "data/final/lon.npy": "d3f7c458a6ee615efca1129b7bdf19fb225acbc26c215b5f836bf74eab587d0c",
+    "data/final/metadata.json": "d4f21ffb045936aecd0da22dbe9db7319a1b24f97b8efe3bedf2970e661a63d0",
+    "data/final/node_lat.npy": "0dc5e4923ccd26e949fc1fdebbd337734b01aa9e03ff064938f7e2194210c47a",
+    "data/final/node_lon.npy": "bb1922a515512481ee7a4d4903c09e1530df8eed2e7c14e6074906371cf72ad4",
+    "data/final/node_mask.npy": "3237c8637ddfcf025b08d9dfd638d8acd996871ba6d1fa31674dd71dac6218c3",
+    "data/final/X_test.npy": "a1be58769777083603818fe4ed9755e55e7538649824e1d662888f4320454bb9",
+    "data/final/X_train.npy": "8e3b1afac4ff5f2747e3e8e64d29c8f9c68ff78c5505bdd32f9dda960022bcfd",
+    "data/final/X_val.npy": "611c15fe1f51dd8589dc877e0ac86c8680b93466470ff7efaf2f9e845de4a0a7",
+    "data/final/Y_test.npy": "a2a7bfdef7a5a646a671e0cc8ee700724c0169a4843e22e360add135eb72ef3d",
+    "data/final/Y_train.npy": "a6ddd6b1b7747b7d3e46306545ad81a52a541ee5d6eb92b2868309f7e2f7e1b2",
+    "data/final/Y_val.npy": "7e2962be5baf50bee63d634f5cf7e292dde98039bd5c037def237ac25ca621ca",
+    "data/graph/graph.pt": "48b0bf474eecc6dcfec693d14dfff82929b4b4ad2820243ea895809421e465ac",
+    "results/phase4_handoff/PIGT_daily.zip": "c919acb468c72689a40b35cbe30455e2f3799b7e02ccb800e69c01b10dc671ad"
+  },
+  "diagnostics": {
+    "calendar": {
+      "start": "2022-11-01",
+      "end": "2024-12-31"
+    },
+    "nodes": 12204,
+    "files": {
+      "data/processed/merged_bob_daily.nc": {
+        "variables": [
+          "sst",
+          "salinity",
+          "u_current",
+          "v_current",
+          "swh",
+          "wind_speed",
+          "wind_direction",
+          "pressure",
+          "bathymetry",
+          "land_mask"
+        ],
+        "dimensions": {
+          "latitude": 121,
+          "longitude": 121,
+          "time": 792
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-11-01 00:00:00",
+        "end": "2024-12-31 00:00:00",
+        "days": 792,
+        "step_hours": [
+          24
+        ]
+      },
+      "data/raw/arabian_sea_physics.nc": {
+        "variables": [
+          "thetao",
+          "so",
+          "uo",
+          "vo",
+          "zos",
+          "mlotst"
+        ],
+        "dimensions": {
+          "depth": 1,
+          "latitude": 145,
+          "longitude": 121,
+          "time": 31
+        },
+        "bounds": [
+          8,
+          20,
+          65,
+          75
+        ],
+        "start": "2025-01-01 00:00:00",
+        "end": "2025-01-31 00:00:00",
+        "days": 31,
+        "step_hours": [
+          24
+        ]
+      },
+      "data/raw/copernicus_physics/bathymetry.nc": {
+        "variables": [
+          "deptho"
+        ],
+        "dimensions": {
+          "latitude": 121,
+          "longitude": 121
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ]
+      },
+      "data/raw/copernicus_physics/currents_bob.nc": {
+        "variables": [
+          "uo",
+          "vo"
+        ],
+        "dimensions": {
+          "depth": 1,
+          "latitude": 121,
+          "longitude": 121,
+          "time": 945
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-06-01 00:00:00",
+        "end": "2024-12-31 00:00:00",
+        "days": 945,
+        "step_hours": [
+          24
+        ]
+      },
+      "data/raw/copernicus_physics/so_bob.nc": {
+        "variables": [
+          "so"
+        ],
+        "dimensions": {
+          "depth": 1,
+          "latitude": 121,
+          "longitude": 121,
+          "time": 945
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-06-01 00:00:00",
+        "end": "2024-12-31 00:00:00",
+        "days": 945,
+        "step_hours": [
+          24
+        ]
+      },
+      "data/raw/copernicus_physics/thetao_bob.nc": {
+        "variables": [
+          "thetao"
+        ],
+        "dimensions": {
+          "depth": 1,
+          "latitude": 121,
+          "longitude": 121,
+          "time": 945
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-06-01 00:00:00",
+        "end": "2024-12-31 00:00:00",
+        "days": 945,
+        "step_hours": [
+          24
+        ]
+      },
+      "data/raw/copernicus_wave/vhm0_bob.nc": {
+        "variables": [
+          "VHM0"
+        ],
+        "dimensions": {
+          "time": 6335,
+          "latitude": 121,
+          "longitude": 121
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-11-01 03:00:00",
+        "end": "2024-12-31 21:00:00",
+        "days": 792,
+        "step_hours": [
+          3
+        ]
+      },
+      "data/raw/era5/era5_bob.nc": {
+        "variables": [
+          "u10",
+          "v10",
+          "msl"
+        ],
+        "dimensions": {
+          "valid_time": 4384,
+          "latitude": 41,
+          "longitude": 41
+        },
+        "bounds": [
+          10,
+          20,
+          80,
+          90
+        ],
+        "start": "2022-01-01 00:00:00",
+        "end": "2024-12-31 18:00:00",
+        "days": 1096,
+        "step_hours": [
+          6
+        ]
+      }
+    },
+    "scaler": {
+      "sha256": "84a64e3445fc50e3bc3d553060450776f428ba3a141cb329fa4c4c01a3abb64f",
+      "sklearn_installed": "1.7.2",
+      "saved_version_string_1_7_2": true,
+      "samples": {
+        "features": {
+          "sst": 6761016,
+          "salinity": 6761016,
+          "u_current": 6761016,
+          "v_current": 6761016,
+          "swh": 6761016,
+          "wind_speed": 6761016,
+          "wind_direction": 6761016,
+          "pressure": 6761016,
+          "bathymetry": 6761016,
+          "sin_day_of_year": 6761016,
+          "cos_day_of_year": 6761016
+        },
+        "targets": {
+          "sst": 6761016,
+          "salinity": 6761016,
+          "u_current": 6761016,
+          "v_current": 6761016,
+          "swh": 6761016,
+          "wind_speed": 6761016,
+          "wind_direction": 6761016,
+          "pressure": 6761016
+        }
+      }
+    },
+    "targets": {
+      "train": [
+        "2022-11-08",
+        "2024-05-09",
+        549
+      ],
+      "val": [
+        "2024-05-10",
+        "2024-09-04",
+        118
+      ],
+      "test": [
+        "2024-09-05",
+        "2024-12-31",
+        118
+      ]
+    },
+    "calendar_max_error": 5.942568304106999e-8,
+    "static_constant": true,
+    "merged": {
+      "sst": {
+        "max_z_error": 2.374756284950763e-7,
+        "mean_error": 0,
+        "std_error": -5.706546346573305e-14
+      },
+      "salinity": {
+        "max_z_error": 4.759832865630642e-7,
+        "mean_error": 0,
+        "std_error": 3.752553823233029e-14
+      },
+      "u_current": {
+        "max_z_error": 2.3840830198906815e-7,
+        "mean_error": 1.6263032587282567e-18,
+        "std_error": -5.551115123125783e-17
+      },
+      "v_current": {
+        "max_z_error": 4.6021899180459513e-7,
+        "mean_error": -4.85722573273506e-17,
+        "std_error": 1.6653345369377348e-16
+      },
+      "swh": {
+        "max_z_error": 4.7576175532526577e-7,
+        "mean_error": 6.661338147750939e-16,
+        "std_error": 4.440892098500626e-16
+      },
+      "wind_speed": {
+        "max_z_error": 2.3837062013143395e-7,
+        "mean_error": -1.7763568394002505e-15,
+        "std_error": 1.7763568394002505e-15
+      },
+      "wind_direction": {
+        "max_z_error": 1.1920713705038111e-7,
+        "mean_error": 1.9895196601282805e-13,
+        "std_error": -1.4210854715202004e-13
+      },
+      "pressure": {
+        "max_z_error": 2.3840599361335535e-7,
+        "mean_error": -9.094947017729282e-13,
+        "std_error": 7.064038243242976e-11
+      }
+    },
+    "mask": {
+      "static_ocean": 12402,
+      "complete": {
+        "554": 12204,
+        "556": 12204,
+        "674": 12204,
+        "792": 12204
+      },
+      "train_only_extra": 0
+    },
+    "bath_max_z_error": 1.1070649197364446e-7,
+    "raw_checks": {
+      "sst": {
+        "missing": 0,
+        "max_difference": 0
+      },
+      "salinity": {
+        "missing": 0,
+        "max_difference": 0
+      },
+      "u_current": {
+        "missing": 0,
+        "max_difference": 0
+      },
+      "v_current": {
+        "missing": 0,
+        "max_difference": 0
+      },
+      "wave": {
+        "empty_stencils": 0,
+        "partial_stencils": 0,
+        "mask_changes": 0,
+        "first_day_samples": 7
+      },
+      "era_missing": {
+        "u10": 0,
+        "v10": 0,
+        "msl": 0
+      },
+      "wind": {
+        "points": 1390,
+        "legacy_mae": 8.221568031338453e-8,
+        "current_mae": 0.17814532942836928
+      },
+      "direction_probe": {
+        "lat": 14.333335876464844,
+        "lon": 84.33334350585938,
+        "legacy": {
+          "mean_deg": 6.4214612886341156e-9,
+          "max_deg": 0.000003390738527286885
+        },
+        "current": {
+          "mean_deg": 0.3445675638371643,
+          "max_deg": 120.38276678182388
+        }
+      }
+    },
+    "graph": {
+      "k": 8,
+      "edges": 97632,
+      "self_edges": 0,
+      "degree": [
+        8
+      ],
+      "max_distance_error": 0
+    },
+    "training": [
+      {
+        "model": "05_without_linear_skip",
+        "seed": 7,
+        "windows": 542,
+        "best_validation_epoch": 16,
+        "seconds": 1690.735335111618
+      },
+      {
+        "model": "05_without_linear_skip",
+        "seed": 21,
+        "windows": 542,
+        "best_validation_epoch": 26,
+        "seconds": 2270.817777633667
+      },
+      {
+        "model": "05_without_linear_skip",
+        "seed": 42,
+        "windows": 542,
+        "best_validation_epoch": 17,
+        "seconds": 1649.1437237262726
+      },
+      {
+        "model": "dlinear",
+        "seed": 7,
+        "windows": 542,
+        "best_validation_epoch": 7,
+        "seconds": 51.46857237815857
+      },
+      {
+        "model": "dlinear",
+        "seed": 21,
+        "windows": 542,
+        "best_validation_epoch": 11,
+        "seconds": 73.78605890274048
+      },
+      {
+        "model": "dlinear",
+        "seed": 42,
+        "windows": 542,
+        "best_validation_epoch": 7,
+        "seconds": 64.14427423477173
+      },
+      {
+        "model": "gru",
+        "seed": 7,
+        "windows": 542,
+        "best_validation_epoch": 30,
+        "seconds": 377.19931745529175
+      },
+      {
+        "model": "gru",
+        "seed": 21,
+        "windows": 542,
+        "best_validation_epoch": 18,
+        "seconds": 315.91266107559204
+      },
+      {
+        "model": "gru",
+        "seed": 42,
+        "windows": 542,
+        "best_validation_epoch": 25,
+        "seconds": 410.3573594093323
+      },
+      {
+        "model": "stgcn",
+        "seed": 7,
+        "windows": 542,
+        "best_validation_epoch": 23,
+        "seconds": 691.9169311523438
+      },
+      {
+        "model": "stgcn",
+        "seed": 21,
+        "windows": 542,
+        "best_validation_epoch": 23,
+        "seconds": 709.3205568790436
+      },
+      {
+        "model": "stgcn",
+        "seed": 42,
+        "windows": 542,
+        "best_validation_epoch": 17,
+        "seconds": 569.5176174640656
+      }
+    ]
+  },
+  "notes": [
+    "Runs from src/models/phase5_audit.py. Wind MAEs compare saved fields against diagnostic formula probes, not forecast performance.",
+    "Wave stencil completeness is assessed among available timestamps. Missing opening 00:00 timestamp is separate.",
+    "No retained-node support gap found. Exact historic fill logs and release timestamps unavailable.",
+    "Legacy formulas at 7747b51, changes at baa2e65. Fit range inferred from sample counts and moments."
+  ]
+}

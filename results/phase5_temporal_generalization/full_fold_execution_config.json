@@ -1,0 +1,154 @@
+{
+  "milestone": "4B",
+  "scope": "retrospective valid-time baseline queue",
+  "wind": "B",
+  "seed": 42,
+  "devices": {
+    "persistence": "cpu",
+    "ridge": "cpu",
+    "gru": "cuda",
+    "dlinear": "cpu",
+    "stgcn": "cuda"
+  },
+  "cpu_fallback": "explicit --cpu",
+  "counts": {
+    "F1": [
+      369,
+      49,
+      121
+    ],
+    "F2": [
+      490,
+      49,
+      123
+    ],
+    "F3": [
+      613,
+      49,
+      122
+    ]
+  },
+  "count_order": [
+    "train",
+    "inner_validation",
+    "outer_evaluation"
+  ],
+  "nodes": 12225,
+  "edges": 97800,
+  "history": 7,
+  "horizon": 1,
+  "features": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure",
+    "bathymetry",
+    "latitude",
+    "longitude",
+    "sin_day_of_year",
+    "cos_day_of_year"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa"
+  ],
+  "folds": [
+    {
+      "fold": "F1",
+      "scaler_cutoff": "2023-11-12",
+      "target_statistics_cutoff": "2023-11-12",
+      "train_start": "2022-11-08",
+      "train_end": "2023-11-12",
+      "train_windows": 370,
+      "inner_validation_start": "2023-11-13",
+      "inner_validation_end": "2023-12-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-01-01",
+      "outer_evaluation_end": "2024-04-30",
+      "outer_evaluation_windows": 121
+    },
+    {
+      "fold": "F2",
+      "scaler_cutoff": "2024-03-12",
+      "target_statistics_cutoff": "2024-03-12",
+      "train_start": "2022-11-08",
+      "train_end": "2024-03-12",
+      "train_windows": 491,
+      "inner_validation_start": "2024-03-13",
+      "inner_validation_end": "2024-04-30",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-05-01",
+      "outer_evaluation_end": "2024-08-31",
+      "outer_evaluation_windows": 123
+    },
+    {
+      "fold": "F3",
+      "scaler_cutoff": "2024-07-13",
+      "target_statistics_cutoff": "2024-07-13",
+      "train_start": "2022-11-08",
+      "train_end": "2024-07-13",
+      "train_windows": 614,
+      "inner_validation_start": "2024-07-14",
+      "inner_validation_end": "2024-08-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-09-01",
+      "outer_evaluation_end": "2024-12-31",
+      "outer_evaluation_windows": 122
+    }
+  ],
+  "neural": {
+    "optimizer": "AdamW",
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "clip_norm": 1,
+    "batch_size": 4,
+    "precision": "float32",
+    "patience": 6,
+    "direction_weight": 1,
+    "balanced": true,
+    "physics_weight": 0.05,
+    "selection": "minimum inner loss, earliest tie",
+    "plateau": {
+      "factor": 0.5,
+      "patience": 2,
+      "min_lr": 1e-05
+    }
+  },
+  "epochs": 30,
+  "ridge": {
+    "alpha": 1.0,
+    "intercept": true,
+    "rows": "all valid training node-days"
+  },
+  "threads": 4,
+  "inputs": {
+    "experiment_config.json": "0beb2c5beb928438e9a7bb332ae184d375707f119ee91c8ecbd8016740a03be4",
+    "preprocessing_manifest.json": "ff85f0adcc5d2b1a11e9f1256f7777bc73f5a71d18bad2254a5dfc27f43f5932",
+    "fold_windows.csv": "54c3762370e53b5b8a52fbac5cbef892a84f8a889784334fdf449a04a7ddc3d3",
+    "fold_boundaries.csv": "315336f1070f633a13bf8268ab8d3199a82534f0821fb8610956f5440e45c688",
+    "temporal_protocol.md": "28c17404bc336325310f6e87c7075316353e8b4e0c96a1ca6c6ba2f9a4d96661",
+    "preprocessing_summary.csv": "8c8f376785a198af2732604c20d228689177b5c642213cbcde495332732f79d8"
+  },
+  "output": "data/phase5/full_fold/B/seed42",
+  "outer_release": "sealed until all planned Tier B fits are frozen"
+}

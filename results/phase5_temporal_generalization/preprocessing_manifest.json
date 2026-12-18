@@ -1,0 +1,208 @@
+{
+  "scope": "retrospective valid-time",
+  "wind": "B",
+  "cache": "data/phase5/B",
+  "sources": {
+    "bath": {
+      "file": "copernicus_physics/bathymetry.nc",
+      "sha256": "b17f6c2525fc87ef1634368f8c5d6bca2dfca2260905c4970ee2e0e1370560bc",
+      "units": {
+        "deptho": "m"
+      },
+      "interval_hours": 0
+    },
+    "sst": {
+      "file": "copernicus_physics/thetao_bob.nc",
+      "sha256": "92aea5d7d3ba603f2c5abd56663e6137937910db34abe831217e48e5f001bdde",
+      "units": {
+        "thetao": "degrees_C"
+      },
+      "interval_hours": 24,
+      "missing_slots": 0
+    },
+    "salt": {
+      "file": "copernicus_physics/so_bob.nc",
+      "sha256": "0e58cd61003f8fa77acd33aaa23c39a9cae04dfbefb07592296281a3ec478700",
+      "units": {
+        "so": "1e-3"
+      },
+      "interval_hours": 24,
+      "missing_slots": 0
+    },
+    "flow": {
+      "file": "copernicus_physics/currents_bob.nc",
+      "sha256": "d979fa391e830bc969069f77222e2fbe84f7861f4729cb5b639907dde2c6dd4d",
+      "units": {
+        "uo": "m s-1",
+        "vo": "m s-1"
+      },
+      "interval_hours": 24,
+      "missing_slots": 0
+    },
+    "wave": {
+      "file": "copernicus_wave/vhm0_bob.nc",
+      "sha256": "1bf1facb761129377e301444b7e38f8302e76eff1074154259049f38c81f92d0",
+      "units": {
+        "VHM0": "m"
+      },
+      "interval_hours": 3,
+      "missing_slots": 1
+    },
+    "era": {
+      "file": "era5/era5_bob.nc",
+      "sha256": "e77d3c5c06c8593c2d4f2b634661d94c16428105c1b651c7fd6f66145f3eef24",
+      "units": {
+        "u10": "m s**-1",
+        "v10": "m s**-1",
+        "msl": "Pa"
+      },
+      "interval_hours": 6,
+      "missing_slots": 0
+    }
+  },
+  "protocol": {
+    "experiment_config.json": "0beb2c5beb928438e9a7bb332ae184d375707f119ee91c8ecbd8016740a03be4",
+    "fold_boundaries.csv": "315336f1070f633a13bf8268ab8d3199a82534f0821fb8610956f5440e45c688",
+    "fold_windows.csv": "54c3762370e53b5b8a52fbac5cbef892a84f8a889784334fdf449a04a7ddc3d3",
+    "preprocessing_requirements.md": "5abec495b7c23515affbe9ca63009c0346e84b557edc45591c84ed63dad27659"
+  },
+  "files": {
+    "daily.npy": {
+      "bytes": 314316416,
+      "sha256": "45585fce7e824cd05d1885c267ba06fb73e097f8623495007194e31ee3d0f45a"
+    },
+    "F1/age.npy": {
+      "bytes": 53496728,
+      "sha256": "a3a5d284574f14af343ca51e4ff1d97b968b72c14a4b0fdc05be768c75b93f14"
+    },
+    "F1/graph.npz": {
+      "bytes": 7141406,
+      "sha256": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+    },
+    "F1/means.npy": {
+      "bytes": 17632,
+      "sha256": "d0925232d44669e023a2e01b67d7b7353f1162aebe3c5ea88904134cae228c92"
+    },
+    "F1/scaler.json": {
+      "bytes": 2718,
+      "sha256": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+    },
+    "F1/usable_days.npy": {
+      "bytes": 675,
+      "sha256": "be9b8508c37f0d5b56d064e75d0d1b46786a17840884c21ee7981f50dc4c12a2"
+    },
+    "F2/age.npy": {
+      "bytes": 65526128,
+      "sha256": "0bb4e76f3796fc5434787de5dd3a1976c6a8e30e5b613791541da39f4c46bf60"
+    },
+    "F2/graph.npz": {
+      "bytes": 7141406,
+      "sha256": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+    },
+    "F2/means.npy": {
+      "bytes": 21568,
+      "sha256": "7809ef0689a5e0c2b573d8646c85a7423cb6ceb24f9131d86724bcbecc61606a"
+    },
+    "F2/scaler.json": {
+      "bytes": 2723,
+      "sha256": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+    },
+    "F2/usable_days.npy": {
+      "bytes": 798,
+      "sha256": "43ca0ad73092b2ebd223ae4db9a85ef0cd4861e9dcb93f25322d0b90a7429a6d"
+    },
+    "F3/age.npy": {
+      "bytes": 77457728,
+      "sha256": "b2594042b004f12af31e4d1d02ee8f87577c92ee4900a46248c9d7718ae8ec42"
+    },
+    "F3/graph.npz": {
+      "bytes": 7141406,
+      "sha256": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+    },
+    "F3/means.npy": {
+      "bytes": 25472,
+      "sha256": "c569c8d220b6b15257b17d1bb9667fba25d635b8164efa52586a84cf8afa7367"
+    },
+    "F3/scaler.json": {
+      "bytes": 2715,
+      "sha256": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+    },
+    "F3/usable_days.npy": {
+      "bytes": 920,
+      "sha256": "de80d61acf3e59707566b6fe2360457390ed6cee01a359267c62831bb9d7ccba"
+    },
+    "reference_A.npy": {
+      "bytes": 78579200,
+      "sha256": "ba1ce7cbac474cb4d78f12bda382353a2286f73d9632a78869ede6d64cd313ac"
+    },
+    "samples.npy": {
+      "bytes": 78579200,
+      "sha256": "4beda9195b4ac81a526e4698002e6c5efb8882497d66b98846af11360876a23a"
+    },
+    "source_missing.bits": {
+      "bytes": 19390536,
+      "sha256": "123d2a524a2cb4ad724d339b3468c5527eb97637f5bc042375d8832cf547db15"
+    },
+    "sources.npz": {
+      "bytes": 2985138,
+      "sha256": "96f3dd3efbe7ad6f7755f2440a1f9933fca15d61c24ba3b744b9d424e71b2858"
+    }
+  },
+  "features": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure",
+    "bathymetry",
+    "latitude",
+    "longitude",
+    "sin_day_of_year",
+    "cos_day_of_year"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa",
+    "m",
+    "degrees_north",
+    "degrees_east",
+    "1",
+    "1"
+  ],
+  "publication_time": null,
+  "ingestion_time": null,
+  "issue_time": null,
+  "source_vintage": null,
+  "nominal_origin": "target date 00 UTC",
+  "code": {
+    "phase5_audit.py": "b7e2a03d712e281ba04cf87cc0715693a70c6773ad422875f2c2ff7e5b1f0263",
+    "phase5_dataset.py": "4155a2062e3153a5d7242c0602484f9719eb1a03d358bf70730722f9335b06d6",
+    "phase5_preprocessing.py": "308077bab9de0da14b22ef7063a4fa2498593277009b5f97129662addc9a6aa6",
+    "phase5_raw.py": "8007d9181ed32e6f86ebe4f65c9c0a73eef8a93c62b20eb2070f8151fbed42a9",
+    "phase5_split_design.py": "3cba8813e8baca0f3d00125a8fcf25e98fe01da64eb10ab8580d566f4838b358"
+  },
+  "available_ram_bytes": 6868463616,
+  "free_disk_bytes": 16642392064,
+  "total_bytes": 711830513,
+  "peak_working_set_bytes": 1061720064,
+  "elapsed_seconds": 89.28822769998806
+}

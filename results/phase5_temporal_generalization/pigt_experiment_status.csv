@@ -1,0 +1,4 @@
+fold,model,status,stage,epoch,best,device,elapsed_s,eta_s,peak_allocated_bytes,peak_reserved_bytes,time
+F1,pigt_v3,verified,complete,27,27,cuda,1828.84,0,2012972032,2757754880,2026-12-18T01:04:45
+F2,pigt_v3,verified,complete,25,25,cuda,2235.42,0,2012972032,2753560576,2026-12-18T01:42:08
+F3,pigt_v3,verified,complete,24,24,cuda,846.33,0,2012838400,2757754880,2026-12-18T09:18:55

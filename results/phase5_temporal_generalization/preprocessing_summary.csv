@@ -1,0 +1,10 @@
+fold,split,nominal,usable,complete,valid_target_cells,excluded_target_cells
+F1,train,370,369,369,36088200,97800
+F1,inner_validation,49,49,49,4792200,0
+F1,outer_evaluation,121,121,121,11833800,0
+F2,train,491,490,490,47922000,97800
+F2,inner_validation,49,49,49,4792200,0
+F2,outer_evaluation,123,123,123,12029400,0
+F3,train,614,613,613,59951400,97800
+F3,inner_validation,49,49,49,4792200,0
+F3,outer_evaluation,122,122,122,11931600,0

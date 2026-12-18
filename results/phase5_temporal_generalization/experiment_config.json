@@ -1,0 +1,195 @@
+{
+  "scope": "retrospective valid-time",
+  "source_commit": "fd38dbc8abe85bf4e12b06a7a03ebf6bc5aa1146",
+  "start": "2022-11-01",
+  "end": "2024-12-31",
+  "observations": 792,
+  "available_windows": 785,
+  "history_days": 7,
+  "horizon_days": 1,
+  "historical_nodes": 12204,
+  "features": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure",
+    "bathymetry",
+    "latitude",
+    "longitude",
+    "sin_day_of_year",
+    "cos_day_of_year"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "wind_versions": {
+    "A": "legacy_resultant_scalar_angle_v1",
+    "B": "interpolate_uv_then_mean_speed_v1"
+  },
+  "primary_wind": "B",
+  "folds": [
+    {
+      "fold": "F1",
+      "scaler_cutoff": "2023-11-12",
+      "target_statistics_cutoff": "2023-11-12",
+      "train_start": "2022-11-08",
+      "train_end": "2023-11-12",
+      "train_windows": 370,
+      "inner_validation_start": "2023-11-13",
+      "inner_validation_end": "2023-12-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-01-01",
+      "outer_evaluation_end": "2024-04-30",
+      "outer_evaluation_windows": 121
+    },
+    {
+      "fold": "F2",
+      "scaler_cutoff": "2024-03-12",
+      "target_statistics_cutoff": "2024-03-12",
+      "train_start": "2022-11-08",
+      "train_end": "2024-03-12",
+      "train_windows": 491,
+      "inner_validation_start": "2024-03-13",
+      "inner_validation_end": "2024-04-30",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-05-01",
+      "outer_evaluation_end": "2024-08-31",
+      "outer_evaluation_windows": 123
+    },
+    {
+      "fold": "F3",
+      "scaler_cutoff": "2024-07-13",
+      "target_statistics_cutoff": "2024-07-13",
+      "train_start": "2022-11-08",
+      "train_end": "2024-07-13",
+      "train_windows": 614,
+      "inner_validation_start": "2024-07-14",
+      "inner_validation_end": "2024-08-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-09-01",
+      "outer_evaluation_end": "2024-12-31",
+      "outer_evaluation_windows": 122
+    }
+  ],
+  "neural_models": [
+    "gru",
+    "dlinear",
+    "stgcn",
+    "pigt_v3"
+  ],
+  "ridge": {
+    "alpha": 1.0,
+    "intercept": true,
+    "rows": "all valid training node-days"
+  },
+  "neural": {
+    "optimizer": "AdamW",
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "clip_norm": 1,
+    "batch_size": 4,
+    "precision": "float32",
+    "patience": 6,
+    "direction_weight": 1,
+    "balanced": true,
+    "physics_weight": 0.05,
+    "selection": "minimum inner loss, earliest tie",
+    "plateau": {
+      "factor": 0.5,
+      "patience": 2,
+      "min_lr": 1e-05
+    }
+  },
+  "ensemble": "equal forecast mean, circular for direction",
+  "hybrid": {
+    "grid_steps": 100,
+    "objective": "inner MAE per target",
+    "tie": "largest ensemble share"
+  },
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 42,
+    "block_days": [
+      7,
+      14
+    ],
+    "confidence": 0.95
+  },
+  "tiers": {
+    "A": {
+      "folds": [
+        "F1"
+      ],
+      "seeds": [
+        42
+      ],
+      "models": [
+        "persistence",
+        "ridge",
+        "gru",
+        "dlinear",
+        "stgcn",
+        "pigt_v3"
+      ],
+      "epochs": 1,
+      "first_windows": {
+        "train": 8,
+        "inner_validation": 2,
+        "outer_evaluation": 2
+      }
+    },
+    "B": {
+      "folds": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "seeds": [
+        42
+      ],
+      "models": [
+        "persistence",
+        "ridge",
+        "gru",
+        "dlinear",
+        "stgcn",
+        "pigt_v3"
+      ],
+      "epochs": 30
+    },
+    "C": {
+      "folds": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "seeds": [
+        7,
+        21,
+        42
+      ],
+      "models": [
+        "persistence",
+        "ridge",
+        "gru",
+        "dlinear",
+        "stgcn",
+        "pigt_v3",
+        "pigt_v3_ensemble",
+        "pigt_v3_ensemble_ridge"
+      ],
+      "epochs": 30
+    }
+  }
+}

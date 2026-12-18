@@ -1,0 +1,185 @@
+{
+  "milestone": "5",
+  "scope": "retrospective valid-time baseline queue",
+  "wind": "B",
+  "seed": 42,
+  "devices": {
+    "pigt_v3": "cuda"
+  },
+  "cpu_fallback": "explicit --cpu",
+  "counts": {
+    "F1": [
+      369,
+      49,
+      121
+    ],
+    "F2": [
+      490,
+      49,
+      123
+    ],
+    "F3": [
+      613,
+      49,
+      122
+    ]
+  },
+  "count_order": [
+    "train",
+    "inner_validation",
+    "outer_evaluation"
+  ],
+  "nodes": 12225,
+  "edges": 97800,
+  "history": 7,
+  "horizon": 1,
+  "features": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure",
+    "bathymetry",
+    "latitude",
+    "longitude",
+    "sin_day_of_year",
+    "cos_day_of_year"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa"
+  ],
+  "folds": [
+    {
+      "fold": "F1",
+      "scaler_cutoff": "2023-11-12",
+      "target_statistics_cutoff": "2023-11-12",
+      "train_start": "2022-11-08",
+      "train_end": "2023-11-12",
+      "train_windows": 370,
+      "inner_validation_start": "2023-11-13",
+      "inner_validation_end": "2023-12-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-01-01",
+      "outer_evaluation_end": "2024-04-30",
+      "outer_evaluation_windows": 121
+    },
+    {
+      "fold": "F2",
+      "scaler_cutoff": "2024-03-12",
+      "target_statistics_cutoff": "2024-03-12",
+      "train_start": "2022-11-08",
+      "train_end": "2024-03-12",
+      "train_windows": 491,
+      "inner_validation_start": "2024-03-13",
+      "inner_validation_end": "2024-04-30",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-05-01",
+      "outer_evaluation_end": "2024-08-31",
+      "outer_evaluation_windows": 123
+    },
+    {
+      "fold": "F3",
+      "scaler_cutoff": "2024-07-13",
+      "target_statistics_cutoff": "2024-07-13",
+      "train_start": "2022-11-08",
+      "train_end": "2024-07-13",
+      "train_windows": 614,
+      "inner_validation_start": "2024-07-14",
+      "inner_validation_end": "2024-08-31",
+      "inner_validation_windows": 49,
+      "outer_evaluation_start": "2024-09-01",
+      "outer_evaluation_end": "2024-12-31",
+      "outer_evaluation_windows": 122
+    }
+  ],
+  "neural": {
+    "optimizer": "AdamW",
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "clip_norm": 1,
+    "batch_size": 4,
+    "precision": "float32",
+    "patience": 6,
+    "direction_weight": 1,
+    "balanced": true,
+    "physics_weight": 0.05,
+    "selection": "minimum inner loss, earliest tie",
+    "plateau": {
+      "factor": 0.5,
+      "patience": 2,
+      "min_lr": 1e-05
+    }
+  },
+  "epochs": 30,
+  "ridge": {
+    "alpha": 1.0,
+    "intercept": true,
+    "rows": "all valid training node-days"
+  },
+  "threads": 4,
+  "inputs": {
+    "experiment_config.json": "0beb2c5beb928438e9a7bb332ae184d375707f119ee91c8ecbd8016740a03be4",
+    "preprocessing_manifest.json": "ff85f0adcc5d2b1a11e9f1256f7777bc73f5a71d18bad2254a5dfc27f43f5932",
+    "fold_windows.csv": "54c3762370e53b5b8a52fbac5cbef892a84f8a889784334fdf449a04a7ddc3d3",
+    "fold_boundaries.csv": "315336f1070f633a13bf8268ab8d3199a82534f0821fb8610956f5440e45c688",
+    "temporal_protocol.md": "28c17404bc336325310f6e87c7075316353e8b4e0c96a1ca6c6ba2f9a4d96661",
+    "preprocessing_summary.csv": "8c8f376785a198af2732604c20d228689177b5c642213cbcde495332732f79d8"
+  },
+  "output": "data/phase5/pigt_v3/B/seed42",
+  "outer_release": "sealed until all planned Tier B fits are frozen",
+  "model": "pigt_v3",
+  "architecture": {
+    "hidden": 32,
+    "transformer_layers": 1,
+    "use_skip": false,
+    "use_graph": true,
+    "use_gradients": true,
+    "parameters": 27481
+  },
+  "microbatch": 2,
+  "accumulation_steps": 2,
+  "baseline_signature": "9ca0fde175ac884870c0b58ecb4a585fc542059a8a454934cac5158127b396f4",
+  "baseline_manifests": {
+    "F1": {
+      "persistence": "3099e6aacb380027e02e4d1113025f1f0127d3c7b74861b572bf9f67062131c4",
+      "ridge": "aa8b2a526a27798e7c6edb5edba8d7ad33ced3139b412cfb9f6db0091443712b",
+      "gru": "ca8e95da24d07567bfe59483595a6db7b09bd6b0da84a34af8495185633a9c1a",
+      "dlinear": "66c7ea0d43fe1b0b17702fa8d0bb54f3e6636e425e42796490c36cef4410357c",
+      "stgcn": "ad8da940da570bb945b74253a071e9dbf58b34e262df345ef2efbbf923eb08ca"
+    },
+    "F2": {
+      "persistence": "3966507130d11b3d768e7930aadfd04ac0c596d2f31971648a81ee68a3734dd9",
+      "ridge": "5f3297a3e6ccf896261aa37380469875772214744dda15410188ea6b9c0cdbf5",
+      "gru": "bbbfab88fc795977d4d43af49a16731f5daaca7d020579289e5683e0515ecef0",
+      "dlinear": "2e8253b18330813cb69311e2a791d718310e0916b38b0ea4bc237ff5cf624eb9",
+      "stgcn": "82998141d421f4049e35d9fbbaaf2bd041c3fb0cdbf966e63374efc84dc2655b"
+    },
+    "F3": {
+      "persistence": "6cc9184aadeb215577f20091fc5752154032708c2de858a6aa4251d10e8117c4",
+      "ridge": "3a7ea9faf7f0836bb2fe00d78fac5b33bbb12c1b76c489d54e497fbced9545aa",
+      "gru": "88d8aeb0e1c66faa0b07d79d27e6ecdc3bcc9f0d71ba8c8f543a2a2d4ff3430b",
+      "dlinear": "05df1f5e260dd4c4669acdcfe0d596cfc04d7668ff536a9a5df790931256d1b4",
+      "stgcn": "c9bba4a6bd9682e920847f2c6ecd10f4f7c74b0bf5951b454dc401ac4e9c722d"
+    }
+  }
+}

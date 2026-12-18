@@ -1,0 +1,4 @@
+tier,folds,neural_fits,ridge_fits,total_training_fits,hybrid_calibrations,epoch_cap,mps_reference_hours,serial_planning_hours,host_ram_GiB,optional_cuda_GiB,incremental_disk_GiB
+A,1,4,1,5,0,1,,0.08-0.5,8-16,4-8,0.1-1
+B,3,12,3,15,0,30,2.24,3-24,8-16,4-8,2-4
+C,3,36,3,39,3,30,7.4,9-75,8-16,4-8,4-8

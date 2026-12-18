@@ -1,0 +1,19 @@
+{
+  "scope": "Tier A engineering diagnostic only",
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "available_logical": 16,
+  "total_ram_bytes": 16476839936,
+  "available_ram_bytes": 7205347328,
+  "free_disk_bytes": 16629489664,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.11",
+  "torch": "2.13.0+cpu",
+  "nvidia_smi": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA GeForce RTX 3050 Ti Laptop GPU, 4096 MiB, 3764 MiB, 610.91",
+  "cuda": false,
+  "supported": [
+    "cpu"
+  ],
+  "selected": "cpu"
+}
