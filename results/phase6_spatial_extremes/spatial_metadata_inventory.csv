@@ -1,0 +1,20 @@
+field,value,source
+grid,121 x 121,bathymetry.nc and fold graph.npz
+grid_step_degrees,0.08333333333333333,bathymetry.nc and fold graph.npz
+wet,12402,bathymetry.nc and fold graph.npz
+dry_or_missing,2239,bathymetry.nc and fold graph.npz
+excluded,177,bathymetry.nc and fold graph.npz
+nodes,12225,bathymetry.nc and fold graph.npz
+min_lat,10.0,bathymetry.nc and fold graph.npz
+max_lat,20.0,bathymetry.nc and fold graph.npz
+min_lon,80.0,bathymetry.nc and fold graph.npz
+max_lon,90.0,bathymetry.nc and fold graph.npz
+depth_min_m,7.92956018447876,bathymetry.nc and fold graph.npz
+depth_max_m,3992.48388671875,bathymetry.nc and fold graph.npz
+edges,97800,bathymetry.nc and fold graph.npz
+weak,1,bathymetry.nc and fold graph.npz
+strong,1,bathymetry.nc and fold graph.npz
+node_order,ascending row-major grid IDs,nodes.npy and sources.npz
+land_mask,"1 = water, 0 = other",merged_bob_daily.nc vs deptho
+coastline,no validated vector layer,local data audit
+distance_to_coast,unavailable,graph distances are angular neighbor distances

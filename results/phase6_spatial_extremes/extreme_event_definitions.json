@@ -1,0 +1,74 @@
+{
+  "levels": {
+    "primary": [
+      0.05,
+      0.95
+    ],
+    "broad": [
+      0.1,
+      0.9
+    ],
+    "strict": [
+      0.025,
+      0.975
+    ]
+  },
+  "fields": [
+    "sst",
+    "salinity",
+    "current_speed",
+    "swh",
+    "wind_speed",
+    "pressure"
+  ],
+  "events": {
+    "high_sst": "sst > upper",
+    "low_salinity": "salinity < lower",
+    "high_salinity": "salinity > upper",
+    "strong_current": "hypot(u,v) > upper",
+    "high_waves": "swh > upper",
+    "strong_wind": "wind_speed > upper",
+    "low_pressure": "pressure < lower",
+    "direction_strong": "valid direction and strong wind at >=0.5 m/s",
+    "direction_calm": "valid direction and 1e-6 <= wind_speed < 0.5 m/s",
+    "direction_other": "valid direction and wind_speed >= 0.5 m/s and not strong",
+    "compound": "strong_wind AND high_waves AND low_pressure at same node and date"
+  },
+  "interpolation": "linear",
+  "ties": "excluded from tails",
+  "minimum": 300,
+  "codes": {
+    "0": "eligible negative",
+    "1": "event",
+    "255": "invalid"
+  },
+  "threshold_axes": [
+    "level",
+    "lower_upper",
+    "node",
+    "field"
+  ],
+  "mask_axes": [
+    "date",
+    "node",
+    "event"
+  ],
+  "event_order": [
+    "high_sst",
+    "low_salinity",
+    "high_salinity",
+    "strong_current",
+    "high_waves",
+    "strong_wind",
+    "low_pressure",
+    "direction_strong",
+    "direction_calm",
+    "direction_other",
+    "compound"
+  ],
+  "level_order": [
+    "primary",
+    "broad",
+    "strict"
+  ]
+}

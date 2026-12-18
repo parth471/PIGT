@@ -1,0 +1,72 @@
+{
+  "analysis": "post hoc bootstrap resolution sensitivity",
+  "status": "Exploratory only. Original Milestone 5 remains primary.",
+  "repetitions": 50000,
+  "min_valid": 47500,
+  "batch": 1000,
+  "seed": 42,
+  "blocks": [
+    7,
+    14
+  ],
+  "fold_lengths": [
+    121,
+    123,
+    122
+  ],
+  "sampling": "paired noncircular moving blocks",
+  "test": "two-sided centered plus-one, marginal percentile 95% CI, within-family Holm",
+  "families": {
+    "regional_MAE": 280,
+    "regional_RMSE": 280,
+    "aggregate_skill": 70,
+    "conditional_MAE": 770,
+    "conditional_RMSE": 770,
+    "detection_CSI": 280
+  },
+  "settings": {
+    "primary": [
+      7,
+      0,
+      0
+    ],
+    "block14": [
+      14,
+      0,
+      0
+    ],
+    "equal": [
+      7,
+      1,
+      0
+    ],
+    "broad": [
+      7,
+      0,
+      1
+    ],
+    "strict": [
+      7,
+      0,
+      2
+    ]
+  },
+  "setting_axes": [
+    "days",
+    "weight_index",
+    "level_index"
+  ],
+  "weights": [
+    "cosine",
+    "equal"
+  ],
+  "levels": [
+    "primary",
+    "broad",
+    "strict"
+  ],
+  "scope": "pooled",
+  "alpha": 0.05,
+  "original_inventory": "bbcfdb1540f7fa51eb66b3b6de42779ee15d8eefa0d12dec7c03e206d9fb913a",
+  "note": "primary is the original setting name only. Every 50000-draw result is post hoc."
+}

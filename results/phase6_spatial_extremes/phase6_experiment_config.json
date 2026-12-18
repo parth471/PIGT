@@ -1,0 +1,55 @@
+{
+  "milestone": 2,
+  "phase5": "0157f4741c9e76b17d46e7038ea140a1aa4f109d",
+  "audit_sha256": "31698e79c4b32c642b0654062bfc17f8752763d9dedf61855362dd177d83e166",
+  "configuration": "B",
+  "seed": 42,
+  "folds": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa"
+  ],
+  "models": [
+    "persistence",
+    "ridge",
+    "gru",
+    "dlinear",
+    "stgcn",
+    "pigt_v3"
+  ],
+  "calendar_sha256": "54c3762370e53b5b8a52fbac5cbef892a84f8a889784334fdf449a04a7ddc3d3",
+  "region_rules": {
+    "domain": "all retained",
+    "shallow": "depth_m <= 200",
+    "deeper": "depth_m > 200",
+    "south": "latitude < 15",
+    "north": "latitude >= 15",
+    "west": "longitude < 85",
+    "east": "longitude >= 85"
+  },
+  "area_radius_km": 6371.0088,
+  "spacing_degrees": 0.08333333333333333,
+  "fitting": "usable train targets only",
+  "tile": 256,
+  "chunk_days": 7
+}

@@ -1,0 +1,9 @@
+candidate,required_fields,proposal,limitation,usable_train_days_F1_F2_F3,outer_days,status
+High SST,sst,Upper tail of daily SST,Short baseline cannot establish marine heatwaves,369/490/613,366,"joint observations available, event counts untested"
+Salinity anomaly,salinity,Two tails around training median,Seasonality and freshwater influence,369/490/613,366,"joint observations available, event counts untested"
+Strong currents,u_current + v_current,"Upper tail of hypot(u,v)",Require both components,369/490/613,366,"joint observations available, event counts untested"
+High waves,swh,Upper tail of daily significant height,Daily means suppress peaks,369/490/613,366,"joint observations available, event counts untested"
+Strong winds,wind_speed,Upper tail of daily speed,No gust or cyclone attribution,369/490/613,366,"joint observations available, event counts untested"
+Direction error,wind_direction + wind_speed,Shortest arc conditional on observed strong winds,Exclude undefined or calm directions,369/490/613,366,"joint observations available, event counts untested"
+Low pressure,pressure,Lower tail of daily hPa,No storm identity,369/490/613,366,"joint observations available, event counts untested"
+Compound,wind_speed + swh + pressure,Same node and day joint tails,Check sparse independent episodes,369/490/613,366,"joint observations available, event counts untested"

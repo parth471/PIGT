@@ -1,0 +1,9 @@
+# Phase 6 Milestone 7 summary
+
+Prepared the final scientific report, README, handoff, reproducibility manifest, external artifact transfer inventory and exact Git publication allowlist. All findings are derived from frozen milestone outputs; no training or new statistical tests were performed.
+
+Verification passed on branch `parth_phase6` at Phase 5 parent `0157f4741c9e76b17d46e7038ea140a1aa4f109d`: 18 experiment manifests and 360 manifest-listed files; Phase 4 and Phase 5 inventories; 23 historical audit hashes; all Phase 6 milestone inventories; original 5,000- and post hoc 50,000-repetition outputs; and all figure/table checksums.
+
+The report distinguishes descriptive spatial/event results, preregistered 5,000-repetition findings and post hoc 50,000-repetition sensitivity findings. The 50,000-repetition results are not represented as confirmatory. The explicit allowlist excludes `.gitignore`, data, checkpoints, prediction tensors, environments, caches and unrelated untracked files.
+
+The external artifact inventory identifies 480 required files (3,864,566,962 bytes) and 7 optional raw-source files (1,010,597,435 bytes), including all 18 experiment directories, preprocessing arrays, fold thresholds/masks, spatial/event sufficient statistics and bootstrap count matrices by exact size and SHA-256. No files were staged, committed or pushed. The full Phase 4?6 CPU regression suite passed: 148 distinct tests passed and 4 CUDA-dependent tests were skipped. The NumPy binary-size warning and PyTorch nested-tensor warning are existing environment warnings; no package changes were made. `publication_allowlist.txt` contains only intended Phase 6 code, tests, documentation, compact scientific products, figures and tables. Its exact count and byte size are reported in the completion response. Git attributes and line-ending handling were audited; no staging, commit or push occurred.

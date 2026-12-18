@@ -1,0 +1,30 @@
+{
+  "primary_weight": "cos(latitude)",
+  "sensitivity_weight": "equal nodes",
+  "seed": 42,
+  "repetitions": 5000,
+  "blocks_days": [
+    7,
+    14
+  ],
+  "confidence": 0.95,
+  "alpha": 0.05,
+  "resampling": "paired noncircular moving blocks of whole fields within each fold",
+  "families": {
+    "regional_MAE": 280,
+    "regional_RMSE": 280,
+    "aggregate_skill": 70,
+    "conditional_MAE": 770,
+    "conditional_RMSE": 770,
+    "detection_CSI": 280
+  },
+  "confirmatory": "pooled primary settings only, Holm within each family",
+  "min_node_days": 100,
+  "min_dates": 20,
+  "min_nodes": 10,
+  "min_occupied_7day_bins": 4,
+  "min_valid_fraction": 0.95,
+  "min_folds_pooled": 2,
+  "invalid": "exclude undefined draws and report fraction; suppressed tests enter Holm as p=1",
+  "episodes": "consecutive dates with any regional event, one inactive date breaks run, split at folds"
+}

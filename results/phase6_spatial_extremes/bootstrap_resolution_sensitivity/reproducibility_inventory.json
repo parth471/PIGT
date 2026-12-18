@@ -1,0 +1,71 @@
+{
+  "analysis": "post hoc bootstrap resolution sensitivity",
+  "original": [
+    {
+      "path": "results/phase6_spatial_extremes/statistical_analysis_inventory.json",
+      "bytes": 5832,
+      "sha256": "bbcfdb1540f7fa51eb66b3b6de42779ee15d8eefa0d12dec7c03e206d9fb913a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/MILESTONE_5_SUMMARY.md",
+      "bytes": 3743,
+      "sha256": "b6f919f3f320095cc53de1450773985532ca7989e94bec35e2bb00aa8c035ddf"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/STATISTICAL_RELIABILITY_REPORT.md",
+      "bytes": 12375,
+      "sha256": "1250121b98bdbd7925769ab414e8e9089f2b29b32c73c5ab6dff4d26e5fbdd41"
+    },
+    {
+      "path": "src/models/phase6_reliability.py",
+      "bytes": 15027,
+      "sha256": "0f8de87cdb640d6f18028ca06ffc14b79abca84bb683eb9ccba1904b3373f1f6"
+    },
+    {
+      "path": "tests/test_phase6_reliability.py",
+      "bytes": 4535,
+      "sha256": "be99d72b9412cf66e89cce1f1966c980fe67fff784282ab4c357ccb8486c2dbc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/phase6_spatial_extremes/bootstrap_resolution_sensitivity/high_resolution_significance.csv",
+      "bytes": 3453473,
+      "sha256": "71a0b25c5a8299a57e8e77bd032e0cca669e545fa39c72e026960d47d7d04eab",
+      "rows": 10990
+    },
+    {
+      "path": "results/phase6_spatial_extremes/bootstrap_resolution_sensitivity/resolution_comparison.csv",
+      "bytes": 6945460,
+      "sha256": "80f4e6e1388881b5d869133042115e9e7e2da007d6829ba4718ca9db3e2288df",
+      "rows": 10990
+    },
+    {
+      "path": "results/phase6_spatial_extremes/bootstrap_resolution_sensitivity/hypothesis_family_summary.csv",
+      "bytes": 2324,
+      "sha256": "3d5e895d57947479caddc037de63ec839d0e2d4b959cf915ae368962b29aac30",
+      "rows": 24
+    }
+  ],
+  "config": {
+    "path": "results/phase6_spatial_extremes/bootstrap_resolution_sensitivity/sensitivity_config.json",
+    "bytes": 1284,
+    "sha256": "f78d16880e6569aa8ca7f5465be03a67a335d7adb0daffecf93679a36b217bd6"
+  },
+  "implementation": {
+    "path": "src/models/phase6_resolution.py",
+    "bytes": 9360,
+    "sha256": "df8e3bdee14222e997aefba1aa2ffaa79192472726957cc3e255e3bcb03e9073"
+  },
+  "point_rows": 33264,
+  "count_sha256": {
+    "7": "56ebaf6758aeee3a014d9b0ee4ec694ceeca1247824285195cc2e5403d8e50e1",
+    "14": "f78d83a7dae0f036da92f3f2fae409c4146e038b1d223eb2f697c5bbda19d351"
+  },
+  "count_format": "50000 x 366 uint8 C order, regenerated",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "threads": 1
+}

@@ -1,0 +1,8 @@
+region,rule
+domain,all retained
+shallow,depth_m <= 200
+deeper,depth_m > 200
+south,latitude < 15
+north,latitude >= 15
+west,longitude < 85
+east,longitude >= 85

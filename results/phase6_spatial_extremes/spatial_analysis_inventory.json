@@ -1,0 +1,744 @@
+{
+  "arrays": [
+    {
+      "path": "data/phase6/spatial/daily.npy",
+      "bytes": 5902976,
+      "sha256": "5d6c8a84b4f71092254fa2e315482f3eb80eec5932c170ae9b1997e04bb8a033",
+      "dtype": "float64",
+      "shape": [
+        366,
+        6,
+        2,
+        7,
+        8,
+        3
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/daily_metrics.npy",
+      "bytes": 5902976,
+      "sha256": "bc338fdcd7a061c8154230aa23aecaaf0fec8a200af34726b81654ed6b354866",
+      "dtype": "float64",
+      "shape": [
+        366,
+        6,
+        2,
+        7,
+        8,
+        3
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/dates.npy",
+      "bytes": 3056,
+      "sha256": "65bee0a134c2141c88ae6eae1bbd60e5b9d2b34e1e9a047695c5647dd7161876",
+      "dtype": "datetime64[D]",
+      "shape": [
+        366
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_delta_dlinear.npy",
+      "bytes": 1564928,
+      "sha256": "0ebec2db018555b491064e75593f32c159dbfe263410a6e35fa06182e27671a4",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_delta_gru.npy",
+      "bytes": 1564928,
+      "sha256": "1bb4ce1d26d682ae41f47c1cbe9849320d93a56e7fc9a9ba27baa27d37e20b8d",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_delta_persistence.npy",
+      "bytes": 1564928,
+      "sha256": "da2498a7d1f9dd41177e46ccfca936aaae6fb24c11c6936ac6c2c6994d787115",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_delta_ridge.npy",
+      "bytes": 1564928,
+      "sha256": "f1daecb6440fbb07a86babca3e18c7256160139e2300301c8e0f04806a6d549b",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_delta_stgcn.npy",
+      "bytes": 1564928,
+      "sha256": "391831e53414fc9187fb6081e702f56662b93d3953672c2d80de084071ab9058",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_dlinear.npy",
+      "bytes": 3912128,
+      "sha256": "8ec63087abe73421fc0ece7df274360607026cc6f02a6ba66b5650f04bf4669d",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_gru.npy",
+      "bytes": 3912128,
+      "sha256": "e2175d33f2e8f91f1aaf57fe2b84022baea1141a803fd3c4328e483789cd49ab",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_persistence.npy",
+      "bytes": 3912128,
+      "sha256": "79c4056747fd09d0facb8e06dc8614daa252e9149d8a7e4de4f1a4f2916bfd27",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_pigt_v3.npy",
+      "bytes": 3912128,
+      "sha256": "c15c7518d57e2d2e63eedb8041e928cf37d45be8e868bc3cdb7b51146ff66913",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_ridge.npy",
+      "bytes": 3912128,
+      "sha256": "0a4f8236b49f76853d1951095876a7dc1ae0917aaec553108edc5b0fe5a94a0e",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F1_stgcn.npy",
+      "bytes": 3912128,
+      "sha256": "6da6f56e5239c8a708123243f360005afbc3610c0f21e35cc83322ec038498e0",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_delta_dlinear.npy",
+      "bytes": 1564928,
+      "sha256": "3e9396f31b1bd97c2be07ef79954bfc68cb1ccbe00b831b6840d1b8fbf676fff",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_delta_gru.npy",
+      "bytes": 1564928,
+      "sha256": "6978bb83e5833df240c117859e4dcf0cc5bb695dd8a6bef5fd42fa1c279c1f40",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_delta_persistence.npy",
+      "bytes": 1564928,
+      "sha256": "e52a0399b75111ff861f775f753ffa8c7af1672aa411dc9411b5e0743a3bb4a7",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_delta_ridge.npy",
+      "bytes": 1564928,
+      "sha256": "ba779d7e8edfab788693612c06696c824b862e9cba781f67ebeda53d9a1bbcde",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_delta_stgcn.npy",
+      "bytes": 1564928,
+      "sha256": "3c683142e75bca72fe152258126fde473094e21db294386f09a368f2c19424f7",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_dlinear.npy",
+      "bytes": 3912128,
+      "sha256": "0fe1022b8c25b3259e5a4d59a34df287c35dfdf78905983d0f06a0d37dfa18ef",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_gru.npy",
+      "bytes": 3912128,
+      "sha256": "db1ea4f578a25430beb56946c72da70ea1bb74d393cea7f3412e9fabf8729d20",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_persistence.npy",
+      "bytes": 3912128,
+      "sha256": "27ac4a0356c681d3b4a9e1641f58adb05e99e97c14df29039b925e2d44edf00f",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_pigt_v3.npy",
+      "bytes": 3912128,
+      "sha256": "42bbe7dbc027d68e0b88cf9bea7e7b33baebed247436f83149814e4cdf7c1d64",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_ridge.npy",
+      "bytes": 3912128,
+      "sha256": "9aa115fafbf5dd09cfff351d02c0702e4fbe6a571e091b8674dda5e65289f7c1",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F2_stgcn.npy",
+      "bytes": 3912128,
+      "sha256": "09794f2f07a7678d6d28989de073d2a10b699227a8104d2dfc6955b36783212e",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_delta_dlinear.npy",
+      "bytes": 1564928,
+      "sha256": "41ae0c109a1cf572128c578492078b8befd40d523cc3d65c54563be0c7c6c14e",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_delta_gru.npy",
+      "bytes": 1564928,
+      "sha256": "b9450948f474e87ce2fb806e2b5e60a18377644865a633d5dd9aafbbacb977e5",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_delta_persistence.npy",
+      "bytes": 1564928,
+      "sha256": "5e5ff2b5717ad16070a67f178cdb87996ce87cb36bce02ee0ae8f8e5e13b8a13",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_delta_ridge.npy",
+      "bytes": 1564928,
+      "sha256": "0260bcaf0eb4c4aab019eaee138d7c73dc821798da2cd8bb6ecedf49563ea57c",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_delta_stgcn.npy",
+      "bytes": 1564928,
+      "sha256": "c969ddf7e3c9425b02104a0d2bc8eee0130423d4268eecb240a67e1ec864a2e8",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_dlinear.npy",
+      "bytes": 3912128,
+      "sha256": "80ae2e1d81417082f44008f0e844f1870eae806b61057602b16f3edb255f27c4",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_gru.npy",
+      "bytes": 3912128,
+      "sha256": "20271add7decf42bf90481efe8ea951f861bfee522df07efcbf706546b4d389b",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_persistence.npy",
+      "bytes": 3912128,
+      "sha256": "f5e192f34ffc41b4325452bece1841b7b1bdfe300b436970778754b4af69961b",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_pigt_v3.npy",
+      "bytes": 3912128,
+      "sha256": "c443aa43fc879d574a61e6ad1972f47c05554ad0f2e554f65a559b4bc20b7dcf",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_ridge.npy",
+      "bytes": 3912128,
+      "sha256": "635a21584bf8de9d4d6c3eabb47730b25f647fca6391549cf74c4e61fe43f458",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/F3_stgcn.npy",
+      "bytes": 3912128,
+      "sha256": "bb96db1758d55d591a17667f084214b09e851d0322822d0115d34fc0f16695af",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/nodes.npy",
+      "bytes": 97928,
+      "sha256": "4efb83a3de33a04d6811329a3241ecd62c8ebc3aa79f8344ef8d5a2144123407",
+      "dtype": "int64",
+      "shape": [
+        12225
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/paired.npy",
+      "bytes": 3279488,
+      "sha256": "ddac6d9334782cfc715bab597950cf5cbe34cec91336ce6159cc7c98353bc860",
+      "dtype": "float64",
+      "shape": [
+        366,
+        5,
+        2,
+        7,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_delta_dlinear.npy",
+      "bytes": 1564928,
+      "sha256": "ef5852a396eea395ec1a15c1ea1068085a337aeebc2e33f6bf164b35535c9fd8",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_delta_gru.npy",
+      "bytes": 1564928,
+      "sha256": "73fbd4329d6ed976674b551272752e4e319883705dd89ccfb0fbd3875b5f7c32",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_delta_persistence.npy",
+      "bytes": 1564928,
+      "sha256": "e5724624830753da162cb8e29fb3f10e95316535ef1ccc9022c5d41c8ea152c9",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_delta_ridge.npy",
+      "bytes": 1564928,
+      "sha256": "775f5842a4ac6b286d5ee2b19acdd585969ffc0c68cfae001ebc81a4d93d0695",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_delta_stgcn.npy",
+      "bytes": 1564928,
+      "sha256": "6bb3f73e691a424a7b9877c1d5270edfd7bfe178c86f9d40e69210bdc15a246f",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        2
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_dlinear.npy",
+      "bytes": 3912128,
+      "sha256": "c26deba9b0f8f4d18c2cc399814a11d292ec6a137b20a4f1204107939376f3f6",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_gru.npy",
+      "bytes": 3912128,
+      "sha256": "87fa2f0bd33d1dd3aaa8604f6c747da985c992bf55592d1df3cbd77184412c82",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_persistence.npy",
+      "bytes": 3912128,
+      "sha256": "84786efb3e892e85f0fd0ae3f7d0efb4f851702c27e1004eec636259ed867ee0",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_pigt_v3.npy",
+      "bytes": 3912128,
+      "sha256": "165007918abeb8362b311ad6086008bd1ef82c51146b4d65de74b49d6c096bfc",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_ridge.npy",
+      "bytes": 3912128,
+      "sha256": "72eb831e94c52ef85a0a383d7537c35443b428b4c4cb87634e6c4397f3c22cc0",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/pooled_stgcn.npy",
+      "bytes": 3912128,
+      "sha256": "afe52cc80d56d13f38205c8e6d3d4963dc17528a1ab7d828716a57a9dc9b4ef3",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        8,
+        5
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/static.npy",
+      "bytes": 293528,
+      "sha256": "3ef51d99a9e448e35ccb4df11b20ca27f560b9595167e5e2e2246ba3037abf8d",
+      "dtype": "float64",
+      "shape": [
+        12225,
+        3
+      ]
+    },
+    {
+      "path": "data/phase6/spatial/weights.npy",
+      "bytes": 1369328,
+      "sha256": "e32a70e59462c21a4791b18f5843639295787ced684fa01efd89829aa78e2cc4",
+      "dtype": "float64",
+      "shape": [
+        2,
+        7,
+        12225
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/phase6_spatial_extremes/spatial_model_metrics.csv",
+      "bytes": 34994,
+      "sha256": "b63877cc1a77a6130557a36866a72421ccd825daee1c30ad9f6ae85296585ed2"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/regional_model_metrics.csv",
+      "bytes": 254971,
+      "sha256": "52a0a1465f4ec4be54eba42a8e3f06c786e35621bbea762cb7d9fbdaefefd1e2"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/regional_aggregate_skill.csv",
+      "bytes": 19127,
+      "sha256": "f77436d0500bd565427263806f37eba0d6fd032a03c21aac7d727acde24f17d9"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/regional_salinity_sensitivity.csv",
+      "bytes": 30425,
+      "sha256": "fe3ba60ef19b139f3f7626f4a936926fc5ecd027b4d9c123eb85ae3029116726"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/spatial_model_comparisons.csv",
+      "bytes": 324269,
+      "sha256": "0b02bb7954c72f730b43cda424ff5b2fdd5215fc21f27027d649629842d21136"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/spatial_fold_stability.csv",
+      "bytes": 40199,
+      "sha256": "7d92e91ae6302bc33684077f1e4c897e2a8678faad569c69a732f9587e89715e"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/01.png",
+      "bytes": 57076,
+      "sha256": "7c0e12c63811ab8dbcd0e23b7e00783037410e742c6625ce8b2428030c5eab55"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/02.png",
+      "bytes": 43668,
+      "sha256": "793259dc4c0cde8cf133a00ff7aedff4ea98940aab0639ebf67234e8c9ba800a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/03.png",
+      "bytes": 331868,
+      "sha256": "bdc5bbbf1d7a0d16667eb030ee63547f362a7cd52ae89897fa4b43c5707e77a9"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/04.png",
+      "bytes": 339338,
+      "sha256": "af3168150f138f655cb1ba547330040ae1b3652712f9486ba2eeee1edd56e46c"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/05.png",
+      "bytes": 462499,
+      "sha256": "4484f0e056e9052654c96695b783518585f9f841f77602079694af975556973c"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/06.png",
+      "bytes": 270440,
+      "sha256": "d1d39660edb5409332c1d08ba36b25a25364f34dd94d8d674c2af41a41c6506c"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/07.png",
+      "bytes": 280832,
+      "sha256": "5d10797286e4d535b3e365a93334ab55fd30e5310609cd36d51c33a4dfc072c4"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/08.png",
+      "bytes": 199400,
+      "sha256": "12ef304cfd103b1c0be8cc4ae0bd3bf1b173487d8cd7742070a063dda77cb759"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_maps/09.png",
+      "bytes": 292750,
+      "sha256": "29cfabd1d84376b8a29744a840fa63ed27bb3a9568312beae55f062304737e18"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "results/phase6_spatial_extremes/scientific_artifact_inventory.json",
+      "bytes": 70131,
+      "sha256": "31698e79c4b32c642b0654062bfc17f8752763d9dedf61855362dd177d83e166"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_threshold_inventory.json",
+      "bytes": 5982,
+      "sha256": "2cd563499f0434e8b4f78f9102a9436c82d715819d951808f545461217f40148"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/statistical_analysis_config.json",
+      "bytes": 883,
+      "sha256": "d5ea92beda53474fb48f42f856e02e3442b3aa4a485324e7c7b939d08d4e9c4a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/phase6_experiment_config.json",
+      "bytes": 1097,
+      "sha256": "e4b1a04c8754b2b62ef81d7c8b032d01ee6dc95d093d11f0b1d5e7ff37a89949"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/regional_support.csv",
+      "bytes": 1543,
+      "sha256": "50dfee85a97782959daf1d900e5cd3b92f822766b8c98eea21005685c39c77b0"
+    }
+  ],
+  "models": [
+    "persistence",
+    "ridge",
+    "gru",
+    "dlinear",
+    "stgcn",
+    "pigt_v3"
+  ],
+  "scopes": [
+    "F1",
+    "F2",
+    "F3",
+    "pooled"
+  ],
+  "weights": [
+    "cosine",
+    "equal"
+  ],
+  "regions": [
+    "domain",
+    "shallow",
+    "deeper",
+    "south",
+    "north",
+    "west",
+    "east"
+  ],
+  "targets": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure"
+  ],
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa"
+  ],
+  "node_files": "scope_model.npy: node,target,field",
+  "node_fields": [
+    "mae",
+    "rmse",
+    "bias",
+    "skill_pct",
+    "count"
+  ],
+  "differences": "scope_delta_baseline.npy: node,target,[MAE,RMSE], baseline minus PIGT",
+  "daily": "date,model,weight,region,target,statistic",
+  "statistics": [
+    "absolute_sum",
+    "squared_sum",
+    "valid_weight"
+  ],
+  "daily_metrics": "date,model,weight,region,target,[MAE,RMSE,MAE skill percent]",
+  "paired": "date,baseline (models except PIGT),weight,region,target,[MAE,RMSE], baseline minus PIGT",
+  "weights_array": "weight,region,node (raw cosine or 1, zero outside)",
+  "static": "node,[depth_m,latitude_N,longitude_E]",
+  "nodes": "flattened row-major 121x121 grid IDs",
+  "dates": "daily 2024 UTC targets, fold lengths 121/123/122",
+  "chunk_days": 7,
+  "zero_denominator": "NaN",
+  "bias": "forecast minus truth, circular mean for direction"
+}

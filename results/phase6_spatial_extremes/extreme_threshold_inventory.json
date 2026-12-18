@@ -1,0 +1,203 @@
+{
+  "F1": {
+    "feature_end": "2023-11-11",
+    "target_end": "2023-11-12",
+    "first_target": "2022-11-09",
+    "training_days": 369,
+    "minimum": [
+      369,
+      369,
+      369,
+      369,
+      369,
+      369
+    ],
+    "maximum": [
+      369,
+      369,
+      369,
+      369,
+      369,
+      369
+    ],
+    "shared_observations": {
+      "dates": "3bb1dec596af1173741cb6e4eb58f2bd9b4b0a9b7b44d736ff09191bc62e7599",
+      "valid": "118d7e719f59a2a9a97732fed52e569734cfef5b72a16584ee1a51d8bf59652d",
+      "truth": "ce1cf54c8edc4e5da7271197ebe8ed137c1f3a709e07dc9ce1143a56e1ba904c"
+    },
+    "thresholds": {
+      "path": "data/phase6/F1/thresholds.npy",
+      "bytes": 3520928,
+      "sha256": "17e68a292b82139b67e3b08d1b723227cc1d3c9d580a5b46db58f382063d4a4f"
+    },
+    "counts": {
+      "path": "data/phase6/F1/counts.npy",
+      "bytes": 293528,
+      "sha256": "a47e2a3af6b12a0795ee2d0b260475d68f0135d753612029c49534e4a4fc945b"
+    },
+    "nodes": {
+      "path": "data/phase6/F1/nodes.npy",
+      "bytes": 97928,
+      "sha256": "4efb83a3de33a04d6811329a3241ecd62c8ebc3aa79f8344ef8d5a2144123407"
+    },
+    "dates": {
+      "path": "data/phase6/F1/dates.npy",
+      "bytes": 1096,
+      "sha256": "3bb1dec596af1173741cb6e4eb58f2bd9b4b0a9b7b44d736ff09191bc62e7599"
+    },
+    "train_dates": {
+      "path": "data/phase6/F1/train_dates.npy",
+      "bytes": 3080,
+      "sha256": "80edb390886636a685509c843435b6364da21211c524fada2e89d65ef1dd9834"
+    },
+    "primary": {
+      "path": "data/phase6/F1/primary.npy",
+      "bytes": 16271603,
+      "sha256": "577849dd71d9fb74773010e13481824bc723128dde03609b6827d97f4a92fa2a"
+    },
+    "broad": {
+      "path": "data/phase6/F1/broad.npy",
+      "bytes": 16271603,
+      "sha256": "22c27be942d1c700c066640cdf3eb426e0fe83e3797c66df1426e7dde0036961"
+    },
+    "strict": {
+      "path": "data/phase6/F1/strict.npy",
+      "bytes": 16271603,
+      "sha256": "358b410bc07fbc1b96f37073f5d1f9bf76a6863361051bfe4a7a9e3f892a1258"
+    }
+  },
+  "F2": {
+    "feature_end": "2024-03-11",
+    "target_end": "2024-03-12",
+    "first_target": "2022-11-09",
+    "training_days": 490,
+    "minimum": [
+      490,
+      490,
+      490,
+      490,
+      490,
+      490
+    ],
+    "maximum": [
+      490,
+      490,
+      490,
+      490,
+      490,
+      490
+    ],
+    "shared_observations": {
+      "dates": "c950f6cb599f9269701dabf678b5dc8000dbf121670ce6326c31cdceeaf3ff4d",
+      "valid": "960e7d5c38d61947098cea86402382f6c6738805f19c96976b61d387b17540e8",
+      "truth": "f5ad4c858b5556f5f150c479ed2a3b932d26935a7f9da9e5ce0bbdd440cd98c5"
+    },
+    "thresholds": {
+      "path": "data/phase6/F2/thresholds.npy",
+      "bytes": 3520928,
+      "sha256": "50a4e5896afdd21f39527f953b8131032a1215b759b0c32dea92c88a8abc2959"
+    },
+    "counts": {
+      "path": "data/phase6/F2/counts.npy",
+      "bytes": 293528,
+      "sha256": "96a31e7e573dfbd39f19312b79400d77487f39cd4fd14cd09b35287390f6e3f6"
+    },
+    "nodes": {
+      "path": "data/phase6/F2/nodes.npy",
+      "bytes": 97928,
+      "sha256": "4efb83a3de33a04d6811329a3241ecd62c8ebc3aa79f8344ef8d5a2144123407"
+    },
+    "dates": {
+      "path": "data/phase6/F2/dates.npy",
+      "bytes": 1112,
+      "sha256": "c950f6cb599f9269701dabf678b5dc8000dbf121670ce6326c31cdceeaf3ff4d"
+    },
+    "train_dates": {
+      "path": "data/phase6/F2/train_dates.npy",
+      "bytes": 4048,
+      "sha256": "7c7931e6c6ff53526d333967f2478d48be5219da7e37c0a9b665617276dedc50"
+    },
+    "primary": {
+      "path": "data/phase6/F2/primary.npy",
+      "bytes": 16540553,
+      "sha256": "d0d37e10e8552da41494449a20b6ce69c0c29bc791a32df89ba88706c0310434"
+    },
+    "broad": {
+      "path": "data/phase6/F2/broad.npy",
+      "bytes": 16540553,
+      "sha256": "782b8ce6b5627b66a5664409f92c715912dd250b29091b30d75c88186dfe436c"
+    },
+    "strict": {
+      "path": "data/phase6/F2/strict.npy",
+      "bytes": 16540553,
+      "sha256": "fbca5348b7f67be45e5f500ad58dc974cd46c58e8765c0fc70c0caa118f33704"
+    }
+  },
+  "F3": {
+    "feature_end": "2024-07-12",
+    "target_end": "2024-07-13",
+    "first_target": "2022-11-09",
+    "training_days": 613,
+    "minimum": [
+      613,
+      613,
+      613,
+      613,
+      613,
+      613
+    ],
+    "maximum": [
+      613,
+      613,
+      613,
+      613,
+      613,
+      613
+    ],
+    "shared_observations": {
+      "dates": "1f9f90826c9361501999422883c113af522ef07d33aebf750be864641b5255c8",
+      "valid": "2217f3ef9040d2effb40fa27b6f9a1da21ad7fa32e20152de457602ba0c68161",
+      "truth": "736cf2ec1a35d35a17e73484c6cc5ccc5e089e8aefd30909742f5b23513de7ca"
+    },
+    "thresholds": {
+      "path": "data/phase6/F3/thresholds.npy",
+      "bytes": 3520928,
+      "sha256": "498ae1d361cfd5730557ced0b0e56ad8d630c26d9fa9dca4d774e67034821d71"
+    },
+    "counts": {
+      "path": "data/phase6/F3/counts.npy",
+      "bytes": 293528,
+      "sha256": "7cc74380be367542132accaf68fffb8d6747e7a053baaca7694b9e85cae9351c"
+    },
+    "nodes": {
+      "path": "data/phase6/F3/nodes.npy",
+      "bytes": 97928,
+      "sha256": "4efb83a3de33a04d6811329a3241ecd62c8ebc3aa79f8344ef8d5a2144123407"
+    },
+    "dates": {
+      "path": "data/phase6/F3/dates.npy",
+      "bytes": 1104,
+      "sha256": "1f9f90826c9361501999422883c113af522ef07d33aebf750be864641b5255c8"
+    },
+    "train_dates": {
+      "path": "data/phase6/F3/train_dates.npy",
+      "bytes": 5032,
+      "sha256": "e9089d5aa75c1022be0e874470b026b028f39c9e533c9c6357db43bdc7e26626"
+    },
+    "primary": {
+      "path": "data/phase6/F3/primary.npy",
+      "bytes": 16406078,
+      "sha256": "9d1e8e9aa2654273698b12d028c58034f8ded55d3fa95df600bfe3bca4144b66"
+    },
+    "broad": {
+      "path": "data/phase6/F3/broad.npy",
+      "bytes": 16406078,
+      "sha256": "5feaacf82a2f0ab09bf2fae16b3dda4e157dcb0f2b66d86c8823dfc71df9beeb"
+    },
+    "strict": {
+      "path": "data/phase6/F3/strict.npy",
+      "bytes": 16406078,
+      "sha256": "e0393bec10a4e82bc397496b293312cbd2f7fbc51d40f14f79acd2d8fcfe2858"
+    }
+  }
+}

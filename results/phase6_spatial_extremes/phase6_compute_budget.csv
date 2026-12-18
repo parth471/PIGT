@@ -1,0 +1,13 @@
+metric,value,unit,basis
+RAM_total,16476839936,bytes,psutil
+RAM_available,7677497344,bytes,snapshot
+disk_free,6617477120,bytes,workspace volume
+manifest_files,2712317231,bytes,360 existing files
+outer_arrays,1932926112,bytes,existing
+forecast_chunk,2738400,bytes,7 float32 days for one model
+daily_node_mask,4474350,bytes,one bool event
+all_node_summaries,42249600,bytes,three float64 accumulators
+forecast_scan,0.4070979001116939,seconds,measured warm mmap finite scan of 18 prediction arrays
+quantile_probe,0.06599590001860633,seconds,synthetic 613 x 512 x 8 two tails
+spatial_projection,12.212937003350817,seconds,30 equivalent warm scans assumed
+event_projection,29.17757880804129,seconds,60 scans and 24 quantile tiles per fold

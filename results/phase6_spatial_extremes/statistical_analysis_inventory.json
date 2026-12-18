@@ -1,0 +1,206 @@
+{
+  "configuration": {
+    "primary_weight": "cos(latitude)",
+    "sensitivity_weight": "equal nodes",
+    "seed": 42,
+    "repetitions": 5000,
+    "blocks_days": [
+      7,
+      14
+    ],
+    "confidence": 0.95,
+    "alpha": 0.05,
+    "resampling": "paired noncircular moving blocks of whole fields within each fold",
+    "families": {
+      "regional_MAE": 280,
+      "regional_RMSE": 280,
+      "aggregate_skill": 70,
+      "conditional_MAE": 770,
+      "conditional_RMSE": 770,
+      "detection_CSI": 280
+    },
+    "confirmatory": "pooled primary settings only, Holm within each family",
+    "min_node_days": 100,
+    "min_dates": 20,
+    "min_nodes": 10,
+    "min_occupied_7day_bins": 4,
+    "min_valid_fraction": 0.95,
+    "min_folds_pooled": 2,
+    "invalid": "exclude undefined draws and report fraction; suppressed tests enter Holm as p=1",
+    "episodes": "consecutive dates with any regional event, one inactive date breaks run, split at folds"
+  },
+  "settings": {
+    "primary": [
+      7,
+      0,
+      0
+    ],
+    "block14": [
+      14,
+      0,
+      0
+    ],
+    "equal": [
+      7,
+      1,
+      0
+    ],
+    "broad": [
+      7,
+      0,
+      1
+    ],
+    "strict": [
+      7,
+      0,
+      2
+    ]
+  },
+  "setting_axes": [
+    "days",
+    "weight_index",
+    "level_index"
+  ],
+  "levels": [
+    "primary",
+    "broad",
+    "strict"
+  ],
+  "weights": [
+    "cosine",
+    "equal"
+  ],
+  "verified_point_rows": 33264,
+  "primary_hypotheses": 2450,
+  "fold_offsets": [
+    0,
+    121,
+    244,
+    366
+  ],
+  "blas_threads": 1,
+  "count_axes": [
+    "replicate",
+    "date"
+  ],
+  "count_dtype": "uint8",
+  "dates": {
+    "path": "data/phase6/spatial/dates.npy",
+    "bytes": 3056,
+    "sha256": "65bee0a134c2141c88ae6eae1bbd60e5b9d2b34e1e9a047695c5647dd7161876"
+  },
+  "counts": [
+    {
+      "path": "data/phase6/reliability/counts_7.npy",
+      "bytes": 1830128,
+      "sha256": "d3496536ddd4bade156c9978c77d71251d9b2d5999962a37fb57e674e14c0dba"
+    },
+    {
+      "path": "data/phase6/reliability/counts_14.npy",
+      "bytes": 1830128,
+      "sha256": "441882d3ee59c5fe51de48a04a3fd0163fc608a0532d9438edcfb647b856cbb4"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "results/phase6_spatial_extremes/statistical_analysis_config.json",
+      "bytes": 883,
+      "sha256": "d5ea92beda53474fb48f42f856e02e3442b3aa4a485324e7c7b939d08d4e9c4a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/SPATIAL_EXTREME_PROTOCOL.md",
+      "bytes": 8792,
+      "sha256": "3aee6891813f75504278e63121132309954c6c7636970af8bab40001a648ca9a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/spatial_analysis_inventory.json",
+      "bytes": 18843,
+      "sha256": "65e14ff3166265762a82575b571178e83c7a69d9a13bc101568adc89ff6026eb"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_analysis_inventory.json",
+      "bytes": 7586,
+      "sha256": "9666cd6e214e1aac9b2b2247dce9fb9378a94241337994ebec29b0ca8d177c99"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/scientific_artifact_inventory.json",
+      "bytes": 70131,
+      "sha256": "31698e79c4b32c642b0654062bfc17f8752763d9dedf61855362dd177d83e166"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_threshold_inventory.json",
+      "bytes": 5982,
+      "sha256": "2cd563499f0434e8b4f78f9102a9436c82d715819d951808f545461217f40148"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/phase6_experiment_config.json",
+      "bytes": 1097,
+      "sha256": "e4b1a04c8754b2b62ef81d7c8b032d01ee6dc95d093d11f0b1d5e7ff37a89949"
+    },
+    {
+      "path": "data/phase6/spatial/daily.npy",
+      "bytes": 5902976,
+      "sha256": "5d6c8a84b4f71092254fa2e315482f3eb80eec5932c170ae9b1997e04bb8a033"
+    },
+    {
+      "path": "data/phase6/extremes/conditional.npy",
+      "bytes": 79688576,
+      "sha256": "ae445d8a56bb428357fc80f27aa268035e9e68d2442c58dcfda5e7f1f9c8a86d"
+    },
+    {
+      "path": "data/phase6/extremes/confusion.npy",
+      "bytes": 23611520,
+      "sha256": "55d64f38778314fdd74b034e1597a33bcd64bddb177da00b136bd6dd53efd9f5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/phase6_spatial_extremes/regional_bootstrap_intervals.csv",
+      "bytes": 469508,
+      "sha256": "be0d0d5026566729d9587c9f960f4dc793f0702136a8ce167e5461e428d905f8",
+      "rows": 2240
+    },
+    {
+      "path": "results/phase6_spatial_extremes/regional_significance.csv",
+      "bytes": 151183,
+      "sha256": "36e951cc18e0f3f553df3a910cc1087b9de6b6003b122b516b35a5c56eddffc9",
+      "rows": 560
+    },
+    {
+      "path": "results/phase6_spatial_extremes/aggregate_skill_significance.csv",
+      "bytes": 64760,
+      "sha256": "9c178efb4e190838e25d6c21a0628ab0c4acd10501f9a510f7864888173ed208",
+      "rows": 280
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_bootstrap_intervals.csv",
+      "bytes": 1332139,
+      "sha256": "f6ee1b167ea241d861572c7db02e816b661ca4f8a06d39dfc44d713fca03b31c",
+      "rows": 6160
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_significance.csv",
+      "bytes": 423644,
+      "sha256": "11f5ea0365952ee4e1b0ab0dfc04f804f2e698b66c3a16afb8c448e117429b2b",
+      "rows": 1540
+    },
+    {
+      "path": "results/phase6_spatial_extremes/detection_significance.csv",
+      "bytes": 269111,
+      "sha256": "d6801a74706b5c919600292afcf91d34b31ac94212aa6dee4621536b806cf4f2",
+      "rows": 1120
+    },
+    {
+      "path": "results/phase6_spatial_extremes/statistical_support_summary.csv",
+      "bytes": 4178,
+      "sha256": "e3e04c097094310ece89e1e4c01bebacf5267c27444bff7347fb675103d208bf",
+      "rows": 68
+    },
+    {
+      "path": "results/phase6_spatial_extremes/statistical_sensitivity.csv",
+      "bytes": 2922477,
+      "sha256": "5ded15ea232b177244e73f3971c5fce7c5cdce331c5dc4e5f28d115b7340f134",
+      "rows": 8540
+    }
+  ]
+}

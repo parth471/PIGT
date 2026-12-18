@@ -1,0 +1,258 @@
+\begingroup\scriptsize
+\begin{longtable}{lllllllllllllllllll}
+\toprule
+level & model & weight & region & condition & scope & event & target & unit & valid\_weight & mae & rmse & skill\_pct & node\_days & dates & nodes & bins & folds & support\_gate \\
+\midrule\endhead
+primary & persistence & cosine & domain & event & F1 & high\_sst & sst & degrees\_C & 94367 & 0.12883 & 0.16364 & 0 & 96509 & 31 & 7700 & 6 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & high\_sst & sst & degrees\_C & 1.3369e+06 & 0.11586 & 0.16683 & 0 & 1382716 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & low\_salinity & salinity & 1e-3 & 1.6996e+05 & 0.098998 & 0.15042 & 0 & 173548 & 121 & 5500 & 18 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & low\_salinity & salinity & 1e-3 & 1.2613e+06 & 0.12895 & 0.20935 & 0 & 1305677 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & high\_salinity & salinity & 1e-3 & 38756 & 0.14873 & 0.23156 & 0 & 40369 & 121 & 4262 & 18 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & high\_salinity & salinity & 1e-3 & 1.3925e+06 & 0.12474 & 0.2024 & 0 & 1438856 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & strong\_current & current\_speed & m s-1 & 68034 & 0.10474 & 0.13976 & 0 & 70868 & 121 & 6167 & 18 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & strong\_current & current\_speed & m s-1 & 1.3632e+06 & 0.069469 & 0.091314 & 0 & 1408357 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & high\_waves & swh & m & 1260.4 & 0.14542 & 0.17516 & 0 & 1291 & 5 & 730 & 2 & 1 & False \\
+primary & persistence & cosine & domain & non\_event & F1 & high\_waves & swh & m & 1.43e+06 & 0.12047 & 0.16231 & 0 & 1477934 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & strong\_wind & wind\_speed & m s-1 & 2516.1 & 0.9558 & 1.0826 & 0 & 2615 & 24 & 1039 & 10 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 1.4287e+06 & 0.8382 & 1.0744 & 0 & 1476610 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & domain & non\_event & F1 & low\_pressure & pressure & hPa & 1.4312e+06 & 0.66576 & 0.87018 & 0 & 1479225 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & direction\_strong & wind\_direction & degrees & 2516.1 & 4.3508 & 5.4964 & 0 & 2615 & 24 & 1039 & 10 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & direction\_strong & wind\_direction & degrees & 1.4287e+06 & 18.718 & 32.2 & 0 & 1476610 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & direction\_calm & wind\_direction & degrees & 84.662 & 57.715 & 69.265 & 0 & 87 & 3 & 87 & 3 & 1 & False \\
+primary & persistence & cosine & domain & non\_event & F1 & direction\_calm & wind\_direction & degrees & 1.4312e+06 & 18.691 & 32.169 & 0 & 1479138 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & direction\_other & wind\_direction & degrees & 1.4286e+06 & 18.716 & 32.196 & 0 & 1476523 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & domain & non\_event & F1 & direction\_other & wind\_direction & degrees & 2600.7 & 6.0879 & 13.616 & 0 & 2702 & 25 & 1126 & 10 & 1 & True \\
+primary & persistence & cosine & domain & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & domain & non\_event & F1 & compound & wind\_speed & m s-1 & 1.4312e+06 & 0.8384 & 1.0744 & 0 & 1479225 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & high\_sst & sst & degrees\_C & 2436.5 & 0.11189 & 0.147 & 0 & 2490 & 31 & 181 & 6 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & high\_sst & sst & degrees\_C & 52960 & 0.10784 & 0.1535 & 0 & 55106 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & low\_salinity & salinity & 1e-3 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & shallow & non\_event & F1 & low\_salinity & salinity & 1e-3 & 55396 & 0.0988 & 0.17077 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & high\_salinity & salinity & 1e-3 & 593.11 & 0.057139 & 0.077462 & 0 & 630 & 40 & 54 & 8 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & high\_salinity & salinity & 1e-3 & 54803 & 0.099251 & 0.1715 & 0 & 56966 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & strong\_current & current\_speed & m s-1 & 2925.9 & 0.07183 & 0.10129 & 0 & 3076 & 93 & 206 & 17 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & strong\_current & current\_speed & m s-1 & 52470 & 0.0545 & 0.07547 & 0 & 54520 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & high\_waves & swh & m & 348.62 & 0.14912 & 0.17222 & 0 & 358 & 5 & 181 & 2 & 1 & False \\
+primary & persistence & cosine & shallow & non\_event & F1 & high\_waves & swh & m & 55048 & 0.097128 & 0.12732 & 0 & 57238 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & strong\_wind & wind\_speed & m s-1 & 946.94 & 0.91425 & 1.0561 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 54449 & 0.77453 & 1.0095 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & shallow & non\_event & F1 & low\_pressure & pressure & hPa & 55396 & 0.77626 & 1.0206 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & direction\_strong & wind\_direction & degrees & 946.94 & 4.4727 & 6.3134 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & direction\_strong & wind\_direction & degrees & 54449 & 18.815 & 33.38 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & direction\_calm & wind\_direction & degrees & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & shallow & non\_event & F1 & direction\_calm & wind\_direction & degrees & 55396 & 18.57 & 33.104 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & direction\_other & wind\_direction & degrees & 54449 & 18.815 & 33.38 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & shallow & non\_event & F1 & direction\_other & wind\_direction & degrees & 946.94 & 4.4727 & 6.3134 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & cosine & shallow & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & shallow & non\_event & F1 & compound & wind\_speed & m s-1 & 55396 & 0.77692 & 1.0103 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & high\_sst & sst & degrees\_C & 91930 & 0.12928 & 0.16405 & 0 & 94019 & 29 & 7519 & 5 & 1 & True \\
+primary & persistence & cosine & deeper & non\_event & F1 & high\_sst & sst & degrees\_C & 1.2839e+06 & 0.11619 & 0.16736 & 0 & 1327610 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & low\_salinity & salinity & 1e-3 & 1.6996e+05 & 0.098998 & 0.15042 & 0 & 173548 & 121 & 5500 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & non\_event & F1 & low\_salinity & salinity & 1e-3 & 1.2059e+06 & 0.13034 & 0.21095 & 0 & 1248081 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & high\_salinity & salinity & 1e-3 & 38163 & 0.15016 & 0.23316 & 0 & 39739 & 121 & 4208 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & non\_event & F1 & high\_salinity & salinity & 1e-3 & 1.3377e+06 & 0.12579 & 0.20357 & 0 & 1381890 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & strong\_current & current\_speed & m s-1 & 65108 & 0.10622 & 0.14124 & 0 & 67792 & 121 & 5961 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & non\_event & F1 & strong\_current & current\_speed & m s-1 & 1.3107e+06 & 0.070068 & 0.091891 & 0 & 1353837 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & high\_waves & swh & m & 911.77 & 0.14401 & 0.17627 & 0 & 933 & 4 & 549 & 2 & 1 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & high\_waves & swh & m & 1.3749e+06 & 0.1214 & 0.16355 & 0 & 1420696 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & strong\_wind & wind\_speed & m s-1 & 1569.1 & 0.98087 & 1.0982 & 0 & 1628 & 19 & 742 & 8 & 1 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 1.3743e+06 & 0.84072 & 1.0769 & 0 & 1420001 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & low\_pressure & pressure & hPa & 1.3758e+06 & 0.66131 & 0.86358 & 0 & 1421629 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & direction\_strong & wind\_direction & degrees & 1569.1 & 4.2772 & 4.9384 & 0 & 1628 & 19 & 742 & 8 & 1 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & direction\_strong & wind\_direction & degrees & 1.3743e+06 & 18.715 & 32.152 & 0 & 1420001 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & direction\_calm & wind\_direction & degrees & 84.662 & 57.715 & 69.265 & 0 & 87 & 3 & 87 & 3 & 1 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & direction\_calm & wind\_direction & degrees & 1.3758e+06 & 18.696 & 32.13 & 0 & 1421542 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & direction\_other & wind\_direction & degrees & 1.3742e+06 & 18.712 & 32.148 & 0 & 1419914 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & deeper & non\_event & F1 & direction\_other & wind\_direction & degrees & 1653.8 & 7.0128 & 16.393 & 0 & 1715 & 21 & 829 & 10 & 1 & True \\
+primary & persistence & cosine & deeper & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & deeper & non\_event & F1 & compound & wind\_speed & m s-1 & 1.3758e+06 & 0.84088 & 1.0769 & 0 & 1421629 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & high\_sst & sst & degrees\_C & 89824 & 0.12921 & 0.16359 & 0 & 91791 & 31 & 6723 & 6 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & high\_sst & sst & degrees\_C & 7.5356e+05 & 0.093178 & 0.1327 & 0 & 772149 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & low\_salinity & salinity & 1e-3 & 1.6478e+05 & 0.095626 & 0.14129 & 0 & 168169 & 121 & 4728 & 18 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & low\_salinity & salinity & 1e-3 & 6.7861e+05 & 0.10261 & 0.15823 & 0 & 695771 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & high\_salinity & salinity & 1e-3 & 14809 & 0.14082 & 0.20681 & 0 & 15222 & 99 & 1774 & 16 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & high\_salinity & salinity & 1e-3 & 8.2858e+05 & 0.10053 & 0.15398 & 0 & 848718 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & strong\_current & current\_speed & m s-1 & 16852 & 0.10716 & 0.14212 & 0 & 17270 & 121 & 2942 & 18 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & strong\_current & current\_speed & m s-1 & 8.2653e+05 & 0.069037 & 0.089855 & 0 & 846670 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & high\_waves & swh & m & 1109 & 0.14919 & 0.17988 & 0 & 1134 & 5 & 652 & 2 & 1 & False \\
+primary & persistence & cosine & south & non\_event & F1 & high\_waves & swh & m & 8.4228e+05 & 0.12344 & 0.16391 & 0 & 862806 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & strong\_wind & wind\_speed & m s-1 & 1262.7 & 0.88518 & 1.0105 & 0 & 1303 & 21 & 354 & 9 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 8.4212e+05 & 0.78659 & 0.99744 & 0 & 862637 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & south & non\_event & F1 & low\_pressure & pressure & hPa & 8.4339e+05 & 0.61147 & 0.78457 & 0 & 863940 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & direction\_strong & wind\_direction & degrees & 1262.7 & 4.6121 & 5.4098 & 0 & 1303 & 21 & 354 & 9 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & direction\_strong & wind\_direction & degrees & 8.4212e+05 & 15.513 & 25.659 & 0 & 862637 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & direction\_calm & wind\_direction & degrees & 59.715 & 71.333 & 80.199 & 0 & 61 & 2 & 61 & 2 & 1 & False \\
+primary & persistence & cosine & south & non\_event & F1 & direction\_calm & wind\_direction & degrees & 8.4333e+05 & 15.493 & 25.633 & 0 & 863879 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & direction\_other & wind\_direction & degrees & 8.4206e+05 & 15.509 & 25.651 & 0 & 862576 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & south & non\_event & F1 & direction\_other & wind\_direction & degrees & 1322.4 & 7.625 & 17.843 & 0 & 1364 & 22 & 415 & 10 & 1 & True \\
+primary & persistence & cosine & south & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & south & non\_event & F1 & compound & wind\_speed & m s-1 & 8.4339e+05 & 0.78674 & 0.99746 & 0 & 863940 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & high\_sst & sst & degrees\_C & 4542.9 & 0.12135 & 0.16456 & 0 & 4718 & 16 & 977 & 4 & 1 & False \\
+primary & persistence & cosine & north & non\_event & F1 & high\_sst & sst & degrees\_C & 5.8332e+05 & 0.14516 & 0.20259 & 0 & 610567 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & low\_salinity & salinity & 1e-3 & 5179.7 & 0.20626 & 0.32769 & 0 & 5379 & 65 & 772 & 11 & 1 & True \\
+primary & persistence & cosine & north & non\_event & F1 & low\_salinity & salinity & 1e-3 & 5.8268e+05 & 0.15963 & 0.25635 & 0 & 609906 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & high\_salinity & salinity & 1e-3 & 23947 & 0.15363 & 0.24563 & 0 & 25147 & 121 & 2488 & 18 & 1 & True \\
+primary & persistence & cosine & north & non\_event & F1 & high\_salinity & salinity & 1e-3 & 5.6391e+05 & 0.16032 & 0.25753 & 0 & 590138 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & strong\_current & current\_speed & m s-1 & 51183 & 0.10394 & 0.13897 & 0 & 53598 & 119 & 3225 & 18 & 1 & True \\
+primary & persistence & cosine & north & non\_event & F1 & strong\_current & current\_speed & m s-1 & 5.3668e+05 & 0.070134 & 0.093517 & 0 & 561687 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & high\_waves & swh & m & 151.42 & 0.1178 & 0.13572 & 0 & 157 & 4 & 78 & 2 & 1 & False \\
+primary & persistence & cosine & north & non\_event & F1 & high\_waves & swh & m & 5.8771e+05 & 0.11621 & 0.15998 & 0 & 615128 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & strong\_wind & wind\_speed & m s-1 & 1253.4 & 1.0269 & 1.1506 & 0 & 1312 & 16 & 685 & 9 & 1 & False \\
+primary & persistence & cosine & north & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 5.8661e+05 & 0.91228 & 1.1761 & 0 & 613973 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & north & non\_event & F1 & low\_pressure & pressure & hPa & 5.8786e+05 & 0.74365 & 0.98003 & 0 & 615285 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & direction\_strong & wind\_direction & degrees & 1253.4 & 4.0875 & 5.5823 & 0 & 1312 & 16 & 685 & 9 & 1 & False \\
+primary & persistence & cosine & north & non\_event & F1 & direction\_strong & wind\_direction & degrees & 5.8661e+05 & 23.32 & 39.75 & 0 & 613973 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & direction\_calm & wind\_direction & degrees & 24.947 & 25.116 & 29.761 & 0 & 26 & 1 & 26 & 1 & 1 & False \\
+primary & persistence & cosine & north & non\_event & F1 & direction\_calm & wind\_direction & degrees & 5.8784e+05 & 23.278 & 39.709 & 0 & 615259 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & event & F1 & direction\_other & wind\_direction & degrees & 5.8658e+05 & 23.319 & 39.751 & 0 & 613947 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & north & non\_event & F1 & direction\_other & wind\_direction & degrees & 1278.3 & 4.4979 & 6.9166 & 0 & 1338 & 17 & 711 & 9 & 1 & False \\
+primary & persistence & cosine & north & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & north & non\_event & F1 & compound & wind\_speed & m s-1 & 5.8786e+05 & 0.91253 & 1.176 & 0 & 615285 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & high\_sst & sst & degrees\_C & 30843 & 0.12974 & 0.16551 & 0 & 31502 & 31 & 3154 & 6 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & high\_sst & sst & degrees\_C & 5.4898e+05 & 0.10679 & 0.15459 & 0 & 565391 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & low\_salinity & salinity & 1e-3 & 69811 & 0.098361 & 0.14364 & 0 & 71179 & 121 & 1745 & 18 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & low\_salinity & salinity & 1e-3 & 5.1001e+05 & 0.12638 & 0.20046 & 0 & 525714 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & high\_salinity & salinity & 1e-3 & 15301 & 0.1463 & 0.21571 & 0 & 15817 & 103 & 1649 & 17 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & high\_salinity & salinity & 1e-3 & 5.6452e+05 & 0.12237 & 0.19389 & 0 & 581076 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & strong\_current & current\_speed & m s-1 & 34851 & 0.098101 & 0.13405 & 0 & 36168 & 119 & 2560 & 18 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & strong\_current & current\_speed & m s-1 & 5.4497e+05 & 0.071477 & 0.093745 & 0 & 560725 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & high\_waves & swh & m & 1260.4 & 0.14542 & 0.17516 & 0 & 1291 & 5 & 730 & 2 & 1 & False \\
+primary & persistence & cosine & west & non\_event & F1 & high\_waves & swh & m & 5.7856e+05 & 0.11102 & 0.14747 & 0 & 595602 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & strong\_wind & wind\_speed & m s-1 & 2116.6 & 0.85662 & 0.9778 & 0 & 2192 & 23 & 759 & 10 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 5.7771e+05 & 0.80255 & 1.0056 & 0 & 594701 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & west & non\_event & F1 & low\_pressure & pressure & hPa & 5.7982e+05 & 0.66527 & 0.86258 & 0 & 596893 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & direction\_strong & wind\_direction & degrees & 2116.6 & 4.2773 & 5.5875 & 0 & 2192 & 23 & 759 & 10 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & direction\_strong & wind\_direction & degrees & 5.7771e+05 & 15.258 & 23.918 & 0 & 594701 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & direction\_calm & wind\_direction & degrees & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & west & non\_event & F1 & direction\_calm & wind\_direction & degrees & 5.7982e+05 & 15.218 & 23.877 & 0 & 596893 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & direction\_other & wind\_direction & degrees & 5.7771e+05 & 15.258 & 23.918 & 0 & 594701 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & west & non\_event & F1 & direction\_other & wind\_direction & degrees & 2116.6 & 4.2773 & 5.5875 & 0 & 2192 & 23 & 759 & 10 & 1 & True \\
+primary & persistence & cosine & west & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & west & non\_event & F1 & compound & wind\_speed & m s-1 & 5.7982e+05 & 0.80275 & 1.0055 & 0 & 596893 & 121 & 4933 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & high\_sst & sst & degrees\_C & 63523 & 0.12839 & 0.16272 & 0 & 65007 & 29 & 4546 & 5 & 1 & True \\
+primary & persistence & cosine & east & non\_event & F1 & high\_sst & sst & degrees\_C & 7.879e+05 & 0.12217 & 0.17486 & 0 & 817325 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & low\_salinity & salinity & 1e-3 & 1.0014e+05 & 0.099442 & 0.15498 & 0 & 102369 & 121 & 3755 & 18 & 1 & True \\
+primary & persistence & cosine & east & non\_event & F1 & low\_salinity & salinity & 1e-3 & 7.5128e+05 & 0.1307 & 0.21518 & 0 & 779963 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & high\_salinity & salinity & 1e-3 & 23455 & 0.15032 & 0.24135 & 0 & 24552 & 121 & 2613 & 18 & 1 & True \\
+primary & persistence & cosine & east & non\_event & F1 & high\_salinity & salinity & 1e-3 & 8.2797e+05 & 0.12636 & 0.20801 & 0 & 857780 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & strong\_current & current\_speed & m s-1 & 33183 & 0.11171 & 0.14551 & 0 & 34700 & 121 & 3607 & 18 & 1 & True \\
+primary & persistence & cosine & east & non\_event & F1 & strong\_current & current\_speed & m s-1 & 8.1824e+05 & 0.068132 & 0.089658 & 0 & 847632 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & high\_waves & swh & m & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & east & non\_event & F1 & high\_waves & swh & m & 8.5142e+05 & 0.12689 & 0.17166 & 0 & 882332 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & strong\_wind & wind\_speed & m s-1 & 399.46 & 1.4813 & 1.5217 & 0 & 423 & 7 & 280 & 6 & 1 & False \\
+primary & persistence & cosine & east & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 8.5102e+05 & 0.86239 & 1.1187 & 0 & 881909 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & east & non\_event & F1 & low\_pressure & pressure & hPa & 8.5142e+05 & 0.66609 & 0.87532 & 0 & 882332 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & direction\_strong & wind\_direction & degrees & 399.46 & 4.74 & 4.9862 & 0 & 423 & 7 & 280 & 6 & 1 & False \\
+primary & persistence & cosine & east & non\_event & F1 & direction\_strong & wind\_direction & degrees & 8.5102e+05 & 21.067 & 36.774 & 0 & 881909 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & direction\_calm & wind\_direction & degrees & 84.662 & 57.715 & 69.265 & 0 & 87 & 3 & 87 & 3 & 1 & False \\
+primary & persistence & cosine & east & non\_event & F1 & direction\_calm & wind\_direction & degrees & 8.5134e+05 & 21.056 & 36.761 & 0 & 882245 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & event & F1 & direction\_other & wind\_direction & degrees & 8.5094e+05 & 21.064 & 36.769 & 0 & 881822 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & cosine & east & non\_event & F1 & direction\_other & wind\_direction & degrees & 484.12 & 14.004 & 29.317 & 0 & 510 & 9 & 367 & 7 & 1 & False \\
+primary & persistence & cosine & east & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & cosine & east & non\_event & F1 & compound & wind\_speed & m s-1 & 8.5142e+05 & 0.86268 & 1.1189 & 0 & 882332 & 121 & 7292 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & high\_sst & sst & degrees\_C & 96509 & 0.12884 & 0.16366 & 0 & 96509 & 31 & 7700 & 6 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & high\_sst & sst & degrees\_C & 1.3827e+06 & 0.11623 & 0.16734 & 0 & 1382716 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & low\_salinity & salinity & 1e-3 & 1.7355e+05 & 0.09908 & 0.15065 & 0 & 173548 & 121 & 5500 & 18 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & low\_salinity & salinity & 1e-3 & 1.3057e+06 & 0.12934 & 0.21003 & 0 & 1305677 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & high\_salinity & salinity & 1e-3 & 40369 & 0.14853 & 0.23144 & 0 & 40369 & 121 & 4262 & 18 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & high\_salinity & salinity & 1e-3 & 1.4389e+06 & 0.12515 & 0.20313 & 0 & 1438856 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & strong\_current & current\_speed & m s-1 & 70868 & 0.10473 & 0.13976 & 0 & 70868 & 121 & 6167 & 18 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & strong\_current & current\_speed & m s-1 & 1.4084e+06 & 0.069472 & 0.091334 & 0 & 1408357 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & high\_waves & swh & m & 1291 & 0.14539 & 0.1751 & 0 & 1291 & 5 & 730 & 2 & 1 & False \\
+primary & persistence & equal & domain & non\_event & F1 & high\_waves & swh & m & 1.4779e+06 & 0.12042 & 0.16229 & 0 & 1477934 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & strong\_wind & wind\_speed & m s-1 & 2615 & 0.95778 & 1.0845 & 0 & 2615 & 24 & 1039 & 10 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 1.4766e+06 & 0.83911 & 1.0757 & 0 & 1476610 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & domain & non\_event & F1 & low\_pressure & pressure & hPa & 1.4792e+06 & 0.66671 & 0.87163 & 0 & 1479225 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & direction\_strong & wind\_direction & degrees & 2615 & 4.3488 & 5.4929 & 0 & 2615 & 24 & 1039 & 10 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & direction\_strong & wind\_direction & degrees & 1.4766e+06 & 18.774 & 32.304 & 0 & 1476610 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & direction\_calm & wind\_direction & degrees & 87 & 57.521 & 69.099 & 0 & 87 & 3 & 87 & 3 & 1 & False \\
+primary & persistence & equal & domain & non\_event & F1 & direction\_calm & wind\_direction & degrees & 1.4791e+06 & 18.746 & 32.273 & 0 & 1479138 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & direction\_other & wind\_direction & degrees & 1.4765e+06 & 18.771 & 32.3 & 0 & 1476523 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & domain & non\_event & F1 & direction\_other & wind\_direction & degrees & 2702 & 6.0609 & 13.525 & 0 & 2702 & 25 & 1126 & 10 & 1 & True \\
+primary & persistence & equal & domain & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & domain & non\_event & F1 & compound & wind\_speed & m s-1 & 1.4792e+06 & 0.83932 & 1.0757 & 0 & 1479225 & 121 & 12225 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & high\_sst & sst & degrees\_C & 2490 & 0.11179 & 0.14691 & 0 & 2490 & 31 & 181 & 6 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & high\_sst & sst & degrees\_C & 55106 & 0.10831 & 0.15414 & 0 & 55106 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & low\_salinity & salinity & 1e-3 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & shallow & non\_event & F1 & low\_salinity & salinity & 1e-3 & 57596 & 0.099244 & 0.1714 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & high\_salinity & salinity & 1e-3 & 630 & 0.057136 & 0.077453 & 0 & 630 & 40 & 54 & 8 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & high\_salinity & salinity & 1e-3 & 56966 & 0.09971 & 0.17215 & 0 & 56966 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & strong\_current & current\_speed & m s-1 & 3076 & 0.071901 & 0.10138 & 0 & 3076 & 93 & 206 & 17 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & strong\_current & current\_speed & m s-1 & 54520 & 0.054616 & 0.075599 & 0 & 54520 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & high\_waves & swh & m & 358 & 0.14901 & 0.17206 & 0 & 358 & 5 & 181 & 2 & 1 & False \\
+primary & persistence & equal & shallow & non\_event & F1 & high\_waves & swh & m & 57238 & 0.09717 & 0.12736 & 0 & 57238 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & strong\_wind & wind\_speed & m s-1 & 987 & 0.91712 & 1.0589 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 56609 & 0.77634 & 1.0119 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & shallow & non\_event & F1 & low\_pressure & pressure & hPa & 57596 & 0.77798 & 1.023 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & direction\_strong & wind\_direction & degrees & 987 & 4.4684 & 6.3052 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & direction\_strong & wind\_direction & degrees & 56609 & 18.91 & 33.57 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & direction\_calm & wind\_direction & degrees & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & shallow & non\_event & F1 & direction\_calm & wind\_direction & degrees & 57596 & 18.662 & 33.291 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & direction\_other & wind\_direction & degrees & 56609 & 18.91 & 33.57 & 0 & 56609 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & shallow & non\_event & F1 & direction\_other & wind\_direction & degrees & 987 & 4.4684 & 6.3052 & 0 & 987 & 23 & 297 & 10 & 1 & True \\
+primary & persistence & equal & shallow & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & shallow & non\_event & F1 & compound & wind\_speed & m s-1 & 57596 & 0.77875 & 1.0128 & 0 & 57596 & 121 & 476 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & high\_sst & sst & degrees\_C & 94019 & 0.1293 & 0.16408 & 0 & 94019 & 29 & 7519 & 5 & 1 & True \\
+primary & persistence & equal & deeper & non\_event & F1 & high\_sst & sst & degrees\_C & 1.3276e+06 & 0.11656 & 0.16787 & 0 & 1327610 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & low\_salinity & salinity & 1e-3 & 1.7355e+05 & 0.09908 & 0.15065 & 0 & 173548 & 121 & 5500 & 18 & 1 & True \\
+primary & persistence & equal & deeper & non\_event & F1 & low\_salinity & salinity & 1e-3 & 1.2481e+06 & 0.13073 & 0.21164 & 0 & 1248081 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & high\_salinity & salinity & 1e-3 & 39739 & 0.14998 & 0.23307 & 0 & 39739 & 121 & 4208 & 18 & 1 & True \\
+primary & persistence & equal & deeper & non\_event & F1 & high\_salinity & salinity & 1e-3 & 1.3819e+06 & 0.1262 & 0.20431 & 0 & 1381890 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & strong\_current & current\_speed & m s-1 & 67792 & 0.10622 & 0.14125 & 0 & 67792 & 121 & 5961 & 18 & 1 & True \\
+primary & persistence & equal & deeper & non\_event & F1 & strong\_current & current\_speed & m s-1 & 1.3538e+06 & 0.070071 & 0.091911 & 0 & 1353837 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & high\_waves & swh & m & 933 & 0.144 & 0.17626 & 0 & 933 & 4 & 549 & 2 & 1 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & high\_waves & swh & m & 1.4207e+06 & 0.12136 & 0.16354 & 0 & 1420696 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & strong\_wind & wind\_speed & m s-1 & 1628 & 0.98243 & 1.0997 & 0 & 1628 & 19 & 742 & 8 & 1 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 1.42e+06 & 0.84161 & 1.0782 & 0 & 1420001 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & low\_pressure & pressure & hPa & 1.4216e+06 & 0.6622 & 0.86494 & 0 & 1421629 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & direction\_strong & wind\_direction & degrees & 1628 & 4.2763 & 4.9358 & 0 & 1628 & 19 & 742 & 8 & 1 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & direction\_strong & wind\_direction & degrees & 1.42e+06 & 18.768 & 32.252 & 0 & 1420001 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & direction\_calm & wind\_direction & degrees & 87 & 57.521 & 69.099 & 0 & 87 & 3 & 87 & 3 & 1 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & direction\_calm & wind\_direction & degrees & 1.4215e+06 & 18.749 & 32.231 & 0 & 1421542 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & direction\_other & wind\_direction & degrees & 1.4199e+06 & 18.766 & 32.249 & 0 & 1419914 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & deeper & non\_event & F1 & direction\_other & wind\_direction & degrees & 1715 & 6.9774 & 16.289 & 0 & 1715 & 21 & 829 & 10 & 1 & True \\
+primary & persistence & equal & deeper & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & deeper & non\_event & F1 & compound & wind\_speed & m s-1 & 1.4216e+06 & 0.84177 & 1.0782 & 0 & 1421629 & 121 & 11749 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & high\_sst & sst & degrees\_C & 91791 & 0.12922 & 0.1636 & 0 & 91791 & 31 & 6723 & 6 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & high\_sst & sst & degrees\_C & 7.7215e+05 & 0.093249 & 0.13281 & 0 & 772149 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & low\_salinity & salinity & 1e-3 & 1.6817e+05 & 0.095648 & 0.14136 & 0 & 168169 & 121 & 4728 & 18 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & low\_salinity & salinity & 1e-3 & 6.9577e+05 & 0.10266 & 0.15833 & 0 & 695771 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & high\_salinity & salinity & 1e-3 & 15222 & 0.14071 & 0.2067 & 0 & 15222 & 99 & 1774 & 16 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & high\_salinity & salinity & 1e-3 & 8.4872e+05 & 0.10059 & 0.15409 & 0 & 848718 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & strong\_current & current\_speed & m s-1 & 17270 & 0.10715 & 0.14215 & 0 & 17270 & 121 & 2942 & 18 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & strong\_current & current\_speed & m s-1 & 8.4667e+05 & 0.069027 & 0.089847 & 0 & 846670 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & high\_waves & swh & m & 1134 & 0.14921 & 0.17988 & 0 & 1134 & 5 & 652 & 2 & 1 & False \\
+primary & persistence & equal & south & non\_event & F1 & high\_waves & swh & m & 8.6281e+05 & 0.1234 & 0.16387 & 0 & 862806 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & strong\_wind & wind\_speed & m s-1 & 1303 & 0.88511 & 1.0104 & 0 & 1303 & 21 & 354 & 9 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & strong\_wind & wind\_speed & m s-1 & 8.6264e+05 & 0.78667 & 0.99753 & 0 & 862637 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & low\_pressure & pressure & hPa & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & south & non\_event & F1 & low\_pressure & pressure & hPa & 8.6394e+05 & 0.61163 & 0.78484 & 0 & 863940 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & direction\_strong & wind\_direction & degrees & 1303 & 4.6107 & 5.4082 & 0 & 1303 & 21 & 354 & 9 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & direction\_strong & wind\_direction & degrees & 8.6264e+05 & 15.517 & 25.668 & 0 & 862637 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & direction\_calm & wind\_direction & degrees & 61 & 71.331 & 80.2 & 0 & 61 & 2 & 61 & 2 & 1 & False \\
+primary & persistence & equal & south & non\_event & F1 & direction\_calm & wind\_direction & degrees & 8.6388e+05 & 15.497 & 25.641 & 0 & 863879 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & event & F1 & direction\_other & wind\_direction & degrees & 8.6258e+05 & 15.513 & 25.66 & 0 & 862576 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & south & non\_event & F1 & direction\_other & wind\_direction & degrees & 1364 & 7.5945 & 17.765 & 0 & 1364 & 22 & 415 & 10 & 1 & True \\
+primary & persistence & equal & south & event & F1 & compound & wind\_speed & m s-1 & 0 & -- & -- & -- & 0 & 0 & 0 & 0 & 0 & False \\
+primary & persistence & equal & south & non\_event & F1 & compound & wind\_speed & m s-1 & 8.6394e+05 & 0.78682 & 0.99755 & 0 & 863940 & 121 & 7140 & 18 & 1 & True \\
+primary & persistence & equal & north & event & F1 & high\_sst & sst & degrees\_C & 4718 & 0.12149 & 0.16482 & 0 & 4718 & 16 & 977 & 4 & 1 & False \\
+primary & persistence & equal & north & non\_event & F1 & high\_sst & sst & degrees\_C & 6.1057e+05 & 0.14529 & 0.20276 & 0 & 610567 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & equal & north & event & F1 & low\_salinity & salinity & 1e-3 & 5379 & 0.20638 & 0.32785 & 0 & 5379 & 65 & 772 & 11 & 1 & True \\
+primary & persistence & equal & north & non\_event & F1 & low\_salinity & salinity & 1e-3 & 6.0991e+05 & 0.15979 & 0.25659 & 0 & 609906 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & equal & north & event & F1 & high\_salinity & salinity & 1e-3 & 25147 & 0.15326 & 0.24521 & 0 & 25147 & 121 & 2488 & 18 & 1 & True \\
+primary & persistence & equal & north & non\_event & F1 & high\_salinity & salinity & 1e-3 & 5.9014e+05 & 0.16049 & 0.2578 & 0 & 590138 & 121 & 5085 & 18 & 1 & True \\
+primary & persistence & equal & north & event & F1 & strong\_current & current\_speed & m s-1 & 53598 & 0.10395 & 0.13898 & 0 & 53598 & 119 & 3225 & 18 & 1 & True \\
+primary & persistence & equal & north & non\_event & F1 & strong\_current & current\_speed & m s-1 & 5.6169e+05 & 0.070144 & 0.093531 & 0 & 561687 & 121 & 5085 & 18 & 1 & True \\
+\bottomrule\end{longtable}
+\endgroup
+% Preview truncated to 250 rows. Full data are in companion CSV and Markdown.

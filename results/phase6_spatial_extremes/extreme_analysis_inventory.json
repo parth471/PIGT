@@ -1,0 +1,313 @@
+{
+  "arrays": [
+    {
+      "path": "data/phase6/extremes/conditional.npy",
+      "bytes": 79688576,
+      "sha256": "ae445d8a56bb428357fc80f27aa268035e9e68d2442c58dcfda5e7f1f9c8a86d",
+      "shape": [
+        366,
+        3,
+        6,
+        2,
+        7,
+        18,
+        2,
+        3
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "data/phase6/extremes/confusion.npy",
+      "bytes": 23611520,
+      "sha256": "55d64f38778314fdd74b034e1597a33bcd64bddb177da00b136bd6dd53efd9f5",
+      "shape": [
+        366,
+        3,
+        6,
+        2,
+        7,
+        8,
+        4
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "data/phase6/extremes/paired_errors.npy",
+      "bytes": 27054848,
+      "sha256": "5ce6a96944832451db6881800c802c2ed27f9877ee153f1823dd90a6ae6e73db",
+      "shape": [
+        366,
+        3,
+        5,
+        2,
+        7,
+        11,
+        2,
+        2
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "data/phase6/extremes/paired_csi.npy",
+      "bytes": 4919168,
+      "sha256": "e52987e0d6770088db69952d0ce6628e93e3fc5d36ca0c3cf70639abd04d4f33",
+      "shape": [
+        366,
+        3,
+        5,
+        2,
+        7,
+        8
+      ],
+      "dtype": "float64"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_extremes/skill_pct_event.png",
+      "bytes": 124397,
+      "sha256": "5c9792add814ed69f99550cb8e1344ff5a3db9932defe380b86bf7ec82507871"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/preliminary_extremes/csi.png",
+      "bytes": 111404,
+      "sha256": "90bb91b670faf1b180a19a433a384e1aaddb2290593a06ada7e3f5bde8e709e2"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_event_model_metrics.csv",
+      "bytes": 3554627,
+      "sha256": "f8801a5da73a9a95e5f5e8e01c0e85adfa6457550bd8027136211b6db0e7617e"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_event_detection_metrics.csv",
+      "bytes": 1639540,
+      "sha256": "25039f96402a6cdb1ab731c6190a92b4d83a67593544c6ed178b1f5c4db6c318"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_event_model_comparisons.csv",
+      "bytes": 2466835,
+      "sha256": "8f501213c3ea1d80c6e1c41573141286d45df00f2b05d2ce59bc82d80eaf2d38"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/event_non_event_comparisons.csv",
+      "bytes": 3329347,
+      "sha256": "537491a4da714f90044a010e9e6b7e5de5297703f390ca3abe477574f4cb5aa5"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/compound_event_metrics.csv",
+      "bytes": 2621966,
+      "sha256": "ba2b799726d14943a5871e0b30f6a727c086c9f55abf23e9d3755c3f57b9804f"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_threshold_sensitivity.csv",
+      "bytes": 556976,
+      "sha256": "9591211ebe4533cebb752dab7c8dc90e1a354280367a7cc268a9ab4116e5fdd4"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_regional_performance.csv",
+      "bytes": 355916,
+      "sha256": "7f0f747509b661d41b69755f3d6fadfb66207440d94e81d3bcb42d4bd35c8590"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "results/phase6_spatial_extremes/scientific_artifact_inventory.json",
+      "bytes": 70131,
+      "sha256": "31698e79c4b32c642b0654062bfc17f8752763d9dedf61855362dd177d83e166"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_threshold_inventory.json",
+      "bytes": 5982,
+      "sha256": "2cd563499f0434e8b4f78f9102a9436c82d715819d951808f545461217f40148"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/spatial_analysis_inventory.json",
+      "bytes": 18843,
+      "sha256": "65e14ff3166265762a82575b571178e83c7a69d9a13bc101568adc89ff6026eb"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/extreme_event_definitions.json",
+      "bytes": 1489,
+      "sha256": "68fdcdfd1c684312659aa3a569bf2f0ebed3100f0c70b9bbf53dbc4019dc3bc9"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/statistical_analysis_config.json",
+      "bytes": 883,
+      "sha256": "d5ea92beda53474fb48f42f856e02e3442b3aa4a485324e7c7b939d08d4e9c4a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/SPATIAL_EXTREME_PROTOCOL.md",
+      "bytes": 8792,
+      "sha256": "3aee6891813f75504278e63121132309954c6c7636970af8bab40001a648ca9a"
+    },
+    {
+      "path": "results/phase6_spatial_extremes/event_support_summary.csv",
+      "bytes": 98997,
+      "sha256": "5e59e2f41b1866ae61c0466c2b692c56e748598fd8b9b43e449b037b573e6426"
+    }
+  ],
+  "prefix_axes": [
+    "date",
+    "level",
+    "model",
+    "weight",
+    "region"
+  ],
+  "levels": [
+    "primary",
+    "broad",
+    "strict"
+  ],
+  "models": [
+    "persistence",
+    "ridge",
+    "gru",
+    "dlinear",
+    "stgcn",
+    "pigt_v3"
+  ],
+  "weights": [
+    "cosine",
+    "equal"
+  ],
+  "regions": [
+    "domain",
+    "shallow",
+    "deeper",
+    "south",
+    "north",
+    "west",
+    "east"
+  ],
+  "dates": {
+    "path": "data/phase6/spatial/dates.npy",
+    "bytes": 3056,
+    "sha256": "65bee0a134c2141c88ae6eae1bbd60e5b9d2b34e1e9a047695c5647dd7161876"
+  },
+  "fold_offsets": [
+    0,
+    121,
+    244,
+    366
+  ],
+  "conditions": [
+    "event",
+    "non_event"
+  ],
+  "channels": [
+    {
+      "event": "high_sst",
+      "target": "sst",
+      "unit": "degrees_C"
+    },
+    {
+      "event": "low_salinity",
+      "target": "salinity",
+      "unit": "1e-3"
+    },
+    {
+      "event": "high_salinity",
+      "target": "salinity",
+      "unit": "1e-3"
+    },
+    {
+      "event": "strong_current",
+      "target": "current_speed",
+      "unit": "m s-1"
+    },
+    {
+      "event": "high_waves",
+      "target": "swh",
+      "unit": "m"
+    },
+    {
+      "event": "strong_wind",
+      "target": "wind_speed",
+      "unit": "m s-1"
+    },
+    {
+      "event": "low_pressure",
+      "target": "pressure",
+      "unit": "hPa"
+    },
+    {
+      "event": "direction_strong",
+      "target": "wind_direction",
+      "unit": "degrees"
+    },
+    {
+      "event": "direction_calm",
+      "target": "wind_direction",
+      "unit": "degrees"
+    },
+    {
+      "event": "direction_other",
+      "target": "wind_direction",
+      "unit": "degrees"
+    },
+    {
+      "event": "compound",
+      "target": "wind_speed",
+      "unit": "m s-1"
+    },
+    {
+      "event": "compound",
+      "target": "sst",
+      "unit": "degrees_C"
+    },
+    {
+      "event": "compound",
+      "target": "salinity",
+      "unit": "1e-3"
+    },
+    {
+      "event": "compound",
+      "target": "u_current",
+      "unit": "m s-1"
+    },
+    {
+      "event": "compound",
+      "target": "v_current",
+      "unit": "m s-1"
+    },
+    {
+      "event": "compound",
+      "target": "swh",
+      "unit": "m"
+    },
+    {
+      "event": "compound",
+      "target": "wind_direction",
+      "unit": "degrees"
+    },
+    {
+      "event": "compound",
+      "target": "pressure",
+      "unit": "hPa"
+    }
+  ],
+  "binary_events": [
+    "high_sst",
+    "low_salinity",
+    "high_salinity",
+    "strong_current",
+    "high_waves",
+    "strong_wind",
+    "low_pressure",
+    "compound"
+  ],
+  "conditional": "prefix + channel, condition, [absolute_sum,squared_sum,valid_weight]",
+  "confusion": "prefix + binary_event, [TP,FP,TN,FN]",
+  "paired_errors": "prefix + first 11 channels, condition, [MAE,RMSE], baseline minus PIGT",
+  "paired_csi": "prefix + binary_event, PIGT minus baseline",
+  "paired_model_axis": [
+    "persistence",
+    "ridge",
+    "gru",
+    "dlinear",
+    "stgcn"
+  ],
+  "undefined": "NaN or CSV NA",
+  "seed": 42,
+  "note": "Daily paired metrics are descriptive. Resample full daily sums for inference."
+}

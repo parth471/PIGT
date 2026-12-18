@@ -1,0 +1,466 @@
+{
+  "source": "existing saved Phase 6 outputs only",
+  "verified_before_generation": true,
+  "bootstrap_inference_rerun": false,
+  "figures": 14,
+  "figure_formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "raster_dpi": 350,
+  "tables": 15,
+  "table_formats": [
+    "csv",
+    "md",
+    "tex"
+  ],
+  "outputs": [
+    {
+      "path": "results\\phase6_spatial_extremes\\figure_table_index.md",
+      "bytes": 4120,
+      "sha256": "e1c6cfee505bcdab7a8075f58c6f44c59acd862dcba9c3535ef335b86fd8829b"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\01_domain_coverage.pdf",
+      "bytes": 24036,
+      "sha256": "d903d84427df2b32ef53a2961252a61ab6b7a79241c1259666af1646656dbc65"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\01_domain_coverage.png",
+      "bytes": 179813,
+      "sha256": "2433b61d2427c09c9282facea99bc80766dbfce108f845049b86e5b1afb4cda7"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\01_domain_coverage.svg",
+      "bytes": 74466,
+      "sha256": "163136cc20a404f5d364da4ecb216ceff840b9cbdd8877b511c81a9ceca625df"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\02_geographic_partitions.pdf",
+      "bytes": 36836,
+      "sha256": "ddc21010ad249b2330f0edaaff2bce9e7a6e28f9146f508c76b22a823e2e81e7"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\02_geographic_partitions.png",
+      "bytes": 235560,
+      "sha256": "ac0ea55dd7052c249d7152c29844326defd02300b088a1b4e8f124dbe364a977"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\02_geographic_partitions.svg",
+      "bytes": 134228,
+      "sha256": "b68f8d63a49611969bc6b828c31603849445d34d16b8b1d7e58fa9f3f3780795"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\03_regional_skill.pdf",
+      "bytes": 17518,
+      "sha256": "8dd15b55517a4eabf91e78cfcfd44898d0f102fe1262bcd80cff8c4130c857e9"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\03_regional_skill.png",
+      "bytes": 120555,
+      "sha256": "394e7111ab01b28b3e2f8de38e741154c21da11c8f66de99609dd607cfcd12eb"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\03_regional_skill.svg",
+      "bytes": 48898,
+      "sha256": "b730eb497e61d159bb0b64b9ae731cccdb71c42cd15c317ccef029c1f6fccfae"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\04_target_error_maps.pdf",
+      "bytes": 139053,
+      "sha256": "739e05c9cc0100bfe616254cf2dfff4bf219e99114f75c3b6ba03e4a9fd7a40f"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\04_target_error_maps.png",
+      "bytes": 714647,
+      "sha256": "81421a7899fbeed887267ec86ee9e1f66cef38097039cc08ab6185946eae7778"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\04_target_error_maps.svg",
+      "bytes": 449702,
+      "sha256": "0aab500b63a25d059c1f45cce24ac104b7701a713e16bf6545ce5d15f8025dac"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\05_salinity_sst_maps.pdf",
+      "bytes": 45709,
+      "sha256": "4662605e31f4b718fde16da43c3dd27eb0e0f7df6f63cb8ab15b91aee428a270"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\05_salinity_sst_maps.png",
+      "bytes": 243091,
+      "sha256": "4e22cad1d3bcee39fc147dc6b74113856d94deada6b7d3d4934871a20c5aefb3"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\05_salinity_sst_maps.svg",
+      "bytes": 120584,
+      "sha256": "35d9614e2cf53be7115fdc49389864bafa1cbaa7fabab393576f06569db3cd1a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\06_salinity_sensitivity.pdf",
+      "bytes": 14499,
+      "sha256": "1b70fb436e4faf755fcc2d2edd30a04add83f02689b6127d655d1e397ae2df7d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\06_salinity_sensitivity.png",
+      "bytes": 104366,
+      "sha256": "8aecb034041800ef920965c00b463a972ab9fe87618912c94fba0b21aefb7cb1"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\06_salinity_sensitivity.svg",
+      "bytes": 38328,
+      "sha256": "113199fc82bd96028bfd14b18b36f0115602485cc5b27e5a5417db6943e3176a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\07_regional_confidence_intervals.pdf",
+      "bytes": 19068,
+      "sha256": "6f162d30e0a27dcff75a437cbb9799f3190ccaa87936ac2b83a91318b0917513"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\07_regional_confidence_intervals.png",
+      "bytes": 244973,
+      "sha256": "e53f65bc19cde0e7f33ebf858756ced62b22632eb06ad61bacdd50735babc9a4"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\07_regional_confidence_intervals.svg",
+      "bytes": 74556,
+      "sha256": "bf5c155845d88c67b7ee72e5d6ef01daa06cf270e1d3b5650576e83ec2754472"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\08_extreme_skill.pdf",
+      "bytes": 44254,
+      "sha256": "7078623ffebdcd381416b5d096f831ab6ca0b3809a5ccd3576443d25ecf000bc"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\08_extreme_skill.png",
+      "bytes": 171741,
+      "sha256": "802923cf59105dedf90b00feba4a5d6f643955f11705b97956ec5d22c3c6d5da"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\08_extreme_skill.svg",
+      "bytes": 75539,
+      "sha256": "4fd837c37de435169fcc43eb0a8110f8f85fbcf25d8b5593d5da35cc80a6a48f"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\09_detection_csi.pdf",
+      "bytes": 41882,
+      "sha256": "3d218cb6c45e215fe1acd60dc1844be999015dbce5999280ba255962a66ce51e"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\09_detection_csi.png",
+      "bytes": 144744,
+      "sha256": "58cb9f4b5c6655e207031b571e652b0be0cb3106fd064747345b405e5a9633e9"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\09_detection_csi.svg",
+      "bytes": 71173,
+      "sha256": "3362f7eed343143fe8bec12af58b74b355617ea2582daa889a45fcf775eb4fed"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\10_compound_exposure.pdf",
+      "bytes": 17870,
+      "sha256": "861420ebec591179caa545182bcaaef439e4b2b50be29d0d287b449f14a571ba"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\10_compound_exposure.png",
+      "bytes": 139840,
+      "sha256": "5286e7a3b920d2c9cb2768cb049d0b5efae9ba9d986dc09a496f90ed99dac29c"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\10_compound_exposure.svg",
+      "bytes": 46130,
+      "sha256": "97a62d86cf8f0fe000dd3c5b8c6a12403e7e4af0358d2090d1d2d83ef030eea9"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\11_threshold_sensitivity.pdf",
+      "bytes": 21487,
+      "sha256": "974e181a7706b5e7b946fd1ee780c8fece706aa9af469923b7dbfe25ed84ce9d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\11_threshold_sensitivity.png",
+      "bytes": 162188,
+      "sha256": "1ec62dfd804182f7f0b5d8a7536a2f43cac344ca102b0bb8b77b4bd4bafb76dc"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\11_threshold_sensitivity.svg",
+      "bytes": 72332,
+      "sha256": "14ed44247d78e952f8287766e3f69b68f112d5e382a200365e8fdb2b6324eb20"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\12_shallow_current.pdf",
+      "bytes": 14930,
+      "sha256": "b39293af73e929e5193d93f8d0b9bccb1d4f4efe4b342e983c046f033cb0cef9"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\12_shallow_current.png",
+      "bytes": 118365,
+      "sha256": "aa382d480ef6ff55826ae5a51662fcce8e6723a0fe720b94b8bd0299dcbd218d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\12_shallow_current.svg",
+      "bytes": 37232,
+      "sha256": "838b9546d8e43ed3a654c9277feed0746b5a8d07dc1f8991096e7521c60917dc"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\13_spatial_temporal_consistency.pdf",
+      "bytes": 37704,
+      "sha256": "6444c39b9149be8c0bd8f69e56652d078480fba6c59ad39d1c2f8c515ec07196"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\13_spatial_temporal_consistency.png",
+      "bytes": 301435,
+      "sha256": "411916f66ae231f458ef8ba7d6da31acc49d81c66c88bf2baf3c3ffdd0ccee99"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\13_spatial_temporal_consistency.svg",
+      "bytes": 107919,
+      "sha256": "2fd5967c0ccfa765a8317255a7b3885c1897f95f72d21a8c4dedbd5e49e3ce1c"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\14_bootstrap_resolution_POSTHOC.pdf",
+      "bytes": 16979,
+      "sha256": "f21cce45bbd90231b5b49f95b86cfbc91fb2eaa212847f18f9b51a2439f17f16"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\14_bootstrap_resolution_POSTHOC.png",
+      "bytes": 158982,
+      "sha256": "5016904c6a2bd70f82d62094d511eea810940b6bdda4c7a5b0b2f943312eac1a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\figures\\14_bootstrap_resolution_POSTHOC.svg",
+      "bytes": 47256,
+      "sha256": "531a2e07e84fb64cd9e0437e4040f4114638ee1aaf267c78a09d32144de7da1a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\block_sensitivity.csv",
+      "bytes": 2420676,
+      "sha256": "277d1fc380ca4e81e79536cedb6d1b4c6922f8f07eacf5fdc85cddb27e43f3d1"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\block_sensitivity.md",
+      "bytes": 3402459,
+      "sha256": "b25876145f3cb363d789f7f7f17e5a5b1ebbb803e1000b12eebd3e36e9e50746"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\block_sensitivity.tex",
+      "bytes": 78545,
+      "sha256": "a30ed4a52d0245c3225a44a1a0af3de537f9998ba7677e55018b724212e607e1"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\compound_event_performance.csv",
+      "bytes": 2310700,
+      "sha256": "50958a8f6aae1c870830b4f11a5fa382b048e3f36f7e79100284003824662076"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\compound_event_performance.md",
+      "bytes": 3282883,
+      "sha256": "9ea3750845a954aadbc94a816ccbc21b1e5ae0a01ba3987bfed5fe856467893d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\compound_event_performance.tex",
+      "bytes": 41523,
+      "sha256": "ddca3cae7e974371415d722b7f56f490fe36f44bcafee01516dfbdf6f253c9af"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_detection.csv",
+      "bytes": 1333753,
+      "sha256": "a7e01d7b088062cad09e0ec2708a24ffc9cb1d30ecc7dcd31c4e32f28ec2f5c4"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_detection.md",
+      "bytes": 1989879,
+      "sha256": "61dac08aa7a408add52565755c70a352ed4c683bd9c7de368b41accb26c8e4a1"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_detection.tex",
+      "bytes": 43538,
+      "sha256": "e210e7bb60e259926844baa8784d7e828eea93bb3f6cdd5a41667f28d73e3931"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_forecasting.csv",
+      "bytes": 3086605,
+      "sha256": "b7c73498e28709003160930c99c193d6952cd70c2f6b7e655a9d79ecab409dea"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_forecasting.md",
+      "bytes": 4421144,
+      "sha256": "1798c6c6439d1bce1f505090eef34b8c6546f57bea637257d786b99e15456a9a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\event_forecasting.tex",
+      "bytes": 41298,
+      "sha256": "184c54a25ca52c2f332a1d50b6aeb090ff6beda5720c4192a63e15f7ac1b9058"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\extreme_event_support.csv",
+      "bytes": 79124,
+      "sha256": "735da47d159a9cd46ee745f691befdf6e9e638077f3152f735ed1e9524fbc2d5"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\extreme_event_support.md",
+      "bytes": 122259,
+      "sha256": "44b5895fac497f885c0ad2e4aa33e49c19d8969e357762e47b58b0217a0e59d3"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\extreme_event_support.tex",
+      "bytes": 31907,
+      "sha256": "7132db88d0342b9d808c1139fa0d88b0727aeae64631a534e82675f10ff17345"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_support.csv",
+      "bytes": 1112,
+      "sha256": "ec91b889f38d996d8bc37d561fa1c5e0ca27cf60da1e6a563b69fc05bac56396"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_support.md",
+      "bytes": 2070,
+      "sha256": "9e8b8a8fcb02accba85943a105f313c1260b20ff821185b9de5af0aebb367f24"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_support.tex",
+      "bytes": 1177,
+      "sha256": "454d1883440d35d9c404a1d92e2dba3de8ca299f94b6be8eba1437729eab9b07"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_win_coverage.csv",
+      "bytes": 255913,
+      "sha256": "d1b8bc6532cbf903aa4d73e59fb3c6638893e9be75aa56e5361774855236c1de"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_win_coverage.md",
+      "bytes": 383095,
+      "sha256": "028a5408dcecf14fbf0a5791985ef94dfc36291d4094dc62427dd1ee4a6c2888"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\geographic_win_coverage.tex",
+      "bytes": 29691,
+      "sha256": "300734c96373a02e94318c6b4d1ff0e7c9e92d11075f07518d9611e0a43ec9cb"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\phase7_priorities.csv",
+      "bytes": 504,
+      "sha256": "de75731648668006ed71837a3f9313f2d8afa65f71336865bab16fb6ee5e4dfb"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\phase7_priorities.md",
+      "bytes": 631,
+      "sha256": "4ec475a1df4c056c6a1c2c1f774a32137f505089ad38637cc0c649cddd5d9fdf"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\phase7_priorities.tex",
+      "bytes": 647,
+      "sha256": "64a3a161c8825203e8749f44725730611cac25428d5468baf0f20f6d4e171125"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\posthoc_high_resolution.csv",
+      "bytes": 2922854,
+      "sha256": "eea23e057a7ae8472a2770407cc0a509cf07bba1c636f7990ec7b894f45f0dc2"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\posthoc_high_resolution.md",
+      "bytes": 3975316,
+      "sha256": "6fa157a321ef0f0551e0236d379c76b4519d9db2286e5d960a8eb8fc5eb0f9b7"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\posthoc_high_resolution.tex",
+      "bytes": 70687,
+      "sha256": "404996b0050098e46910f93ed8a4e026df92ee6b32835ee198c3204b7399e368"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\primary_reliability.csv",
+      "bytes": 758246,
+      "sha256": "06977baea82eaeb1ff0a90a8499527753b2409bd103dff04c2531c96faf01e23"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\primary_reliability.md",
+      "bytes": 1066792,
+      "sha256": "e426a55eb03a0496b7f214076575951b434e608254c90a6a94eaf487691d044e"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\primary_reliability.tex",
+      "bytes": 59471,
+      "sha256": "460c8fe5c78add55573fde6240cf7c9212871ac28d9e2adf210b6151154e45f8"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_eight_target_skill.csv",
+      "bytes": 15738,
+      "sha256": "bea930423529b72bf1d79b6ebc91319b7a5bdc9943c379cd152f72a9d3899086"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_eight_target_skill.md",
+      "bytes": 23895,
+      "sha256": "c67402167435d208759d9d8b925ce93cfc6644281c63f20ac275cac71af780c0"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_eight_target_skill.tex",
+      "bytes": 12638,
+      "sha256": "1ce057989bc3b4619b1a960a786e555714965050fd29be456eeac6799239503d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_seven_target_skill.csv",
+      "bytes": 23176,
+      "sha256": "ae751006acda5d31ccaf4b823e84d3bf935d13c6692b922b768985f93939b40d"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_seven_target_skill.md",
+      "bytes": 36412,
+      "sha256": "116a0e89e8f76bbf3acd16e8d6c336fd9fa8483992a91be22f7658d50b8191fc"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\regional_seven_target_skill.tex",
+      "bytes": 17109,
+      "sha256": "5a088bf880f98b2c5c7f81195085ee79a454fc8fc438cfd07363e65a6cb6402b"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\scientific_limitations.csv",
+      "bytes": 756,
+      "sha256": "b907e2fa10e627f7e5b1759c1f4c96d3855dac46e94e14287787ae9387573ba2"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\scientific_limitations.md",
+      "bytes": 955,
+      "sha256": "6d3f89ee356669c2f360597d471ab0eec666661b9fc40298ed79e04e46cacea0"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\scientific_limitations.tex",
+      "bytes": 904,
+      "sha256": "50660915b8e4c1360961e0d56605f574e23d25dda045a481d85c8f68d3304306"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\target_performance.csv",
+      "bytes": 26747,
+      "sha256": "2f13cffbcd605cfa559aaa88c05b7551781c2ee1fa672beb445bad1e86550c8c"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\target_performance.md",
+      "bytes": 40099,
+      "sha256": "0f3b6900051fd800bb864633df7a8df525a4c4529cca932ff7a32c9c4211d426"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\target_performance.tex",
+      "bytes": 25858,
+      "sha256": "7ecb3f2994fe551b7ea5d07bebc16fda5e577e6c37517e486d15cf90106ce271"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\threshold_sensitivity.csv",
+      "bytes": 449051,
+      "sha256": "5556f509f4cf858ac44f2f1cf427299bdc6bbbc6fc27108c0d98409bdd651e0a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\threshold_sensitivity.md",
+      "bytes": 656984,
+      "sha256": "6468c001b26f4a1d0750497ffeb7fb2d3fd85921ecaf2713271643026cf70a0a"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\tables\\threshold_sensitivity.tex",
+      "bytes": 42871,
+      "sha256": "fafe2a356cc6b9924d1fb176de9a8309316a2f9a27a0204f7742e7276cfee83e"
+    },
+    {
+      "path": "results\\phase6_spatial_extremes\\visualization_summary.md",
+      "bytes": 924,
+      "sha256": "6a8fd3c0bf72bf76956f9946f2772d2b26ba93e4dc7ddbdfa8e261ad132e8c2c"
+    }
+  ],
+  "posthoc_label": "50,000-repetition results are sensitivity-only and post hoc"
+}
