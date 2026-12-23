@@ -1,0 +1,161 @@
+{
+  "created_utc": "2026-12-23T12:18:33.499550+00:00",
+  "repository_root": "C:\\Users\\Aditi N\\Downloads\\ocean1\\PIGT",
+  "models": [
+    "PIGT_v3",
+    "STGCN",
+    "Persistence"
+  ],
+  "folds": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "fold_inputs": [
+    {
+      "fold": "F1",
+      "model": "PIGT_v3",
+      "shape": [
+        121,
+        12225,
+        8
+      ],
+      "start": "2024-01-01",
+      "end": "2024-04-30",
+      "date_count": 121
+    },
+    {
+      "fold": "F1",
+      "model": "STGCN",
+      "shape": [
+        121,
+        12225,
+        8
+      ],
+      "start": "2024-01-01",
+      "end": "2024-04-30",
+      "date_count": 121
+    },
+    {
+      "fold": "F1",
+      "model": "Persistence",
+      "shape": [
+        121,
+        12225,
+        8
+      ],
+      "start": "2024-01-01",
+      "end": "2024-04-30",
+      "date_count": 121
+    },
+    {
+      "fold": "F2",
+      "model": "PIGT_v3",
+      "shape": [
+        123,
+        12225,
+        8
+      ],
+      "start": "2024-05-01",
+      "end": "2024-08-31",
+      "date_count": 123
+    },
+    {
+      "fold": "F2",
+      "model": "STGCN",
+      "shape": [
+        123,
+        12225,
+        8
+      ],
+      "start": "2024-05-01",
+      "end": "2024-08-31",
+      "date_count": 123
+    },
+    {
+      "fold": "F2",
+      "model": "Persistence",
+      "shape": [
+        123,
+        12225,
+        8
+      ],
+      "start": "2024-05-01",
+      "end": "2024-08-31",
+      "date_count": 123
+    },
+    {
+      "fold": "F3",
+      "model": "PIGT_v3",
+      "shape": [
+        122,
+        12225,
+        8
+      ],
+      "start": "2024-09-01",
+      "end": "2024-12-31",
+      "date_count": 122
+    },
+    {
+      "fold": "F3",
+      "model": "STGCN",
+      "shape": [
+        122,
+        12225,
+        8
+      ],
+      "start": "2024-09-01",
+      "end": "2024-12-31",
+      "date_count": 122
+    },
+    {
+      "fold": "F3",
+      "model": "Persistence",
+      "shape": [
+        122,
+        12225,
+        8
+      ],
+      "start": "2024-09-01",
+      "end": "2024-12-31",
+      "date_count": 122
+    }
+  ],
+  "spatial_weights": {
+    "path": "data\\phase6\\spatial\\weights.npy",
+    "shape": [
+      2,
+      7,
+      12225
+    ]
+  },
+  "threshold_inputs": [
+    "data\\phase6\\F1\\thresholds.npy",
+    "data\\phase6\\F2\\thresholds.npy",
+    "data\\phase6\\F3\\thresholds.npy"
+  ],
+  "dates": {
+    "count": 366,
+    "unique": 366,
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "calculation_notes": [
+    "Monthly continuous metrics: calculate weighted spatial daily metric, then average valid daily metrics within month.",
+    "Primary regional area weights are spatial[0, region_index].",
+    "SST event thresholds use thresholds[0] (primary level), lower/upper axis 0/1, SST field index 0.",
+    "SST regional membership uses spatial[1, region_index] > 0.",
+    "Valid samples are finite prediction/truth pairs; no additional mask was applied.",
+    "Wind direction circular error is absolute wrapped angular difference.",
+    "Current speed and direction are derived from u/v components; current direction is evaluated at observed speed >= 0.5.",
+    "No model training or modification is performed."
+  ],
+  "outputs": [
+    "tables/monthly_regional_metrics.csv",
+    "tables/sst_primary_event_metrics.csv",
+    "figures/monthly_pressure_mae.png",
+    "figures/monthly_wind_speed_mae.png",
+    "figures/monthly_swh_mae.png",
+    "figures/monthly_current_speed_mae.png"
+  ]
+}
