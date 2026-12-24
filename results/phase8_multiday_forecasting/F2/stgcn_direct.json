@@ -1,0 +1,12 @@
+{
+  "fold": "F2",
+  "model": "stgcn_direct",
+  "sha256": "28bc29e99c002dcaa7e97df58eb8712b1c055b2e7ac380aed2fb11d74b0b0200",
+  "origins": 117,
+  "checkpoints": {
+    "3": "8777a6d58b933f4a53fb8b30def51411774f22df96caf422ffe8677181008e43",
+    "5": "091661a368f25b64e8f712c6020b0c0280254afc4992c95fd5ab210c39206ad9",
+    "7": "412889fdf111378c6e114ee2aa3388599c161e0bb884d4d0ee8b58ada2f4a62e"
+  },
+  "t1": "results\\phase8_multiday_forecasting\\F2\\stgcn.npy"
+}

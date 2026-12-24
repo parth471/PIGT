@@ -1,0 +1,40 @@
+{
+  "model": "stgcn",
+  "fold": "F1",
+  "shape": [
+    115,
+    4,
+    12225,
+    8
+  ],
+  "origins": 115,
+  "replay": 121,
+  "max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tolerance": [
+    1e-05,
+    1e-05,
+    2e-06,
+    2e-06,
+    2e-06,
+    1e-05,
+    0.002,
+    0.00013
+  ],
+  "source": "data\\phase5\\full_fold\\B\\seed42\\F1\\stgcn",
+  "sha256": "633c50cd1abca475899ebb898cae3a08070dbeae262cc8301ba100185e7d3eb2",
+  "checkpoint": "572c638a316a7639fcda1b86d1b65e235417922cccf53c0bec1ff4533f6d82ff",
+  "reference": "dd1d0ce9c4b14371a2decafa42f40b1d856ff98b13f623a903065918da022f9f",
+  "seconds": 25.6163818,
+  "rss": 1527959552,
+  "peak_allocated_bytes": 624163840,
+  "peak_reserved_bytes": 897581056
+}

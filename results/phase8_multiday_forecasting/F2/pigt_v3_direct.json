@@ -1,0 +1,12 @@
+{
+  "fold": "F2",
+  "model": "pigt_v3_direct",
+  "sha256": "d3e1a6645cf0dadebc9342eea7f084ecd428b4ae0a5c7b321d986db8dfdddb79",
+  "origins": 117,
+  "checkpoints": {
+    "3": "767201999d3baee06dd1686cf573d2ea2016db4d1d155469fffb640b4b44888c",
+    "5": "12f34d48899a915dcd53fb91342a7a3d0d7eb4b19f89a0179545c295525f481e",
+    "7": "e61cfc4c7dbc6396c58536101b1fc3a924de238284659e34240273b68d1674cc"
+  },
+  "t1": "results\\phase8_multiday_forecasting\\F2\\pigt_v3.npy"
+}

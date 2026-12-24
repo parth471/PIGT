@@ -1,0 +1,40 @@
+{
+  "model": "persistence",
+  "fold": "F3",
+  "shape": [
+    116,
+    1,
+    12225,
+    8
+  ],
+  "origins": 116,
+  "replay": 122,
+  "max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tolerance": [
+    1e-05,
+    1e-05,
+    2e-06,
+    2e-06,
+    2e-06,
+    1e-05,
+    0.002,
+    0.00013
+  ],
+  "source": "data\\phase5\\full_fold\\B\\seed42\\F3\\persistence",
+  "sha256": "f7a527e33a5c20f37da9450649b0000f5b3144eca008f173c42e9140f1a36e8a",
+  "checkpoint": "fa33d18e9c1bc6739b3e279b97f10dc117e86c853d22a9a0913863056d8578b1",
+  "reference": "cca48dad15ee4c541ceb60ff17c19a9b1073813aeec5ff536fc71dbf69e01e5c",
+  "seconds": 1.9278624999999465,
+  "rss": 1625382912,
+  "peak_allocated_bytes": 33554432,
+  "peak_reserved_bytes": 899678208
+}

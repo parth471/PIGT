@@ -1,0 +1,69 @@
+{
+  "status": "Research benchmark complete. GPU replay passed. CPU parity failed.",
+  "queue": {
+    "expected": 18,
+    "completed": 18,
+    "epochs": 187,
+    "checkpoint_checks_before_advancing": 18,
+    "selected_checkpoints": 18,
+    "recovery_generations": 36,
+    "best_validation_replays": 18,
+    "max_validation_loss_abs_delta": 0,
+    "method": "phase8_recheck verified generation hashes, job signatures, inner selection, finite optimizer states, scheduler epoch, RNG replay and optimizer steps. Simulated corruption fallback tested. No live interruption was needed."
+  },
+  "unit_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "dataset": {
+    "origins": 348,
+    "labels_per_lead": 4254300,
+    "shape": "[origins,4,12225,8], persistence lead axis broadcast",
+    "configuration": "B",
+    "chronology": true,
+    "valid_labels": true,
+    "graph_order": true,
+    "full_year_replay_cases": 12,
+    "full_year_max_abs": 0
+  },
+  "evaluation": {
+    "model_fold_lead_cases": 84,
+    "target_rows_including_macro": 896,
+    "aggregate_rows_including_macro": 112,
+    "paired_rows": 2520,
+    "absolute_max_prediction_replay_delta": 0,
+    "independent_reduction": "arctan2 circular check, daily MAE and fold RMSE verified within 1e-10. Independent prefix-sum bootstrap checks within 1e-9.",
+    "figures": "All three PNG plots regenerated with checked coordinates and identical pixels. PDF companions use same figures.",
+    "nonfinite_predictions": 0,
+    "invalid_wind_angles": 0,
+    "raw_physical_violations": "See evaluation_7/physical_ranges.csv. F3 direct PIGT T+7 had 12 negative waves and 0 negative wind speeds."
+  },
+  "fixtures": {
+    "cuda_passed": 28,
+    "cuda_failed": 0,
+    "cpu_passed": 17,
+    "cpu_failed": 11,
+    "original_limits": [
+      0.00001,
+      0.00001,
+      0.000002,
+      0.000002,
+      0.000002,
+      0.00001,
+      0.002,
+      0.00013
+    ],
+    "evidence": "evaluation_7/portability.json",
+    "note": "Counts include shared T+1 direct reference rows. CPU failures in both virtual environments."
+  },
+  "history": "307 pilot inventory hashes checked with preserved history copies for updated files.",
+  "limitations": [
+    "One training seed",
+    "No independent post-2024 holdout",
+    "No actual issue and ingestion ledger",
+    "Physical violations",
+    "CPU equivalence unresolved",
+    "Second machine unverified"
+  ],
+  "publication": "No Git staging, commits or remote activity. Check publication_allowlist.txt and transfer_manifest.csv."
+}

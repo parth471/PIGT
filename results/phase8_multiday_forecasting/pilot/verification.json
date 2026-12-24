@@ -1,0 +1,217 @@
+{
+  "stgcn": {
+    "replayed_loss": 3.982540640720101,
+    "loss_delta": 0.0,
+    "finite_except_scheduler_sentinel": true,
+    "optimizer_steps": 91,
+    "identical_decodes": true,
+    "rng_repeated": true,
+    "validation_node_days": 525675,
+    "ranges": {
+      "sst": {
+        "min": 22.83871078491211,
+        "max": 29.962202072143555,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "salinity": {
+        "min": 23.910308837890625,
+        "max": 34.55628204345703,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "u_current": {
+        "min": -1.3412480354309082,
+        "max": 0.8842581510543823,
+        "negative": 398503,
+        "negative_days": 43
+      },
+      "v_current": {
+        "min": -1.3748269081115723,
+        "max": 1.0186492204666138,
+        "negative": 193514,
+        "negative_days": 43
+      },
+      "swh": {
+        "min": -1.0426830053329468,
+        "max": 1.9640949964523315,
+        "negative": 1218,
+        "negative_days": 4
+      },
+      "wind_speed": {
+        "min": -2.5194432735443115,
+        "max": 8.998090744018555,
+        "negative": 1159,
+        "negative_days": 5
+      },
+      "wind_direction": {
+        "min": 0.0056577809154987335,
+        "max": 359.9915771484375,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "pressure": {
+        "min": 1006.5654296875,
+        "max": 1019.42431640625,
+        "negative": 0,
+        "negative_days": 0
+      }
+    },
+    "best_bytes": 51683,
+    "resume_bytes": 216677,
+    "train": {
+      "model": "stgcn",
+      "phase": "train",
+      "start": 1798086774.0493147,
+      "end": 1798086786.2869174,
+      "seconds": 12.237602710723877,
+      "loss": 4.121645597715352,
+      "max_grad": null,
+      "peak_allocated_bytes": 725870592,
+      "peak_reserved_bytes": 1002438656,
+      "samples": 363,
+      "per_sample": 0.03371240416177376,
+      "gpu_samples": 11,
+      "util_mean": 37.09090909090909,
+      "util_peak": 52,
+      "peak_temp": 64
+    },
+    "validation": {
+      "model": "stgcn",
+      "phase": "validation",
+      "start": 1798086786.2879188,
+      "end": 1798086787.2099574,
+      "seconds": 0.9220385551452637,
+      "loss": 3.982540640720101,
+      "max_grad": null,
+      "peak_allocated_bytes": 725870592,
+      "peak_reserved_bytes": 1002438656,
+      "samples": 43,
+      "per_sample": 0.02144275709640148,
+      "gpu_samples": 1,
+      "util_mean": 47.0,
+      "util_peak": 47,
+      "peak_temp": 64
+    },
+    "fold_epoch_seconds": [
+      13.159641265869139,
+      17.238842169443764,
+      21.38546788134194
+    ],
+    "hours": {
+      "7": 0.30207304934715323,
+      "15": 0.6472993914581855,
+      "20": 0.8630658552775806,
+      "25": 1.0788323190969757,
+      "30": 1.294598782916371
+    }
+  },
+  "pigt_v3": {
+    "replayed_loss": 3.740161884662717,
+    "loss_delta": 0.0,
+    "finite_except_scheduler_sentinel": true,
+    "optimizer_steps": 91,
+    "identical_decodes": true,
+    "rng_repeated": true,
+    "validation_node_days": 525675,
+    "ranges": {
+      "sst": {
+        "min": 22.976207733154297,
+        "max": 29.97341537475586,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "salinity": {
+        "min": 23.715002059936523,
+        "max": 34.434326171875,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "u_current": {
+        "min": -1.1124401092529297,
+        "max": 0.8264299035072327,
+        "negative": 436136,
+        "negative_days": 43
+      },
+      "v_current": {
+        "min": -1.181191325187683,
+        "max": 0.8936668634414673,
+        "negative": 212091,
+        "negative_days": 43
+      },
+      "swh": {
+        "min": -0.18581366539001465,
+        "max": 4.237360000610352,
+        "negative": 6,
+        "negative_days": 4
+      },
+      "wind_speed": {
+        "min": 0.7530835270881653,
+        "max": 14.192816734313965,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "wind_direction": {
+        "min": 0.030642908066511154,
+        "max": 359.99163818359375,
+        "negative": 0,
+        "negative_days": 0
+      },
+      "pressure": {
+        "min": 1002.6012573242188,
+        "max": 1019.416748046875,
+        "negative": 0,
+        "negative_days": 0
+      }
+    },
+    "best_bytes": 133467,
+    "resume_bytes": 567649,
+    "train": {
+      "model": "pigt_v3",
+      "phase": "train",
+      "start": 1798086788.0071473,
+      "end": 1798086831.7932029,
+      "seconds": 43.78605556488037,
+      "loss": 3.9404665451732876,
+      "max_grad": 19.75165557861328,
+      "peak_allocated_bytes": 2013672448,
+      "peak_reserved_bytes": 2751463424,
+      "samples": 363,
+      "per_sample": 0.12062274260297623,
+      "gpu_samples": 41,
+      "util_mean": 86.58536585365853,
+      "util_peak": 100,
+      "peak_temp": 77
+    },
+    "validation": {
+      "model": "pigt_v3",
+      "phase": "validation",
+      "start": 1798086831.795705,
+      "end": 1798086833.8685036,
+      "seconds": 2.072798490524292,
+      "loss": 3.740161884662717,
+      "max_grad": null,
+      "peak_allocated_bytes": 2013672448,
+      "peak_reserved_bytes": 2751463424,
+      "samples": 43,
+      "per_sample": 0.048204616058704464,
+      "gpu_samples": 2,
+      "util_mean": 59.0,
+      "util_peak": 59,
+      "peak_temp": 76
+    },
+    "fold_epoch_seconds": [
+      45.85885405540466,
+      60.454205910364784,
+      75.29080325053086
+    ],
+    "hours": {
+      "7": 1.0593558687617517,
+      "15": 2.2700482902037535,
+      "20": 3.0267310536050047,
+      "25": 3.783413817006256,
+      "30": 4.540096580407507
+    }
+  },
+  "disk_free": 3863953408
+}

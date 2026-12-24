@@ -1,0 +1,6 @@
+﻿claim_or_issue,verified,evidence,recommendation
+SWH win count disputed - original wording unavailable,9 of 12 MAE wins against Persistence except July August December,wins.csv and monthly_rankings.csv,Give MAE exceptions explicitly and distinguish RMSE exceptions July November December
+Both neural models beat Persistence every month on current direction,PIGT loses June 5.587900 vs 5.560275 degrees and STGCN scores 5.481840,monthly_rankings.csv,State PIGT 11 of 12 and STGCN 12 of 12
+Manifest describes regional area weights without domain exception,Domain uses ones and SST counts are unweighted,scripts/phase7_reproduce.py main,Label estimands in captions and tables
+Implicit equivalence of regenerated PNG files,33 differing pixels per figure in bottom label strip,reproduction_manifest.json,Pin renderer for byte matching
+Universal PIGT superiority if inferred,Macro skill ranking flips without salinity,results/phase5_temporal_generalization/temporal_salinity_sensitivity.csv,Show both aggregates

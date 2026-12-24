@@ -1,0 +1,11 @@
+{
+  "fold": "F1",
+  "model": "ridge_direct",
+  "train_rows": 4437675,
+  "sha256": "af37acbdccee2bd55e00fae50030d00c82ebf4ea023ac5666236e57947f2c69a",
+  "weights": "80637fa39e201f7fbc85f05cb907eca3e2b6ba57b86462ed2012859794b33f52",
+  "seconds": 24.16289269999993,
+  "t1": "ridge.npy lead 1",
+  "alpha": 1,
+  "origins": 115
+}

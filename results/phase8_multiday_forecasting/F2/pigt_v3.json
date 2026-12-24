@@ -1,0 +1,40 @@
+{
+  "model": "pigt_v3",
+  "fold": "F2",
+  "shape": [
+    117,
+    4,
+    12225,
+    8
+  ],
+  "origins": 117,
+  "replay": 123,
+  "max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tolerance": [
+    1e-05,
+    1e-05,
+    2e-06,
+    2e-06,
+    2e-06,
+    1e-05,
+    0.002,
+    0.00013
+  ],
+  "source": "data\\phase5\\pigt_v3\\B\\seed42\\F2",
+  "sha256": "4b07380c44148f256d67122d2820090664b81c310d490f85f3d847667ac5241c",
+  "checkpoint": "42a2b9441f3823ddfea93d6ecf8be9b8a04c592b25d2bf23d3712b19c08b9a32",
+  "reference": "e2251139e290ce42169cde99086f261af4a6a798e4761fd9ec49ff5cd0dbc4f6",
+  "seconds": 45.728875400000106,
+  "rss": 1636990976,
+  "peak_allocated_bytes": 278484992,
+  "peak_reserved_bytes": 899678208
+}

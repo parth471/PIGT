@@ -1,0 +1,40 @@
+{
+  "model": "ridge",
+  "fold": "F1",
+  "shape": [
+    115,
+    4,
+    12225,
+    8
+  ],
+  "origins": 115,
+  "replay": 121,
+  "max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tolerance": [
+    1e-05,
+    1e-05,
+    2e-06,
+    2e-06,
+    2e-06,
+    1e-05,
+    0.002,
+    0.00013
+  ],
+  "source": "data\\phase5\\full_fold\\B\\seed42\\F1\\ridge",
+  "sha256": "946f4a28da063632e3320735d6505dc5a6e4ba93c5261ea1f39d1ce0b4790305",
+  "checkpoint": "417404bf8450eaf70ee858da8b2f3e6755dd1bbf7207ba3cdd9370f363840e89",
+  "reference": "d2d3517bca3e8e00f543354089fc482991b82fe35367219ac61fed50c1658fc2",
+  "seconds": 22.651836600000024,
+  "rss": 921059328,
+  "peak_allocated_bytes": 0,
+  "peak_reserved_bytes": 0
+}

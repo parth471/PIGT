@@ -1,0 +1,39 @@
+{
+  "models": [
+    "persistence",
+    "ridge",
+    "stgcn",
+    "pigt_v3",
+    "ridge_direct",
+    "stgcn_direct",
+    "pigt_v3_direct"
+  ],
+  "seconds": 30.064819799999896,
+  "daily_axes": [
+    "issue",
+    "lead",
+    "model",
+    "statistic",
+    "target"
+  ],
+  "statistics": [
+    "mae",
+    "mse",
+    "rmse",
+    "cosine_mae"
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "blocks": [
+      14,
+      7,
+      21
+    ],
+    "seed": 42
+  },
+  "versions": [
+    "2.2.6",
+    "2.3.3",
+    "3.10.9"
+  ]
+}

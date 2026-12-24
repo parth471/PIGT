@@ -1,0 +1,134 @@
+{
+  "base": "8c0ebc7ae92499d1e0a0f99f71fe41429675b693",
+  "branch": "parth_phase8",
+  "local_date": "2026-12-24",
+  "timezone": "Asia/Calcutta",
+  "configuration": "B",
+  "seed": 42,
+  "history_days": 7,
+  "horizons": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "folds": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "origins": [
+    115,
+    117,
+    116
+  ],
+  "models": [
+    "persistence",
+    "ridge",
+    "stgcn",
+    "pigt_v3",
+    "ridge_direct",
+    "stgcn_direct",
+    "pigt_v3_direct"
+  ],
+  "T1": "One shared frozen reference per family",
+  "features": [
+    "sst",
+    "salinity",
+    "u_current",
+    "v_current",
+    "swh",
+    "wind_speed",
+    "wind_direction",
+    "pressure",
+    "bathymetry",
+    "latitude",
+    "longitude",
+    "sin_day_of_year",
+    "cos_day_of_year"
+  ],
+  "targets": "First eight features in physical units",
+  "units": [
+    "degrees_C",
+    "1e-3",
+    "m s-1",
+    "m s-1",
+    "m",
+    "m s-1",
+    "degrees",
+    "hPa"
+  ],
+  "neural_queue": "queue.json",
+  "selection": "minimum inner loss, earliest tie, maximum 30, patience 6",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "blocks": [
+      14,
+      7,
+      21
+    ],
+    "method": "paired moving issue-day blocks within folds, equal fold macro, percentile intervals",
+    "holm_family": "Six T+7 PIGT direct comparisons, 3 comparators x 2 aggregates"
+  },
+  "devices": {
+    "neural": "RTX 3050 Ti Laptop GPU 4 GiB / driver 610.91 / PyTorch 2.13.0+cu130",
+    "cpu": "Ryzen 7 5800H / 16.48 GB RAM",
+    "environments": [
+      "environment_cuda.txt",
+      "environment_cpu.txt"
+    ]
+  },
+  "managed_files": [
+    "artifact_inventory.csv",
+    "transfer_manifest.csv",
+    "publication_allowlist.txt"
+  ],
+  "evidence": [
+    "training_summary.csv",
+    "training_events.jsonl",
+    "execution.log",
+    "verification_summary.json",
+    "evaluation_7/metadata.json"
+  ],
+  "timing": {
+    "seconds_monitor_start_to_exit": 7407.759,
+    "seconds_to_last_completed_fit": 7317.505,
+    "train_passes_seconds": 6998.317,
+    "validation_seconds": 292.753,
+    "GPU_readings": 492,
+    "peak_C": 88
+  },
+  "instructions": "PowerShell from repository root. Use a clean reconstruction workspace with baseline checkout, Phase 8 sources, dependencies, Phase 5/6 inputs and separate empty Phase 8 outputs. Preserve reference bundle elsewhere. Inputs, full SHA-256 and transfer tiers are recorded in transfer_manifest.csv. Resolve line endings byte for byte. Commands involving training are provenance only. Restore the two environment variables after the monitored command. GPU and timing differences across runs can change byte hashes.",
+  "rebuild": [
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_ridge",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_direct plan",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_direct smoke",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_sample --create --record",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_evaluate",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_diagnostics",
+    "optional separate F1 pilot .venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_direct pilot --approved",
+    "$env:PYTHONPATH=\"$PWD\\scripts\\phase8_monitor;$PWD\"",
+    "$env:PIGT_TRAIN_MONITOR='1'",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_direct train --approved",
+    "Use a fresh shell without monitoring variables for subsequent commands",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_evaluate",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_diagnostics",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_comparisons",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_figures",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_recheck",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_examples --create",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_verify"
+  ],
+  "read_only_checks": [
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_verify --check",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_release --inference",
+    ".venv_cuda\\Scripts\\python.exe -B -m unittest discover -s tests -p test_phase8*.py -v",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_sample",
+    ".venv_cuda\\Scripts\\python.exe -B -m src.models.phase8_examples --device cuda",
+    ".venv\\Scripts\\python.exe -B -m src.models.phase8_examples --device cpu"
+  ],
+  "expected_exception": "CPU sample check exits with failure for 11 of 28 rows. No acceptance limits changed.",
+  "publication": "For packaging on the original local branch, generate final metadata and reports first. Run phase8_verify, phase8_release --build, phase8_verify again, then phase8_verify --check and phase8_release without arguments. Do not rebuild integrity roots on a received bundle."
+}

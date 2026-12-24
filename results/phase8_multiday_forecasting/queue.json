@@ -1,0 +1,560 @@
+[
+  {
+    "fold": "F1",
+    "model": "stgcn",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F1\\stgcn\\best.pt",
+    "sha256": "572c638a316a7639fcda1b86d1b65e235417922cccf53c0bec1ff4533f6d82ff",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F1",
+    "model": "pigt_v3",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F1\\best.pt",
+    "sha256": "8f19e44370045943ff6a7c3ad2da44b42a2ed3721fb198dd3ff173a2344acf99",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F2",
+    "model": "stgcn",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F2\\stgcn\\best.pt",
+    "sha256": "0a41f41097685653b1db7b4f8b74617541cd7a0c6acc584b6908b7fa1da5c616",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F2",
+    "model": "pigt_v3",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F2\\best.pt",
+    "sha256": "42a2b9441f3823ddfea93d6ecf8be9b8a04c592b25d2bf23d3712b19c08b9a32",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F3",
+    "model": "stgcn",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F3\\stgcn\\best.pt",
+    "sha256": "055f3e0044dc1c8e7456b21feb7cea90f41ea67d0757763fa113743643ef82d5",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  },
+  {
+    "fold": "F3",
+    "model": "pigt_v3",
+    "h": 7,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F3\\best.pt",
+    "sha256": "2fc285e439bd8e0eb25645c9f80661cb92d16d0360a5327ddab1dcf7b227d092",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  },
+  {
+    "fold": "F1",
+    "model": "stgcn",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F1\\stgcn\\best.pt",
+    "sha256": "572c638a316a7639fcda1b86d1b65e235417922cccf53c0bec1ff4533f6d82ff",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F1",
+    "model": "pigt_v3",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F1\\best.pt",
+    "sha256": "8f19e44370045943ff6a7c3ad2da44b42a2ed3721fb198dd3ff173a2344acf99",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F2",
+    "model": "stgcn",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F2\\stgcn\\best.pt",
+    "sha256": "0a41f41097685653b1db7b4f8b74617541cd7a0c6acc584b6908b7fa1da5c616",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F2",
+    "model": "pigt_v3",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F2\\best.pt",
+    "sha256": "42a2b9441f3823ddfea93d6ecf8be9b8a04c592b25d2bf23d3712b19c08b9a32",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F3",
+    "model": "stgcn",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F3\\stgcn\\best.pt",
+    "sha256": "055f3e0044dc1c8e7456b21feb7cea90f41ea67d0757763fa113743643ef82d5",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  },
+  {
+    "fold": "F3",
+    "model": "pigt_v3",
+    "h": 3,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F3\\best.pt",
+    "sha256": "2fc285e439bd8e0eb25645c9f80661cb92d16d0360a5327ddab1dcf7b227d092",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  },
+  {
+    "fold": "F1",
+    "model": "stgcn",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F1\\stgcn\\best.pt",
+    "sha256": "572c638a316a7639fcda1b86d1b65e235417922cccf53c0bec1ff4533f6d82ff",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F1",
+    "model": "pigt_v3",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F1\\best.pt",
+    "sha256": "8f19e44370045943ff6a7c3ad2da44b42a2ed3721fb198dd3ff173a2344acf99",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378"
+  },
+  {
+    "fold": "F2",
+    "model": "stgcn",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F2\\stgcn\\best.pt",
+    "sha256": "0a41f41097685653b1db7b4f8b74617541cd7a0c6acc584b6908b7fa1da5c616",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F2",
+    "model": "pigt_v3",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F2\\best.pt",
+    "sha256": "42a2b9441f3823ddfea93d6ecf8be9b8a04c592b25d2bf23d3712b19c08b9a32",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8"
+  },
+  {
+    "fold": "F3",
+    "model": "stgcn",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\full_fold\\B\\seed42\\F3\\stgcn\\best.pt",
+    "sha256": "055f3e0044dc1c8e7456b21feb7cea90f41ea67d0757763fa113743643ef82d5",
+    "microbatch": 4,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  },
+  {
+    "fold": "F3",
+    "model": "pigt_v3",
+    "h": 5,
+    "epochs": 30,
+    "neural": {
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "clip_norm": 1,
+      "batch_size": 4,
+      "precision": "float32",
+      "patience": 6,
+      "direction_weight": 1,
+      "balanced": true,
+      "physics_weight": 0.05,
+      "selection": "minimum inner loss, earliest tie",
+      "plateau": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-05
+      }
+    },
+    "seed": 42,
+    "initialization": "data\\phase5\\pigt_v3\\B\\seed42\\F3\\best.pt",
+    "sha256": "2fc285e439bd8e0eb25645c9f80661cb92d16d0360a5327ddab1dcf7b227d092",
+    "microbatch": 2,
+    "offset": "last input",
+    "wind": "B",
+    "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424"
+  }
+]
