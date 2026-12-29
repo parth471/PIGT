@@ -1,0 +1,45 @@
+{
+ "history_start": "2026-12-20",
+ "history_end": "2026-12-26",
+ "fields": [
+  "thetao",
+  "so",
+  "uo",
+  "vo",
+  "VHM0"
+ ],
+ "ocean_missing": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "latest_ocean_analysis": null,
+ "latest_atmospheric_analysis": "2026-12-26T18:00:00Z",
+ "published": null,
+ "result": "CUDA research replay only. Mixed ocean product withheld from issuance.",
+ "raw": {
+  "nonfinite": 0,
+  "negative_salinity": 0,
+  "negative_swh": 0,
+  "negative_wind": 0,
+  "bad_heading": 0,
+  "bad_pressure": 0,
+  "suspect_sst": 0,
+  "suspect_salinity": 0,
+  "suspect_current": 0,
+  "suspect_wave": 0,
+  "suspect_wind": 0,
+  "suspect_pressure": 0
+ },
+ "shape": [
+  1,
+  7,
+  12225,
+  13
+ ],
+ "model": "pigt_v3",
+ "fold": "F3",
+ "tensor_sha256": "5cdaaf716eb7eb568a84218c3cb4fd5451fca499737208258a592a3f7f30346d"
+}

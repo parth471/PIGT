@@ -1,0 +1,42 @@
+Fold F2
+Fold F3
+issue 2024-10-23
+model stgcn
+model ridge
+model pigt_v3
+Lead (days) 3
+Lead (days) 7
+Lead (days) 1
+Lead (days) 5
+target salinity
+target u_current
+target v_current
+target wind_speed
+target wind_direction
+target pressure
+target swh
+view adjusted
+view raw
+159.0.8154.113 [
+  'sst',
+  'salinity',
+  'u_current',
+  'v_current',
+  'swh',
+  'wind_speed',
+  'wind_direction',
+  'pressure'
+] -1.1988147497177124 {
+  nonfinite: 0,
+  negative_salinity: 0,
+  negative_swh: 166,
+  negative_wind: 14,
+  bad_heading: 0,
+  bad_pressure: 0,
+  suspect_sst: 0,
+  suspect_salinity: 0,
+  suspect_current: 0,
+  suspect_wave: 0,
+  suspect_wind: 0,
+  suspect_pressure: 0
+} PASS

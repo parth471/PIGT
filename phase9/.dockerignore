@@ -1,0 +1,12 @@
+*
+!*.py
+!service.lock
+!web/
+web/*
+!web/package.json
+!web/package-lock.json
+!web/main.tsx
+!web/index.html
+!evidence/
+evidence/*
+!evidence/recent.json

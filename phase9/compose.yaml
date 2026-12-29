@@ -1,0 +1,20 @@
+services:
+  replay:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    gpus: all
+    environment:
+      PIGT_DEVICE: cuda
+      PIGT_WEATHER: /cache/weather
+      PIGT_MARINE: /cache/marine
+    volumes:
+      - ../src:/app/src:ro
+      - ../data/phase5:/app/data/phase5:ro
+      - ../results:/app/results:ro
+      - cache:/cache
+    logging:
+      options:
+        max-size: 5m
+        max-file: "3"
+volumes:
+  cache:

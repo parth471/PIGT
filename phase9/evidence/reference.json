@@ -1,0 +1,88 @@
+{
+ "windows": {
+  "0114": {
+   "fold": "F1",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0204": {
+   "fold": "F1",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0225": {
+   "fold": "F1",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0317": {
+   "fold": "F1",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0421": {
+   "fold": "F1",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0526": {
+   "fold": "F2",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0623": {
+   "fold": "F2",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0721": {
+   "fold": "F2",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "0824": {
+   "fold": "F2",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "1009": {
+   "fold": "F3",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "1129": {
+   "fold": "F3",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  },
+  "1222": {
+   "fold": "F3",
+   "missing": 0,
+   "slots": 28,
+   "matched": true
+  }
+ },
+ "sha256": {
+  "data/raw/era5/era5_bob.nc": "e77d3c5c06c8593c2d4f2b634661d94c16428105c1b651c7fd6f66145f3eef24",
+  "data/phase5/B/daily.npy": "45585fce7e824cd05d1885c267ba06fb73e097f8623495007194e31ee3d0f45a",
+  "data/phase5/B/sources.npz": "96f3dd3efbe7ad6f7755f2440a1f9933fca15d61c24ba3b744b9d424e71b2858",
+  "data/raw/copernicus_physics/currents_bob.nc": "d979fa391e830bc969069f77222e2fbe84f7861f4729cb5b639907dde2c6dd4d",
+  "data/raw/copernicus_physics/so_bob.nc": "0e58cd61003f8fa77acd33aaa23c39a9cae04dfbefb07592296281a3ec478700",
+  "data/raw/copernicus_physics/thetao_bob.nc": "92aea5d7d3ba603f2c5abd56663e6137937910db34abe831217e48e5f001bdde",
+  "data/raw/copernicus_wave/vhm0_bob.nc": "1bf1facb761129377e301444b7e38f8302e76eff1074154259049f38c81f92d0"
+ },
+ "era5": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+ "vintage": null,
+ "first_publication": null
+}

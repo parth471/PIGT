@@ -1,0 +1,10 @@
+# Limits of the evidence
+
+- Historical issue dates identify input anchors. Publication and receipt timestamps for the historical source files are unknown. Benchmark replay cannot establish real-time availability.
+- The seasonal study uses twelve 2024 origins, including two storm weeks. Three origins per season cannot characterize rare-event tails. Season and fold are partly confounded. Bootstrap intervals condition on the chosen weeks and frozen models. The geographic grid is spatially dependent.
+- Later CMEMS and ERA5 fields are model-derived products. No independent buoy or satellite verification was found in this evaluation. Using ERA5 as atmospheric truth can favor ERA5-driven forecasts. Raw output changes alone say nothing about accuracy.
+- The present ocean subset spans mixed native product classes. The wave probe was read during an update. The catalog is evidence of file availability, with no certified per-slot link to the sampled subset. Publication review is manual. No eligible all-analysis recent week or approved production model is registered.
+- The range screens are conservative review thresholds. They do not certify scientific validity. No clipping, persistence replacement, imputation or model switch is approved for issuance.
+- The ingestion and web services are separate. The dashboard reads a dated acquisition report and updates age on request. It does not poll upstream providers continuously. Operate one acquisition process per cache. A crashed writer can leave a lock or partial subset requiring inspection. Budgets stop new acquisitions without evicting research files.
+- CUDA remains the neural reference. CPU-only serving offers Ridge. Windows tests emitted a NumPy binary-size warning on NetCDF import, a Transformer nested-tensor warning and a Starlette HTTP test transport deprecation. Validate a clean binary stack before operational use.
+- Private native replay was exercised. Fresh environment reconstruction, Docker, Linux GPU portability, sustained load, automatic rollback and external alerting remain unverified. Do not expose this unauthenticated service externally.

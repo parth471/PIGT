@@ -1,0 +1,329 @@
+{
+ "historical": [
+  {
+   "model": "pigt_v3",
+   "fold": "F1",
+   "lead": 1,
+   "path": "data/phase5/pigt_v3/B/seed42/F1/best.pt",
+   "sha256": "8f19e44370045943ff6a7c3ad2da44b42a2ed3721fb198dd3ff173a2344acf99",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F1",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F1/pigt_v3/3/best.pt",
+   "sha256": "4e580e2f269b783f734ffa265aee101cc2acbe2ddb88db4780f6abacaf642c43",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F1",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F1/pigt_v3/5/best.pt",
+   "sha256": "950a980ede290e0e8e30db9bd61727d5bac63380a7440180debce7f8a58a19f3",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F1",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F1/pigt_v3/7/best.pt",
+   "sha256": "1bc9e13bb06e3810c23152a429147464f8d297929ad268921a4c99f7d7fd63f3",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F1",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F1/stgcn/best.pt",
+   "sha256": "572c638a316a7639fcda1b86d1b65e235417922cccf53c0bec1ff4533f6d82ff",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F1",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F1/stgcn/3/best.pt",
+   "sha256": "5f9c850efe930c755daa240172bc3a7f3e62886c17be4f52644303f2af898276",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F1",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F1/stgcn/5/best.pt",
+   "sha256": "924b86ace28975647bf9fbd83635988b7504ed569adefb60cfb617de5e81a07c",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F1",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F1/stgcn/7/best.pt",
+   "sha256": "8befedd734bcb3ec96233111986fc0700ab7161ae13bbf0f0f4ebe075ded2a4f",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F1",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F1/ridge/best.pt",
+   "sha256": "417404bf8450eaf70ee858da8b2f3e6755dd1bbf7207ba3cdd9370f363840e89",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F1",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/F1/ridge_coefficients.npy",
+   "sha256": "80637fa39e201f7fbc85f05cb907eca3e2b6ba57b86462ed2012859794b33f52",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F1",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/F1/ridge_coefficients.npy",
+   "sha256": "80637fa39e201f7fbc85f05cb907eca3e2b6ba57b86462ed2012859794b33f52",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F1",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/F1/ridge_coefficients.npy",
+   "sha256": "80637fa39e201f7fbc85f05cb907eca3e2b6ba57b86462ed2012859794b33f52",
+   "scaler": "3ffac2faf95b75744f94b59d111fa988be6c0aae7e13e996e46631d32d41c378",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F2",
+   "lead": 1,
+   "path": "data/phase5/pigt_v3/B/seed42/F2/best.pt",
+   "sha256": "42a2b9441f3823ddfea93d6ecf8be9b8a04c592b25d2bf23d3712b19c08b9a32",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F2",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F2/pigt_v3/3/best.pt",
+   "sha256": "767201999d3baee06dd1686cf573d2ea2016db4d1d155469fffb640b4b44888c",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F2",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F2/pigt_v3/5/best.pt",
+   "sha256": "12f34d48899a915dcd53fb91342a7a3d0d7eb4b19f89a0179545c295525f481e",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F2",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F2/pigt_v3/7/best.pt",
+   "sha256": "e61cfc4c7dbc6396c58536101b1fc3a924de238284659e34240273b68d1674cc",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F2",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F2/stgcn/best.pt",
+   "sha256": "0a41f41097685653b1db7b4f8b74617541cd7a0c6acc584b6908b7fa1da5c616",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F2",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F2/stgcn/3/best.pt",
+   "sha256": "8777a6d58b933f4a53fb8b30def51411774f22df96caf422ffe8677181008e43",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F2",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F2/stgcn/5/best.pt",
+   "sha256": "091661a368f25b64e8f712c6020b0c0280254afc4992c95fd5ab210c39206ad9",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F2",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F2/stgcn/7/best.pt",
+   "sha256": "412889fdf111378c6e114ee2aa3388599c161e0bb884d4d0ee8b58ada2f4a62e",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F2",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F2/ridge/best.pt",
+   "sha256": "476fabcd2b15bbf0cb39705fa565977f32a9fdcabe12262b4935548e8e274c72",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F2",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/F2/ridge_coefficients.npy",
+   "sha256": "abc85129c14d8bfb91faf66564a48118bcd329650944c964901a2d7749be3e3a",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F2",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/F2/ridge_coefficients.npy",
+   "sha256": "abc85129c14d8bfb91faf66564a48118bcd329650944c964901a2d7749be3e3a",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F2",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/F2/ridge_coefficients.npy",
+   "sha256": "abc85129c14d8bfb91faf66564a48118bcd329650944c964901a2d7749be3e3a",
+   "scaler": "2e42ae6a0fb233652b1a5f40341923bfa8d92ea8298b935d761edb2c41e580c8",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F3",
+   "lead": 1,
+   "path": "data/phase5/pigt_v3/B/seed42/F3/best.pt",
+   "sha256": "2fc285e439bd8e0eb25645c9f80661cb92d16d0360a5327ddab1dcf7b227d092",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F3",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F3/pigt_v3/3/best.pt",
+   "sha256": "4a8e450301ce4dd2e99a5a38e87f090dd5fa5804d5b20e3c8e8e79f850e5ec51",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F3",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F3/pigt_v3/5/best.pt",
+   "sha256": "2182a07aea18b50313866d374d2b177d45a13d1e2915846f964b9427d3446c78",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "pigt_v3",
+   "fold": "F3",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F3/pigt_v3/7/best.pt",
+   "sha256": "331bcd999b41aed39b1e7f60e2e9613892dfdc5c92aff915ef1bc04c45ca79ea",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F3",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F3/stgcn/best.pt",
+   "sha256": "055f3e0044dc1c8e7456b21feb7cea90f41ea67d0757763fa113743643ef82d5",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F3",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/train/F3/stgcn/3/best.pt",
+   "sha256": "12e5747b78506b0062a11895fc2c0f156593df431a9518b294bc22085f3b92d2",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F3",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/train/F3/stgcn/5/best.pt",
+   "sha256": "81df2f413b56b000cbf582c8d24fcad0fd12d6188f78a054d5fd98152af93e2d",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "stgcn",
+   "fold": "F3",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/train/F3/stgcn/7/best.pt",
+   "sha256": "55ff69039fa123b7b101716b87cf939883cc827d95e15ac15e23e7ed542d2830",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F3",
+   "lead": 1,
+   "path": "data/phase5/full_fold/B/seed42/F3/ridge/best.pt",
+   "sha256": "4de26da7a58af0ba59b719dc7cedb93f8d860fc9fbb53a8d350219b825298e42",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F3",
+   "lead": 3,
+   "path": "results/phase8_multiday_forecasting/F3/ridge_coefficients.npy",
+   "sha256": "3a84d0114a7150a7cb56ad737e361be36047c845fbdc557b4ca0eed78bfb0822",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F3",
+   "lead": 5,
+   "path": "results/phase8_multiday_forecasting/F3/ridge_coefficients.npy",
+   "sha256": "3a84d0114a7150a7cb56ad737e361be36047c845fbdc557b4ca0eed78bfb0822",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  },
+  {
+   "model": "ridge",
+   "fold": "F3",
+   "lead": 7,
+   "path": "results/phase8_multiday_forecasting/F3/ridge_coefficients.npy",
+   "sha256": "3a84d0114a7150a7cb56ad737e361be36047c845fbdc557b4ca0eed78bfb0822",
+   "scaler": "87f5167e465f1d55de7b029efd2d4eddefb787d0c144dfc85ad264d1ba8e8424",
+   "graph": "a7c38680361d1221c1ef4a04ded91140e070a5254aea12c86200e0f5129b0b04"
+  }
+ ],
+ "production": []
+}

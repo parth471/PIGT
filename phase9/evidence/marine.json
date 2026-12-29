@@ -1,0 +1,472 @@
+{
+ "records": [
+  {
+   "spec": {
+    "dataset_id": "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m",
+    "dataset_version": "202406",
+    "variables": [
+     "thetao"
+    ],
+    "minimum_longitude": 79.9,
+    "maximum_longitude": 90.1,
+    "minimum_latitude": 9.9,
+    "maximum_latitude": 20.1,
+    "start_datetime": "2026-12-20T00:00:00",
+    "end_datetime": "2026-12-26T21:00:00",
+    "minimum_depth": 0,
+    "maximum_depth": 1
+   },
+   "received": "2026-12-29T18:36:06.576274+00:00",
+   "version_basis": "catalogue default at inspection",
+   "version": "202406",
+   "sha256": "23176369f26ab9e31459576e0a2e40458a5effc6841f507d5f70be26a9c64923",
+   "published": null,
+   "kind": "unverified",
+   "toolbox": "2.4.1"
+  },
+  {
+   "spec": {
+    "dataset_id": "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m",
+    "dataset_version": "202406",
+    "variables": [
+     "so"
+    ],
+    "minimum_longitude": 79.9,
+    "maximum_longitude": 90.1,
+    "minimum_latitude": 9.9,
+    "maximum_latitude": 20.1,
+    "start_datetime": "2026-12-20T00:00:00",
+    "end_datetime": "2026-12-26T21:00:00",
+    "minimum_depth": 0,
+    "maximum_depth": 1
+   },
+   "received": "2026-12-29T18:36:25.162341+00:00",
+   "version_basis": "catalogue default at inspection",
+   "version": "202406",
+   "sha256": "8412d284b089288b660976e84895c5209601942f1826a62f711aed5ce4e51bbd",
+   "published": null,
+   "kind": "unverified",
+   "toolbox": "2.4.1"
+  },
+  {
+   "spec": {
+    "dataset_id": "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m",
+    "dataset_version": "202406",
+    "variables": [
+     "uo",
+     "vo"
+    ],
+    "minimum_longitude": 79.9,
+    "maximum_longitude": 90.1,
+    "minimum_latitude": 9.9,
+    "maximum_latitude": 20.1,
+    "start_datetime": "2026-12-20T00:00:00",
+    "end_datetime": "2026-12-26T21:00:00",
+    "minimum_depth": 0,
+    "maximum_depth": 1
+   },
+   "received": "2026-12-29T18:36:53.518231+00:00",
+   "version_basis": "catalogue default at inspection",
+   "version": "202406",
+   "sha256": "8207c53671eb9d1a2b2e511e3f93a802a805072044fbddcc0204c8bbd084186d",
+   "published": null,
+   "kind": "unverified",
+   "toolbox": "2.4.1"
+  },
+  {
+   "probe": true,
+   "spec": {
+    "dataset_id": "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i",
+    "dataset_version": "202411",
+    "variables": [
+     "VHM0"
+    ],
+    "minimum_longitude": 79.9,
+    "maximum_longitude": 90.1,
+    "minimum_latitude": 9.9,
+    "maximum_latitude": 20.1,
+    "start_datetime": "2026-12-20T00:00:00",
+    "end_datetime": "2026-12-26T21:00:00"
+   },
+   "received": "2026-12-29T18:41:35.543417+00:00",
+   "version_basis": "explicit",
+   "version": "202411",
+   "sha256": "1d44cf3d7bb1d9873eaeb97c278236e1b3535b59288505478711787e3d68e14e",
+   "published": null,
+   "kind": "unverified",
+   "toolbox": "2.4.1"
+  }
+ ],
+ "catalog": {
+  "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m": {
+   "checked": "2026-12-29T18:39:38.579371+00:00",
+   "files": [
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261209-20261209_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"cee21eae262d4fc4cfbe5c78ffec9deb-104\"",
+     "modified": "2026-12-24T02:51:56+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261210-20261210_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"5f6dd5d23ce75a42f7da7ea8b2430b62-104\"",
+     "modified": "2026-12-24T02:52:02+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261211-20261211_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"9198d570b3ae9b50358c1cbde61f2891-104\"",
+     "modified": "2026-12-24T02:52:07+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261212-20261212_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"9a3e8719ab41b91bcdad15bf2dc8f16c-104\"",
+     "modified": "2026-12-24T02:52:13+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261213-20261213_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"1c1ee190fed3f9701fd94c7d77806460-104\"",
+     "modified": "2026-12-24T02:52:19+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261214-20261214_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"46293261212b8448e833e4cad95eb7d2-104\"",
+     "modified": "2026-12-24T02:52:25+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261215-20261215_3D-thetao_hcst_R20261223.nc",
+     "etag": "\"6fff53177badb9b70c5325b47d133037-104\"",
+     "modified": "2026-12-24T02:52:30+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261216-20261216_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"7cd83e425ce432865c09617f8243d37d-104\"",
+     "modified": "2026-12-24T02:52:36+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261217-20261217_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"2464dcf988a515238136ec878120e415-104\"",
+     "modified": "2026-12-24T02:52:42+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261218-20261218_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"fecff5d7ed6fb344f3f46db49d3feb26-104\"",
+     "modified": "2026-12-24T02:52:47+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261219-20261219_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"bbe365c93c47779f80b317645f32c6ae-104\"",
+     "modified": "2026-12-24T02:52:53+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261220-20261220_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"990bca657aec1f5d52d3e78c263bba1b-104\"",
+     "modified": "2026-12-24T02:52:59+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261221-20261221_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"442088e8ba33418bf1ede26ded989a45-104\"",
+     "modified": "2026-12-24T02:53:05+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261222-20261222_3D-thetao_nwct_R20261223.nc",
+     "etag": "\"9d5bafb9f2f7e04332997e61299d7733-104\"",
+     "modified": "2026-12-24T02:53:11+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261223-20261223_3D-thetao_fcst_R20261224.nc",
+     "etag": "\"279bc8cecf48d61b805db6dd81ca2ef6-104\"",
+     "modified": "2026-12-24T02:53:17+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261224-20261224_3D-thetao_fcst_R20261225.nc",
+     "etag": "\"72ea285241720088b3eb20b20fae5a69-104\"",
+     "modified": "2026-12-25T02:14:36+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261225-20261225_3D-thetao_fcst_R20261226.nc",
+     "etag": "\"ac91bcda91f05b878ee2e5f1a9b4590d-104\"",
+     "modified": "2026-12-26T02:26:47+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261226-20261226_3D-thetao_fcst_R20261227.nc",
+     "etag": "\"16fe721125e6ef9ee3cfd91e7482dfc6-104\"",
+     "modified": "2026-12-27T02:25:29+00:00"
+    }
+   ]
+  },
+  "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m": {
+   "checked": "2026-12-29T18:39:48.105982+00:00",
+   "files": [
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261209-20261209_3D-so_hcst_R20261223.nc",
+     "etag": "\"17a893b12319c854c4b5d6736602b2a5-82\"",
+     "modified": "2026-12-24T02:49:58+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261210-20261210_3D-so_hcst_R20261223.nc",
+     "etag": "\"be5e1e37651d2e8bd17ef046e8b94ad4-82\"",
+     "modified": "2026-12-24T02:50:03+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261211-20261211_3D-so_hcst_R20261223.nc",
+     "etag": "\"36d3cc2cac7ac4148293f1391b4099d7-82\"",
+     "modified": "2026-12-24T02:50:07+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261212-20261212_3D-so_hcst_R20261223.nc",
+     "etag": "\"7364cdda10cfbc027a857a06a67fbd22-82\"",
+     "modified": "2026-12-24T02:50:11+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261213-20261213_3D-so_hcst_R20261223.nc",
+     "etag": "\"389345a9edbc2ba15844561866fd4328-82\"",
+     "modified": "2026-12-24T02:50:16+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261214-20261214_3D-so_hcst_R20261223.nc",
+     "etag": "\"8996f24bc205dda1dbb20a5a0956830b-82\"",
+     "modified": "2026-12-24T02:50:20+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261215-20261215_3D-so_hcst_R20261223.nc",
+     "etag": "\"416edaf99655555a0187f7b153ebb925-82\"",
+     "modified": "2026-12-24T02:50:25+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261216-20261216_3D-so_nwct_R20261223.nc",
+     "etag": "\"2f7a2beacc0dfa1aff602065ec553eba-82\"",
+     "modified": "2026-12-24T02:50:30+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261217-20261217_3D-so_nwct_R20261223.nc",
+     "etag": "\"aa6334758a960bde962eb7cf03eed388-82\"",
+     "modified": "2026-12-24T02:50:35+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261218-20261218_3D-so_nwct_R20261223.nc",
+     "etag": "\"2d69dccea418ad1b357cd0b8745e68f9-82\"",
+     "modified": "2026-12-24T02:50:40+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261219-20261219_3D-so_nwct_R20261223.nc",
+     "etag": "\"3cd669762406794142590604b8b9f7e9-82\"",
+     "modified": "2026-12-24T02:50:45+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261220-20261220_3D-so_nwct_R20261223.nc",
+     "etag": "\"3236b71b543da2f8e538588f0e7afc7e-82\"",
+     "modified": "2026-12-24T02:50:50+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261221-20261221_3D-so_nwct_R20261223.nc",
+     "etag": "\"8054aefe7eac61b431edea0f95d362e4-82\"",
+     "modified": "2026-12-24T02:50:55+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261222-20261222_3D-so_nwct_R20261223.nc",
+     "etag": "\"fa5d079f5f7ab578ca113ad3d416c2ba-82\"",
+     "modified": "2026-12-24T02:51:00+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261223-20261223_3D-so_fcst_R20261224.nc",
+     "etag": "\"4a730fd9173b1b820dc3b9551820a547-82\"",
+     "modified": "2026-12-24T02:51:04+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261224-20261224_3D-so_fcst_R20261225.nc",
+     "etag": "\"fbd0404ab7a5908042ee6c9ebab8b2c0-82\"",
+     "modified": "2026-12-25T02:13:32+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261225-20261225_3D-so_fcst_R20261226.nc",
+     "etag": "\"a64450b282be11011a2fe75fe91e5008-82\"",
+     "modified": "2026-12-26T02:25:56+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261226-20261226_3D-so_fcst_R20261227.nc",
+     "etag": "\"9a53e4ba61963a8f292175b904002c69-82\"",
+     "modified": "2026-12-27T02:24:33+00:00"
+    }
+   ]
+  },
+  "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m": {
+   "checked": "2026-12-29T18:39:59.101467+00:00",
+   "files": [
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261209-20261209_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"b854817981c0a19b42522ec27c5afdeb-232\"",
+     "modified": "2026-12-24T02:45:06+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261210-20261210_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"84730bc745c5d898e60d4df99b9c9c84-232\"",
+     "modified": "2026-12-24T02:45:18+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261211-20261211_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"f4b4dd5390d7800b27535b3b1bcc7d92-232\"",
+     "modified": "2026-12-24T02:45:31+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261212-20261212_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"370162e1e97e5bc7697732e61e3beb0a-232\"",
+     "modified": "2026-12-24T02:45:43+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261213-20261213_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"18fc53cedee85b511b856f992162f19f-231\"",
+     "modified": "2026-12-24T02:45:55+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261214-20261214_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"7bf1d6693b2372a71fb18ea7e5d1b688-231\"",
+     "modified": "2026-12-24T02:46:06+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261215-20261215_3D-uovo_hcst_R20261223.nc",
+     "etag": "\"5d3d9ebc9d1b8957c6a7a323305c3d48-231\"",
+     "modified": "2026-12-24T02:46:18+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261216-20261216_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"275be92ab5ca9ad3be0bb298fb689306-232\"",
+     "modified": "2026-12-24T02:46:31+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261217-20261217_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"edd34c1beb826a9c235c7722a20152bd-232\"",
+     "modified": "2026-12-24T02:46:44+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261218-20261218_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"3a108b7dafc79220f71233eef677117a-231\"",
+     "modified": "2026-12-24T02:46:56+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261219-20261219_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"2e41f483d079a14763cdc170600f3abe-231\"",
+     "modified": "2026-12-24T02:47:09+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261220-20261220_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"1de87a28d6c437f7cdf2f4a6ab6d9c07-231\"",
+     "modified": "2026-12-24T02:47:21+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261221-20261221_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"bcd56294febd60c6d251f14d514f095a-231\"",
+     "modified": "2026-12-24T02:47:33+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261222-20261222_3D-uovo_nwct_R20261223.nc",
+     "etag": "\"114b386ee899f59ebf388c26c1e3557a-231\"",
+     "modified": "2026-12-24T02:47:45+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261223-20261223_3D-uovo_fcst_R20261224.nc",
+     "etag": "\"2141d7599d2a8d9a939008435a54a95f-231\"",
+     "modified": "2026-12-24T02:47:57+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261224-20261224_3D-uovo_fcst_R20261225.nc",
+     "etag": "\"004f09747f04d1ab5971301b51c1ae1b-231\"",
+     "modified": "2026-12-25T02:10:52+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261225-20261225_3D-uovo_fcst_R20261226.nc",
+     "etag": "\"259089b08fdf7b8bca71c84fffbf35d1-231\"",
+     "modified": "2026-12-26T02:23:51+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m_202406/2026/12/glo12_rg_1d-m_20261226-20261226_3D-uovo_fcst_R20261227.nc",
+     "etag": "\"bdabf1b0c66855f3759ab07602a10987-231\"",
+     "modified": "2026-12-27T02:22:12+00:00"
+    }
+   ]
+  },
+  "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i": {
+   "checked": "2026-12-29T18:40:10.554044+00:00",
+   "files": [
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026121900_R20261220_00H.nc",
+     "etag": "\"79774bc22a51a6bd029b80c362f2ca47-40\"",
+     "modified": "2026-12-20T09:58:19+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026121912_R20261220_12H.nc",
+     "etag": "\"fa04858825d3b4772d02c4c2bb1ce78c-40\"",
+     "modified": "2026-12-20T21:14:35+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122000_R20261221_00H.nc",
+     "etag": "\"3f7694800aa9d9ac3a0f86377f36c29b-40\"",
+     "modified": "2026-12-21T08:58:00+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122012_R20261221_12H.nc",
+     "etag": "\"dcbe8d6e799e2d512b8b1881154b3575-40\"",
+     "modified": "2026-12-21T21:41:50+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122100_R20261222_00H.nc",
+     "etag": "\"f51dbd7bb1e742378320d9a5b64790b5-40\"",
+     "modified": "2026-12-22T09:15:49+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122112_R20261222_12H.nc",
+     "etag": "\"0b12c726933efaafaa16c4f5752a8b3d-40\"",
+     "modified": "2026-12-22T21:36:41+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122200_R20261223_00H.nc",
+     "etag": "\"331812af672acd491d8a8282bd1b2ba5-40\"",
+     "modified": "2026-12-23T08:51:13+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122212_R20261223_12H.nc",
+     "etag": "\"9d597f98bb2dc563b29865eeded3baa5-40\"",
+     "modified": "2026-12-23T20:51:30+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122300_R20261224_00H.nc",
+     "etag": "\"90282d2c98f8845dd953a287a7986cb1-40\"",
+     "modified": "2026-12-24T09:01:08+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122312_R20261224_12H.nc",
+     "etag": "\"cd04a5c711972b5ee306d5c68bb2f859-40\"",
+     "modified": "2026-12-24T20:51:21+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122400_R20261225_00H.nc",
+     "etag": "\"50060e63b33a2bb7fa73ac6a8446e9f4-40\"",
+     "modified": "2026-12-25T08:49:53+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122412_R20261225_12H.nc",
+     "etag": "\"97c990f5af906453466a800d6f2e31ce-40\"",
+     "modified": "2026-12-25T21:13:20+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122500_R20261226_00H.nc",
+     "etag": "\"7d01b526cc62c59a3738a8c186e13ec3-40\"",
+     "modified": "2026-12-26T09:06:50+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122512_R20261226_12H.nc",
+     "etag": "\"deb2a52d5354b49a5d9c29338a9ab857-40\"",
+     "modified": "2026-12-26T20:50:56+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122600_R20261227_00H.nc",
+     "etag": "\"1bfaed360240ccd4d1c8f4ca354eb6ea-40\"",
+     "modified": "2026-12-27T08:50:31+00:00"
+    },
+    {
+     "url": "https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/2026/12/mfwamglocep_2026122612_R20261227_12H.nc",
+     "etag": "\"8c078f6e9d0bef5013882a6d8b580868-40\"",
+     "modified": "2026-12-27T21:04:51+00:00"
+    }
+   ]
+  }
+ }
+}

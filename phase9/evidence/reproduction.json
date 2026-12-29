@@ -1,0 +1,30 @@
+{
+  "base": "af32dfdaab9eab908867c9f4518bd041e6671b06",
+  "branch": "parth_phase9",
+  "manifest": "baed2b963c70d9cd74570dddb8fe64a8a70cd5aa59e4ec008f68dc9f51f71837",
+  "python": "3.10.11",
+  "platform": "Windows",
+  "gpu": "RTX 3050 Ti Laptop 4096 MiB",
+  "driver": "610.91",
+  "service": "phase9/service.lock",
+  "frontend": "phase9/web/package-lock.json",
+  "node": "24.19.0",
+  "grib": "eccodes 2.51.0",
+  "marine": "copernicusmarine 2.4.1",
+  "netcdf": "netCDF4 1.7.4",
+  "seed_call": "phase8.seed_all(2)",
+  "bootstrap": {
+    "seed": 202412,
+    "reps": 10000,
+    "unit": "paired origin with 7-day history, stratified by season"
+  },
+  "verification": "phase9/VERIFICATION.md",
+  "artifact_hashes": "phase9/evidence/inventory.csv",
+  "provenance": [
+    "reference.json",
+    "marine.json",
+    "gfs.json",
+    "recent_gfs.json"
+  ],
+  "production_approved": false
+}
